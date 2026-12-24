@@ -1,0 +1,70 @@
+[w12] loading newest-TimeLine stations (sdata + latest) ...
+[w12:stations] newest=3532 (stale_excluded=682, latest_added=0), cached_panos=2007 cached_in_newest=2007 by_ym={'201603': 362, '201604': 795, '201908': 1, '202107': 849}
+[w12:denylist] banned_walls=282 banned_wall_stations=39
+[w12] collecting Wave 12 candidate walls ...
+[w12:walls] candidate_walls=2729 buildings=1091 sf_walls=1178 2021_core_walls=465 2021_core_buildings=187 banned_skipped=265 banned_recoverable=17 pairs=12994
+[w12:stage1a] evaluating 1391 walls (3888 pairs)
+[w12:stage1a] evaluated 100/1440 station batches (12.8s)
+[w12:stage1a] evaluated 200/1440 station batches (28.6s)
+[w12:stage1a] evaluated 300/1440 station batches (42.7s)
+[w12:stage1a] evaluated 400/1440 station batches (53.1s)
+[w12:stage1a] evaluated 500/1440 station batches (69.8s)
+[w12:stage1a] evaluated 600/1440 station batches (90.1s)
+[w12:stage1a] evaluated 700/1440 station batches (102.3s)
+[w12:stage1a] evaluated 800/1440 station batches (115.4s)
+[w12:stage1a] evaluated 900/1440 station batches (128.3s)
+[w12:stage1a] evaluated 1000/1440 station batches (142.7s)
+[w12:stage1a] evaluated 1100/1440 station batches (163.3s)
+[w12:stage1a] evaluated 1200/1440 station batches (180.6s)
+[w12:stage1a] evaluated 1300/1440 station batches (198.4s)
+[w12:stage1a] evaluated 1400/1440 station batches (207.5s)
+[w12:stage1a] 1391 walls / 3888 candidate pairs over 1440 stations in 213.9s
+[w12:stage1a] accepted 783 walls (94 unique 2021 buildings, 144 2021 walls); total buildings=725
+[w12:stage2a] evaluating 486 walls (1505 pairs)
+[w12:stage2a] evaluated 100/826 station batches (2.8s)
+[w12:stage2a] evaluated 200/826 station batches (6.6s)
+[w12:stage2a] evaluated 300/826 station batches (10.7s)
+[w12:stage2a] evaluated 400/826 station batches (16.5s)
+[w12:stage2a] evaluated 500/826 station batches (21.1s)
+[w12:stage2a] evaluated 600/826 station batches (30.2s)
+[w12:stage2a] evaluated 700/826 station batches (38.2s)
+[w12:stage2a] evaluated 800/826 station batches (41.9s)
+[w12:stage2a] 486 walls / 1505 candidate pairs over 826 stations in 45.2s
+[w12:stage2a] +83 accepted -> walls=866, 2021 buildings=101, citywide buildings=777
+[w12:stage2b] multi-station stitch tasks=466 (2021=238)
+[w12:stage2b] stitched 50/466 walls (1 ok, 1.9s)
+[w12:stage2b] stitched 100/466 walls (2 ok, 4.3s)
+[w12:stage2b] stitched 150/466 walls (2 ok, 6.3s)
+[w12:stage2b] stitched 200/466 walls (3 ok, 8.8s)
+[w12:stage2b] stitched 250/466 walls (4 ok, 12.6s)
+[w12:stage2b] stitched 300/466 walls (10 ok, 19.8s)
+[w12:stage2b] stitched 350/466 walls (20 ok, 24.8s)
+[w12:stage2b] stitched 400/466 walls (24 ok, 32.0s)
+[w12:stage2b] stitched 450/466 walls (29 ok, 37.6s)
+[w12:stage2b] 466 walls -> 33 ok (29 multi-station stitched) in 39.9s
+[w12:stage2b] +33 accepted via stitch pool -> walls=899, 2021 walls=191, 2021 buildings=110, citywide buildings=789
+[w12:stage3:0] top-up 180 walls (534 pairs); current walls=899 est_pages=11.1
+[w12:stage3_0] evaluated 100/386 station batches (7.2s)
+[w12:stage3_0] evaluated 200/386 station batches (10.9s)
+[w12:stage3_0] evaluated 300/386 station batches (16.2s)
+[w12:stage3_0] 180 walls / 534 candidate pairs over 386 stations in 22.1s
+[w12:stage3:1] top-up 180 walls (486 pairs); current walls=1070 est_pages=12.6
+[w12:stage3_1] evaluated 100/327 station batches (5.2s)
+[w12:stage3_1] evaluated 200/327 station batches (9.4s)
+[w12:stage3_1] evaluated 300/327 station batches (13.5s)
+[w12:stage3_1] 180 walls / 486 candidate pairs over 327 stations in 15.4s
+[w12:stage3] decisions walls=1228 est_pages=13.7 2021_blds=110 citywide_blds=789
+[w12:render] rendering 1195 single tiles ...
+[w12:render] done in 14.2s
+[w12:items] accepted 1228 walls / 789 buildings (110 2021 buildings); stitched_used=29 recoverable_bans_recovered=9
+[w12:w3] W3 tiers: tier0=198 tier1=1030 {'tier0': {'count': 198, 'estimated_tile_area_px': 48213362, 'corridor_counts': {'孝贤大道': 39, '建设路': 42, '湖凌三路': 33, '湖陵二路': 42, '观鱼大街': 42}, 'priority_min': 45.3951, 'priority_max': 82.1344}, 'tier1': {'count': 1030, 'estimated_tile_area_px': 135067977, 'corridor_counts': {'default_core': 27, 'default_south': 641, '建设路': 3, '湖凌三路': 139, '湖陵二路': 27, '鱼新一路': 100, '鱼新二路': 93}, 'priority_min': 15.5117, 'priority_max': 55.6811}, 'total': 1228}
+[w12:atlas] 35.17 MB > 32 MiB at q=86; reducing max tier1 atlases 12 -> 11
+[w12:atlas] 35.17 MB > 32 MiB at q=86; reducing max tier1 atlases 11 -> 10
+[w12:atlas] 35.17 MB > 32 MiB at q=86; reducing max tier1 atlases 10 -> 9
+[w12:atlas] 35.17 MB > 32 MiB at q=86; reducing max tier1 atlases 9 -> 8
+[w12:atlas] still 34.23 MB > 32 MiB; dropping 58 tail items
+[w12:atlas] still 34.23 MB > 32 MiB; dropping 58 tail items
+[w12:atlas] still 34.23 MB > 32 MiB; dropping 58 tail items
+[w12:atlas] still 34.23 MB > 32 MiB; dropping 58 tail items
+[w12:atlas] still 34.23 MB > 32 MiB; dropping 58 tail items
+[w12:atlas] still 34.23 MB > 32 MiB; dropping 58 tail items

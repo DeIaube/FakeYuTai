@@ -1,0 +1,20 @@
+[project]
+name = "yutai-map-compiler"
+version = "0.1.0"
+description = "鱼台县城 3D 骑行试点 —— 原始地理数据抓取、IR 编译与 2D 体检工具"
+requires-python = ">=3.13"
+dependencies = [
+    "duckdb>=1.1",
+    "shapely>=2.0",
+    "pyproj>=3.6",
+    "networkx>=3.3",
+    "pydantic>=2.9",
+    "requests>=2.32",
+    "pillow>=10.0",
+    "fonttools>=4.53",
+    "pyarrow>=17.0",
+    "xxhash>=3.5",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,2723 @@
+{
+ "schema": "div4-streetview-corridor-spec/v1",
+ "generated": "2026-12-24",
+ "generator": "Wave 12 Campaign A — Streetview Corridor Surveyor #4 (Slot 10)",
+ "scope": {
+  "assignedCorridors": [
+   "鱼新一路全线",
+   "鱼新二路全线",
+   "人民商场 / 飞跃时代广场商圈周边"
+  ],
+  "repoReadOnly": true,
+  "coordinateSystem": "local ENU metres: +X east, +Z south (IR header projection aeqd lon_0=116.64484 lat_0=35.00568)"
+ },
+ "dataSources": {
+  "ir": "public/data/yutai-ir.json.gz",
+  "streetview": "Baidu Panorama mapsv0.bdimg.com qt=qsdata/sdata/pdata (2016 captures; latest = max TimeLine per spot)",
+  "stationCache": "/tmp/yutai-sv-freshness/latest_yutai_stations.json + /tmp/yutai-sv-freshness/sdata/*.json (4214 records) + /tmp/yutai-sv-cache/panos (1276 cached) + 121 new panos stitched to /tmp/div4_w12_s10/panos",
+  "coordTransform": "tools/streetview-pipeline/sv_coords.py (bd09mc→bd09→gcj02→wgs84→AEQD local); station locals taken from latest_yutai_stations.json (pyproj AEQD); new station locals via bd09mc→wgs84 spherical AEQD (≤3.4 m, cross-checked)"
+ },
+ "freshnessSummary": {
+  "鱼新一路": "2016-04-12 (TimeLine max 201604 for 140/140 stations; no newer capture in Baidu graph)",
+  "鱼新二路": "2016-03-29 (267/278) + 2016-04-12 (11/278 east end); TimeLine max == own date for all; no newer capture",
+  "湖陵一路": "2016-04-05 (40 stations; TimeLine max 201604)",
+  "文昌路": "2016-04-12 (all stations; TimeLine max 201604)",
+  "人民商场内部巷道": "2016-04-12 (rd_0167 alley)",
+  "note": "2021-07 imagery in Yutai exists ONLY on 观鱼大街/建设路/孝贤大道/湖凌三路/湖陵二路-north (nearest 2021 pano >1 km north of this district); live qsdata spot-checks at 27 points on this district returned 201603/201604 only"
+ },
+ "corridors": [
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "extentXZ": {
+    "xMin": -807.0,
+    "xMax": 1201.1,
+    "note": "IR centerline x -807.03→1201.11 (z 712.6→742.2, east end bends SE); Baidu streetview stations cover x -807→991 only (east bend x 991–1201 has no 2016 stations)"
+   },
+   "captureDates": [
+    "2016-04-12"
+   ],
+   "captureFreshness": "sdata.TimeLine max = 201604 for all 140 stations (139 single-epoch 201604, 1 spot 201603→201604); no 2019/2021 capture exists on this corridor (nearest 2021 pano is 建设路, >1 km north). Live qsdata/sdata spot-checks at 12 points along the corridor all returned Date=20160412, TimeLine max=201604.",
+   "stationsAvailable": 140,
+   "stationsSampled": 98,
+   "stationsGapVerifiedExtra": 57,
+   "typicalSetbackFromCenterlineM": 17.5,
+   "setbackRangeM": [
+    11.6,
+    24.0
+   ],
+   "setbackBasis": "IR street_shophouse front-edge distance median 18.1 m (band 11.6–29.8); observed facade-to-centreline 11–22 m (kerb+sidewalk 8.5 m + 0–12 m concrete apron)",
+   "typicalFloors": {
+    "min": 1,
+    "median": 2,
+    "max": 16,
+    "streetWallShophouses": "2–6F (2F dominant west/mid corridor; 3–6F mixed; 11–15F high-rise towers behind east end x 890–980)"
+   },
+   "groundFloorHeightM": 3.6,
+   "groundFloorHeightRangeM": [
+    3.2,
+    4.2
+   ],
+   "groundFloorHeightBasis": "IR floor_height_m median 3.1 m + observed 1F shopfront height ~3.6–4.0 m; mall/civic podium 4.2 m",
+   "facadePaletteSummary": {
+    "white_strip_tile_90s": 0.36,
+    "cream_tan_stone_paint": 0.2,
+    "grey_cement_plaster": 0.18,
+    "red_brick": 0.08,
+    "glass_curtain": 0.02,
+    "blue_red_steel_awnings_signbands": 0.1,
+    "pitched_roofs": 0.06,
+    "basis": "pano-view colour classification over 98 stations × 2 sides (white/grey tile 38.6%, warm cream/tan 6.5%, grey plaster 10.8%, red brick 8.9%, blue/glass/sign 16.4%, other/dark 17.8%) adjudicated visually; glass_curtain limited to 飞跃/新天地/China Mobile"
+   },
+   "forecourtPavingStyle": "predominantly bare grey concrete slab / worn asphalt apron directly in front of 2F shophouses (kerb 0.15 m), with dirt/gravel shoulders at older 1F courtyard houses; no red-grey Dutch brick along this corridor; NO real grass/lawn anywhere on either frontage (only street-tree pits and small residential-compound hedges behind walls)",
+   "notes": [
+    "continuously commercial 2016 corridor: 2F 门市房/商住楼 rows with sign bands, 5–6F white-tile 商住楼 clusters near 湖陵一路/湖陵三路/湖陵二路 junctions, old 1F mud-brick courtyard houses at x 700–735 S and x 810–860 N",
+    "two large open forecourts legitimately interrupt the wall: SINOPEC gas station (N, x 427–463) and 飞跃时代广场 mall forecourt/hedge (S, x 342–409)",
+    "compound/hoarding segments: N x 100–62 (billboard hoarding + demolition lot), S x -715→-764 (long walled compound with faded ads) and S x -637→-660 (old 1F brick houses)"
+   ]
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "extentXZ": {
+    "xMin": -807.0,
+    "xMax": 1201.1,
+    "note": "IR centerline x -807.03→1201.11 (z 962.6→924.1); Baidu stations extend further west to x -995 (outside IR road) and cover x -995→999; east of x 999 no 2016 stations"
+   },
+   "captureDates": [
+    "2016-03-29",
+    "2016-04-12"
+   ],
+   "captureFreshness": "sdata.TimeLine max: 267/278 stations 201603 (2016-03-29), 11/278 stations 201604 (2016-04-12, east end); 2 spots have TimeLine [201603,201604] upgraded to 201604; no newer capture exists. Live qsdata/sdata spot-checks at 12 corridor points returned 20160329/20160412 with TimeLine max == own capture.",
+   "stationsAvailable": 278,
+   "stationsSampled": 83,
+   "stationsGapVerifiedExtra": 61,
+   "typicalSetbackFromCenterlineM": 16.5,
+   "setbackRangeM": [
+    11.6,
+    24.0
+   ],
+   "setbackBasis": "IR street_shophouse front-edge distance median 17.1 m; observed facade-to-centreline 11–22 m",
+   "typicalFloors": {
+    "min": 1,
+    "median": 2,
+    "max": 18,
+    "streetWallShophouses": "2–6F (2F 门市房 rows dominant; 5–6F white-tile/red-brick 商住楼 clusters at west x -765..-640, centre x -158..-53, east x 397–470 & 800–940; 18F residential towers behind 小区 gates at x≈176 & 235)"
+   },
+   "groundFloorHeightM": 3.6,
+   "groundFloorHeightRangeM": [
+    3.2,
+    4.2
+   ],
+   "groundFloorHeightBasis": "IR floor_height_m median 3.1 m + observed 1F shopfront ~3.6–4.0 m; hospital/station podium 4.2 m",
+   "facadePaletteSummary": {
+    "white_strip_tile_90s": 0.34,
+    "cream_tan_stone_paint": 0.16,
+    "grey_cement_plaster": 0.22,
+    "red_brick": 0.08,
+    "glass_curtain": 0.02,
+    "blue_red_steel_awnings_signbands": 0.1,
+    "pitched_roofs": 0.08,
+    "basis": "pano-view colour classification over 83 stations × 2 sides (white/grey tile 33.2%, warm cream/tan 3.5%, grey plaster 15.3%, red brick 7.9%, blue/sign 22.6%, other/dark 16.6%) adjudicated visually; more grey cement/mud walls (old village houses) than 鱼新一路"
+   },
+   "forecourtPavingStyle": "bare grey concrete apron / worn asphalt with dirt-gravel shoulders; wet-market concrete & open-yard dirt at 文昌路 west row (seafood market); a few small pink/red brick patches at x≈-651; NO real grass on shop frontages — real lawn/hedges exist only inside residential 小区 compounds (S x -680..-640 & x 148–245: clipped hedges, small lawns, gates) and behind the N-side compound wall/market (x -807..-720)",
+   "notes": [
+    "west end S side: 2F white-tile shop row + 5–6F 商住楼; N side x -807..-720 is a walled compound with open-air market (兴贸市场) — legitimate open, not infill",
+    "two hospitals: 鱼台县妇幼保健院 occupies both sides at x 337–427 (pink 4–6F complex with ground-floor clinics)",
+    "鱼台汽车站 bus station forecourt S x -336..-290; 中国建设银行 S x 25–50; 苏宁易购 S x 70–90; 湖陵二路 junction S x 47–71",
+    "N side x 606–735: mixed 2F shop rows + vacant dirt lots (x 636–650, 672–692, 704–714) + old 1F brick houses + market stalls",
+    "S side x 148–245: 小区 hedges/towers + old 1–2F mud-brick houses (only x 180–200 has 6F 商住楼 + 2F 电气 row)"
+   ]
+  },
+  {
+   "roadName": "人民商场 / 飞跃时代广场商圈（湖陵一路·文昌路·鱼新一路·鱼新二路围合街区）",
+   "roadIds": [
+    "rd_0008",
+    "rd_0017",
+    "rd_0009",
+    "rd_0010",
+    "rd_0108",
+    "rd_0112",
+    "rd_0133",
+    "rd_0137",
+    "rd_0142",
+    "rd_0167"
+   ],
+   "extentXZ": {
+    "xMin": 300,
+    "xMax": 800,
+    "zMin": 600,
+    "zMax": 910,
+    "note": "mall landmark footprint x 448.5–511.9, z 709.4–772.8 (6F, glass curtain + beige panels, 24 m); IR models it as bld_01708 commercial_mall 31,261 m² spanning x 413.5–603.2, z 659.6–851.1"
+   },
+   "captureDates": [
+    "2016-04-05",
+    "2016-04-12",
+    "2016-03-29"
+   ],
+   "captureFreshness": "湖陵一路 stations 2016-04-05 (sdata Date 20160405, TimeLine max 201604); 文昌路 stations 2016-04-12 (TimeLine max 201604); 鱼新一路 2016-04-12; 鱼新二路 2016-03-29; mall-area qsdata live check returned 20160329/20160405/20160412, no 2021 capture in the block",
+   "stationsAvailable": 90,
+   "stationsSampled": 39,
+   "stationsGapVerifiedExtra": 0,
+   "typicalSetbackFromCenterlineM": 15.0,
+   "setbackRangeM": [
+    10.0,
+    55.0
+   ],
+   "setbackBasis": "street shop rows 12–18 m; mall glass façade set back 40–55 m behind hedge-lined plaza / forecourt; 湖陵一路 east shop row 12–16 m; 文昌路 west shop row 10–15 m",
+   "typicalFloors": {
+    "min": 1,
+    "median": 2,
+    "max": 16,
+    "streetWallShophouses": "2F 門市房 rows on 湖陵一路 east (z 780–866) & 文昌路 west (z 651–824); 4–6F 商住/商业 corner at 鱼新宾馆/三棵树 (z 645–668); mall 6F; 6–18F towers behind (x≈460–560 z≈700–850)"
+   },
+   "groundFloorHeightM": 3.8,
+   "groundFloorHeightRangeM": [
+    3.2,
+    4.6
+   ],
+   "groundFloorHeightBasis": "IR floor_height_m: street_shophouse 3.1, mall/civic 4.2; mall 6F/24 m",
+   "facadePaletteSummary": {
+    "white_strip_tile_90s": 0.48,
+    "cream_tan_stone_paint": 0.12,
+    "grey_cement_plaster": 0.12,
+    "red_brick": 0.06,
+    "glass_curtain": 0.1,
+    "blue_red_steel_awnings_signbands": 0.07,
+    "pitched_roofs": 0.05,
+    "basis": "pano-view colour classification over mall-west 13 + mall-east 16 stations (white tile 53–56%, cream 3.5–8.8%, grey 7–14%, red brick 6–7.5%, glass/blue 10–11% incl. mall blue curtain wall) adjudicated visually; mall = blue glass curtain + beige stone panels"
+   },
+   "forecourtPavingStyle": "湖陵一路 east sidewalk: grey concrete slabs with a red-grey Dutch-brick band along the kerb (observed z 790–860); 文昌路 west: bare concrete/dirt apron for seafood stalls; mall forecourt: paved plaza with clipped hedge planters + trees along 湖陵一路 (z 645–780) — NO real lawn/grass; 鱼新二路 N side x 440–600 is a 2F shop row (real) that IR currently absorbs into the oversized bld_01708 mall footprint",
+   "perimeterStreets": {
+    "west": "湖陵一路 (rd_0008) z 600–905 — 5F 商住 (飞艺美业/程家小吃部/鱼新宾馆) z 600–645; 三棵树健康漆/鱼新宾馆/金彭 4–5F corner z 645–668; mall glass façade + hedge/plaza z 668–780; 2F shop row z 780–866 (粥麦饼/眼镜/洲达皮鞋/山东省农村信用社/湖西大药房)",
+    "east": "文昌路 (rd_0017) z 600–905 — 2F 羊汤馆/宾馆 row z 651–734; 2F 海鲜/甲鱼 market row z 743–824; 2F white-tile row + 建材 shops z 824–905",
+    "north": "鱼新一路 (rd_0009) S side x 330–600 — 飞跃时代广场 mall forecourt (x 342–409, exclude), 湖陵一路 junction (x 296–318), 人民商场/中国移动 5F row (x 260–292, gap), then existing 2F/5F row x 590–700 (线缆工具/建华纸杯 row)",
+    "south": "鱼新二路 (rd_0010) N side x 330–600 — 鱼台县妇幼保健院 4–6F complex (x 337–409, gap), existing 2F shops row x 410–600 currently covered by IR mall footprint, 文昌路 junction x 740–762",
+    "interior": "rd_0108/rd_0112/rd_0133/rd_0137/rd_0142/rd_0167 are pedestrian paths/alleys; rd_0167 (x≈590–607) is a narrow old-village alley of 1–2F yellow mud-plaster courtyard houses (x 590–604, z 620–863) behind the mall"
+   },
+   "notes": [
+    "IR has NO street-facing buildings along 湖陵一路 east side z 668–894 (mall forecourt + 2F row) and only sparse footprints on 文昌路 west z 651–824 → the mall block perimeter street wall is mostly missing in IR",
+    "real 2F shophouse row also fronts 鱼新二路 N side x≈440–600 (莱利灯饰/三鑫酒店/新时代窗帘) in front of the mall — IR covers it with the oversized bld_01708 footprint (note, not an empty gap)"
+   ]
+  }
+ ],
+ "osmStreetWallGaps": [
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    979.7,
+    666.5
+   ],
+   "endXZ": [
+    911.4,
+    643.6
+   ],
+   "midXZ": [
+    945.6,
+    655.1
+   ],
+   "startXZ_at_12m_setback": [
+    983.5,
+    655.2
+   ],
+   "endXZ_at_12m_setback": [
+    915.3,
+    632.3
+   ],
+   "sStart": 234,
+   "sEnd": 306,
+   "lengthM": 72,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 6,
+   "recommendedDepthM": 14,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "6F white-tile 商住楼 row with ground-floor shops; 11-15F towers behind",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新一路 × 文昌路' is 126 m outside gap; clear of water: nearest 西支河 vertex 551 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 429 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    772.4,
+    601.8
+   ],
+   "endXZ": [
+    744.5,
+    603.6
+   ],
+   "midXZ": [
+    758.5,
+    602.7
+   ],
+   "startXZ_at_12m_setback": [
+    771.6,
+    589.8
+   ],
+   "endXZ_at_12m_setback": [
+    743.7,
+    591.6
+   ],
+   "sStart": 452,
+   "sEnd": 480,
+   "lengthM": 28,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F white/pink-tile shophouse row (洋河蓝色经典 etc.), west of 文昌路 junction",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新一路 × 文昌路' is 4 m outside gap; clear of water: nearest 西支河 vertex 451 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 267 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    12.5,
+    657.4
+   ],
+   "endXZ": [
+    -17.4,
+    659.6
+   ],
+   "midXZ": [
+    -2.5,
+    658.5
+   ],
+   "startXZ_at_12m_setback": [
+    11.6,
+    645.4
+   ],
+   "endXZ_at_12m_setback": [
+    -18.3,
+    647.6
+   ],
+   "sStart": 1214,
+   "sEnd": 1244,
+   "lengthM": 30,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 4,
+   "recommendedDepthM": 14,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "4F commercial/residential row (正大营业厅/联通手机卖场/宾馆) with street trees",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵二路 × 鱼新一路' is 16 m outside gap; clear of water: nearest 西支河 vertex 414 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 441 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    -338.6,
+    682.7
+   ],
+   "endXZ": [
+    -375.5,
+    685.4
+   ],
+   "midXZ": [
+    -357.0,
+    684.0
+   ],
+   "startXZ_at_12m_setback": [
+    -339.5,
+    670.7
+   ],
+   "endXZ_at_12m_setback": [
+    -376.4,
+    673.4
+   ],
+   "sStart": 1566,
+   "sEnd": 1603,
+   "lengthM": 37,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 3,
+   "recommendedDepthM": 13,
+   "dominantMaterial": "cream_stucco",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2-3F shophouse row (周黑鸭/蓝色经典超市/酒楼/保罗国际); one ~5m alley at x~-346",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新一路' is 65 m outside gap; clear of water: nearest 西支河 vertex 361 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 592 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    -402.4,
+    687.3
+   ],
+   "endXZ": [
+    -429.4,
+    689.3
+   ],
+   "midXZ": [
+    -415.9,
+    688.3
+   ],
+   "startXZ_at_12m_setback": [
+    -403.3,
+    675.3
+   ],
+   "endXZ_at_12m_setback": [
+    -430.2,
+    677.3
+   ],
+   "sStart": 1630,
+   "sEnd": 1657,
+   "lengthM": 27,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 3,
+   "recommendedDepthM": 13,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2-3F row: GREE 格力/农业技术推广中心/新日电动 + 3F 中国司法",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新一路' is 11 m outside gap; clear of water: nearest 西支河 vertex 354 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 633 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    -472.3,
+    692.2
+   ],
+   "endXZ": [
+    -527.2,
+    695.5
+   ],
+   "midXZ": [
+    -499.7,
+    693.8
+   ],
+   "startXZ_at_12m_setback": [
+    -473.0,
+    680.2
+   ],
+   "endXZ_at_12m_setback": [
+    -527.9,
+    683.5
+   ],
+   "sStart": 1700,
+   "sEnd": 1755,
+   "lengthM": 55,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 3,
+   "recommendedDepthM": 13,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2-3F row west of 湖陵三路 junction: 洋河大曲 corner + 小刀/豪爵/钱江电动车 shops",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新一路' is 4 m outside gap; clear of water: nearest 西支河 vertex 320 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 695 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    -656.9,
+    703.4
+   ],
+   "endXZ": [
+    -692.8,
+    705.6
+   ],
+   "midXZ": [
+    -674.9,
+    704.5
+   ],
+   "startXZ_at_12m_setback": [
+    -657.6,
+    691.4
+   ],
+   "endXZ_at_12m_setback": [
+    -693.6,
+    693.6
+   ],
+   "sStart": 1885,
+   "sEnd": 1921,
+   "lengthM": 36,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F white-tile shophouse row behind street trees (小净水暖卫浴中心 etc.)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新一路' is 189 m outside gap; clear of water: nearest 西支河 vertex 265 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 836 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    692.6,
+    607.0
+   ],
+   "endXZ": [
+    602.8,
+    612.8
+   ],
+   "midXZ": [
+    647.7,
+    609.9
+   ],
+   "startXZ_at_12m_setback": [
+    693.4,
+    618.9
+   ],
+   "endXZ_at_12m_setback": [
+    603.6,
+    624.8
+   ],
+   "sStart": 532,
+   "sEnd": 622,
+   "lengthM": 90,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "continuous 2F row: 建华纸杯 + 线缆工具/三角带大全",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新一路 × 文昌路' is 84 m outside gap; clear of water: nearest 西支河 vertex 462 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 169 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    290.5,
+    633.9
+   ],
+   "endXZ": [
+    259.6,
+    636.6
+   ],
+   "midXZ": [
+    275.1,
+    635.2
+   ],
+   "startXZ_at_12m_setback": [
+    291.5,
+    645.9
+   ],
+   "endXZ_at_12m_setback": [
+    260.6,
+    648.5
+   ],
+   "sStart": 935,
+   "sEnd": 966,
+   "lengthM": 31,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 5,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "cream_stucco",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "5F 人民商场/中国移动手机卖场 row west of 湖陵一路 junction",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵一路 × 鱼新一路' is 8 m outside gap; clear of water: nearest 西支河 vertex 463 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 187 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -506.2,
+    694.2
+   ],
+   "endXZ": [
+    -535.1,
+    696.0
+   ],
+   "midXZ": [
+    -520.7,
+    695.1
+   ],
+   "startXZ_at_12m_setback": [
+    -505.5,
+    706.2
+   ],
+   "endXZ_at_12m_setback": [
+    -534.4,
+    708.0
+   ],
+   "sStart": 1734,
+   "sEnd": 1763,
+   "lengthM": 29,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 3,
+   "recommendedDepthM": 14,
+   "dominantMaterial": "grey_plaster",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "3F grey-brick commercial row (陶瓷淋浴房/沛县小吃)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新一路' is 38 m outside gap; clear of water: nearest 西支河 vertex 312 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 711 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新一路",
+   "roadId": "rd_0009",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -660.9,
+    703.7
+   ],
+   "endXZ": [
+    -693.8,
+    705.7
+   ],
+   "midXZ": [
+    -677.4,
+    704.7
+   ],
+   "startXZ_at_12m_setback": [
+    -660.2,
+    715.6
+   ],
+   "endXZ_at_12m_setback": [
+    -693.1,
+    717.6
+   ],
+   "sStart": 1889,
+   "sEnd": 1922,
+   "lengthM": 33,
+   "setbackFromCenterlineM": 17.5,
+   "recommendedFloors": 6,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "6F white-tile 商住楼 with ground shops (小学水暖卫浴中心/伟星)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新一路' is 193 m outside gap; clear of water: nearest 西支河 vertex 264 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 838 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -765.1,
+    959.7
+   ],
+   "endXZ": [
+    -743.2,
+    958.2
+   ],
+   "midXZ": [
+    -754.2,
+    958.9
+   ],
+   "startXZ_at_12m_setback": [
+    -764.3,
+    971.7
+   ],
+   "endXZ_at_12m_setback": [
+    -742.4,
+    970.1
+   ],
+   "sStart": 42,
+   "sEnd": 64,
+   "lengthM": 22,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F white-tile shophouse row (洋河蓝色经典 etc.)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新二路' is 290 m outside gap; clear of water: nearest 西支河 vertex 487 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 1062 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -743.2,
+    958.2
+   ],
+   "endXZ": [
+    -681.3,
+    953.9
+   ],
+   "midXZ": [
+    -712.3,
+    956.0
+   ],
+   "startXZ_at_12m_setback": [
+    -742.4,
+    970.1
+   ],
+   "endXZ_at_12m_setback": [
+    -680.5,
+    965.9
+   ],
+   "sStart": 64,
+   "sEnd": 126,
+   "lengthM": 62,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 6,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "5-6F white-tile 商住楼 with shops (汽车/便利/小学水暖卫浴中心)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新二路' is 228 m outside gap; clear of water: nearest 西支河 vertex 491 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 1031 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -670.4,
+    953.1
+   ],
+   "endXZ": [
+    -655.4,
+    952.1
+   ],
+   "midXZ": [
+    -662.9,
+    952.6
+   ],
+   "startXZ_at_12m_setback": [
+    -669.5,
+    965.1
+   ],
+   "endXZ_at_12m_setback": [
+    -654.6,
+    964.1
+   ],
+   "sStart": 137,
+   "sEnd": 152,
+   "lengthM": 15,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 6,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "6F white-tile 商住楼 with ground-floor shops (小学水暖卫浴中心)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新二路' is 202 m outside gap; clear of water: nearest 西支河 vertex 499 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 995 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -474.8,
+    939.6
+   ],
+   "endXZ": [
+    -457.9,
+    938.4
+   ],
+   "midXZ": [
+    -466.3,
+    939.0
+   ],
+   "startXZ_at_12m_setback": [
+    -474.0,
+    951.5
+   ],
+   "endXZ_at_12m_setback": [
+    -457.0,
+    950.3
+   ],
+   "sStart": 333,
+   "sEnd": 350,
+   "lengthM": 17,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 4,
+   "recommendedDepthM": 15,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "4F 欧派兰家具 corner + 3F white-tile shophouse row, west of 湖陵三路 junction",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新二路' is 4 m outside gap; clear of water: nearest 西支河 vertex 560 m; clear of landmarks: nearest carve huling2_xizhi_bridge edge 864 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -157.9,
+    914.0
+   ],
+   "endXZ": [
+    -110.0,
+    910.0
+   ],
+   "midXZ": [
+    -133.9,
+    912.0
+   ],
+   "startXZ_at_12m_setback": [
+    -156.9,
+    925.9
+   ],
+   "endXZ_at_12m_setback": [
+    -109.0,
+    922.0
+   ],
+   "sStart": 651,
+   "sEnd": 699,
+   "lengthM": 48,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 5,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "red_brick",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "5F red-brick/white 商住楼 + 2F shop base (意尔康/海澜之家/杉杉家纺/以纯); rd_0029 lane is on the north side only",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵二路 × 鱼新二路' is 156 m outside gap; clear of water: nearest 西支河 vertex 659 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 593 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -96.1,
+    908.9
+   ],
+   "endXZ": [
+    -71.2,
+    906.9
+   ],
+   "midXZ": [
+    -83.6,
+    907.9
+   ],
+   "startXZ_at_12m_setback": [
+    -95.1,
+    920.9
+   ],
+   "endXZ_at_12m_setback": [
+    -70.2,
+    918.8
+   ],
+   "sStart": 713,
+   "sEnd": 738,
+   "lengthM": 25,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 5,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "red_brick",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "5F red-brick 商住楼 + 2F shop base (Haier 海尔/杉杉家纺/以纯) — ends before the rd_0030 T-junction",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵二路 × 鱼新二路' is 117 m outside gap; clear of water: nearest 西支河 vertex 656 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 544 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    -12.3,
+    902.8
+   ],
+   "endXZ": [
+    23.6,
+    900.4
+   ],
+   "midXZ": [
+    5.7,
+    901.6
+   ],
+   "startXZ_at_12m_setback": [
+    -11.5,
+    914.8
+   ],
+   "endXZ_at_12m_setback": [
+    24.4,
+    912.4
+   ],
+   "sStart": 797,
+   "sEnd": 833,
+   "lengthM": 36,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 5,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "cream_stucco",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "4-5F 米色/white 商住楼 + 2F shop base (TESZUNNI 男装/金彭)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵二路 × 鱼新二路' is 22 m outside gap; clear of water: nearest 西支河 vertex 657 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 457 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    157.1,
+    889.0
+   ],
+   "endXZ": [
+    178.0,
+    887.3
+   ],
+   "midXZ": [
+    167.6,
+    888.2
+   ],
+   "startXZ_at_12m_setback": [
+    158.1,
+    901.0
+   ],
+   "endXZ_at_12m_setback": [
+    179.1,
+    899.2
+   ],
+   "sStart": 967,
+   "sEnd": 988,
+   "lengthM": 21,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 6,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "6F white-tile 商住楼 with shops (vivo/金彭/名烟名酒) + 2F 德力西电气 row",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵二路 × 鱼新二路' is 85 m outside gap; clear of water: nearest 西支河 vertex 678 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 301 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    397.3,
+    869.4
+   ],
+   "endXZ": [
+    565.9,
+    857.1
+   ],
+   "midXZ": [
+    481.6,
+    863.2
+   ],
+   "startXZ_at_12m_setback": [
+    398.2,
+    881.4
+   ],
+   "endXZ_at_12m_setback": [
+    566.7,
+    869.0
+   ],
+   "sStart": 1208,
+   "sEnd": 1377,
+   "lengthM": 169,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "continuous 2F shophouse row (远南拉面馆/宏福装饰/美佳装饰/欣欣建材/老韩建材)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵一路 × 鱼新二路' is 63 m outside gap; clear of water: nearest 西支河 vertex 709 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 78 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    812.4,
+    854.5
+   ],
+   "endXZ": [
+    852.7,
+    861.8
+   ],
+   "midXZ": [
+    832.6,
+    858.1
+   ],
+   "startXZ_at_12m_setback": [
+    810.3,
+    866.3
+   ],
+   "endXZ_at_12m_setback": [
+    850.6,
+    873.6
+   ],
+   "sStart": 1625,
+   "sEnd": 1666,
+   "lengthM": 41,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F white-tile shophouse row (雪峰窗帘/天成名门/Haier/门窗)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新二路 × 文昌路' is 55 m outside gap; clear of water: nearest 西支河 vertex 714 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 327 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "S",
+   "sideLabel": "south side of road (z larger)",
+   "startXZ": [
+    887.2,
+    867.9
+   ],
+   "endXZ": [
+    933.5,
+    876.2
+   ],
+   "midXZ": [
+    910.3,
+    872.1
+   ],
+   "startXZ_at_12m_setback": [
+    885.1,
+    879.7
+   ],
+   "endXZ_at_12m_setback": [
+    931.3,
+    888.0
+   ],
+   "sStart": 1701,
+   "sEnd": 1748,
+   "lengthM": 47,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2-3F white-tile shophouse row (田家老店/装饰/日丰/旺旺超市)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新二路 × 文昌路' is 131 m outside gap; clear of water: nearest 西支河 vertex 744 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 406 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    -257.5,
+    922.2
+   ],
+   "endXZ": [
+    -219.7,
+    919.0
+   ],
+   "midXZ": [
+    -238.6,
+    920.6
+   ],
+   "startXZ_at_12m_setback": [
+    -258.5,
+    910.2
+   ],
+   "endXZ_at_12m_setback": [
+    -220.6,
+    907.1
+   ],
+   "sStart": 551,
+   "sEnd": 589,
+   "lengthM": 38,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F shophouse row with colourful sign bands (温州小吃/九九鸭脖/电动车)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵三路 × 鱼新二路' is 170 m outside gap; clear of water: nearest 西支河 vertex 623 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 697 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    -72.2,
+    906.9
+   ],
+   "endXZ": [
+    -47.2,
+    905.1
+   ],
+   "midXZ": [
+    -59.7,
+    906.0
+   ],
+   "startXZ_at_12m_setback": [
+    -73.1,
+    895.0
+   ],
+   "endXZ_at_12m_setback": [
+    -48.0,
+    893.2
+   ],
+   "sStart": 737,
+   "sEnd": 762,
+   "lengthM": 25,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 5,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "5F white-tile 商住楼 with 2F shop base (聚惠/佳新源/瓷砖/日丰); rd_0030 T-junction is on the south side only",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵二路 × 鱼新二路' is 93 m outside gap; clear of water: nearest 西支河 vertex 655 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 520 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    26.6,
+    900.2
+   ],
+   "endXZ": [
+    42.6,
+    899.1
+   ],
+   "midXZ": [
+    34.6,
+    899.7
+   ],
+   "startXZ_at_12m_setback": [
+    25.8,
+    888.2
+   ],
+   "endXZ_at_12m_setback": [
+    41.8,
+    887.2
+   ],
+   "sStart": 836,
+   "sEnd": 852,
+   "lengthM": 16,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 6,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "cream_stucco",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "5-6F 商住楼 + 2F shops east of 湖陵二路 west corner (金彭电动车)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵二路 × 鱼新二路' is 3 m outside gap; clear of water: nearest 西支河 vertex 658 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 429 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    337.5,
+    873.8
+   ],
+   "endXZ": [
+    409.3,
+    868.5
+   ],
+   "midXZ": [
+    373.4,
+    871.2
+   ],
+   "startXZ_at_12m_setback": [
+    336.6,
+    861.8
+   ],
+   "endXZ_at_12m_setback": [
+    408.4,
+    856.6
+   ],
+   "sStart": 1148,
+   "sEnd": 1220,
+   "lengthM": 72,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 5,
+   "recommendedDepthM": 16,
+   "dominantMaterial": "cream_stucco",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "4-6F 鱼台县妇幼保健院 complex (pink/cream) with ground-floor clinics/shops on 门诊楼",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵一路 × 鱼新二路' is 3 m outside gap; clear of water: nearest 西支河 vertex 699 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 124 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "鱼新二路",
+   "roadId": "rd_0010",
+   "side": "N",
+   "sideLabel": "north side of road (z smaller)",
+   "startXZ": [
+    614.7,
+    853.5
+   ],
+   "endXZ": [
+    632.7,
+    852.2
+   ],
+   "midXZ": [
+    623.7,
+    852.8
+   ],
+   "startXZ_at_12m_setback": [
+    613.9,
+    841.5
+   ],
+   "endXZ_at_12m_setback": [
+    631.8,
+    840.2
+   ],
+   "sStart": 1426,
+   "sEnd": 1444,
+   "lengthM": 18,
+   "setbackFromCenterlineM": 16.5,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-03-29",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F pink/white-tile 商住楼 row (利民批发部/百货日化/家电/家具) east of rd_0167 alley mouth",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新二路 × 文昌路' is 111 m outside gap; clear of water: nearest 西支河 vertex 706 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 138 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "湖陵一路",
+   "roadId": "rd_0008",
+   "side": "E",
+   "sideLabel": "east side of road (mall-block west edge)",
+   "startXZ": [
+    307.1,
+    645.4
+   ],
+   "endXZ": [
+    308.9,
+    666.3
+   ],
+   "midXZ": [
+    308.0,
+    655.9
+   ],
+   "startXZ_at_12m_setback": [
+    319.1,
+    644.4
+   ],
+   "endXZ_at_12m_setback": [
+    320.9,
+    665.3
+   ],
+   "sStart": 431,
+   "sEnd": 452,
+   "lengthM": 21,
+   "setbackFromCenterlineM": 15.0,
+   "recommendedFloors": 4,
+   "recommendedDepthM": 15,
+   "dominantMaterial": "cream_stucco",
+   "hasShopfront": true,
+   "captureDate": "2016-04-05",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "4-5F 三棵树健康漆/鱼新宾馆/金彭 commercial corner building at mall NW corner",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵一路 × 鱼新一路' is 5 m outside gap; clear of water: nearest 西支河 vertex 482 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 148 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "湖陵一路",
+   "roadId": "rd_0008",
+   "side": "E",
+   "sideLabel": "east side of road (mall-block west edge)",
+   "startXZ": [
+    318.7,
+    780.9
+   ],
+   "endXZ": [
+    325.8,
+    863.6
+   ],
+   "midXZ": [
+    322.3,
+    822.2
+   ],
+   "startXZ_at_12m_setback": [
+    330.7,
+    779.9
+   ],
+   "endXZ_at_12m_setback": [
+    337.8,
+    862.6
+   ],
+   "sStart": 567,
+   "sEnd": 650,
+   "lengthM": 83,
+   "setbackFromCenterlineM": 15.0,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-05",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F white-tile shophouse row along mall-block west edge (粥麦饼/眼镜/洲达皮鞋/山东省农村信用社/湖西大药房)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '湖陵一路 × 鱼新二路' is 3 m outside gap; clear of water: nearest 西支河 vertex 648 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 134 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "文昌路",
+   "roadId": "rd_0017",
+   "side": "W",
+   "sideLabel": "west side of road (mall-block east edge)",
+   "startXZ": [
+    753.7,
+    823.5
+   ],
+   "endXZ": [
+    764.8,
+    743.3
+   ],
+   "midXZ": [
+    759.3,
+    783.4
+   ],
+   "startXZ_at_12m_setback": [
+    741.8,
+    821.9
+   ],
+   "endXZ_at_12m_setback": [
+    752.9,
+    741.7
+   ],
+   "sStart": 273,
+   "sEnd": 354,
+   "lengthM": 81,
+   "setbackFromCenterlineM": 15.0,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F white-tile shop/海鲜 row along mall-block east edge (高洪桥螃蟹甲鱼专卖店/喜顺甲鱼/永康活鱼行/小光活鱼行)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新二路 × 文昌路' is 12 m outside gap; clear of water: nearest 西支河 vertex 632 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 238 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  },
+  {
+   "roadName": "文昌路",
+   "roadId": "rd_0017",
+   "side": "W",
+   "sideLabel": "west side of road (mall-block east edge)",
+   "startXZ": [
+    766.0,
+    734.4
+   ],
+   "endXZ": [
+    777.5,
+    651.2
+   ],
+   "midXZ": [
+    771.7,
+    692.8
+   ],
+   "startXZ_at_12m_setback": [
+    754.1,
+    732.7
+   ],
+   "endXZ_at_12m_setback": [
+    765.6,
+    649.5
+   ],
+   "sStart": 363,
+   "sEnd": 447,
+   "lengthM": 84,
+   "setbackFromCenterlineM": 15.0,
+   "recommendedFloors": 2,
+   "recommendedDepthM": 12,
+   "dominantMaterial": "white_tile",
+   "hasShopfront": true,
+   "captureDate": "2016-04-12",
+   "captureSource": "Baidu Panorama 2016 streetview (max TimeLine; no newer capture exists)",
+   "observedNote": "2F shophouse row (洋河大曲杨家羊汤馆/老北京羊汤/天宾宾馆)",
+   "excludeReasonChecked": "clear of intersections: nearest same-side/crossing junction polygon edge '鱼新一路 × 文昌路' is 43 m outside gap; clear of water: nearest 西支河 vertex 542 m; clear of landmarks: nearest carve renmin_plaza_feiyue_era edge 252 m; clear of park/river/bridge; IR has 0 fronting building footprints within 55 m edge-distance overlapping this span (verified empty gap); real streetview panos show continuous 2–6F 商住楼 there"
+  }
+ ],
+ "excludedCandidates": [
+  {
+   "roadName": "鱼新一路",
+   "side": "N",
+   "sStart": 405,
+   "sEnd": 452,
+   "startXZ": [
+    817.6,
+    612.1
+   ],
+   "endXZ": [
+    774,
+    601.8
+   ],
+   "reason": "文昌路 junction (polygon s≈430–447) + old 1F/2F village houses & dirt lane at x 800–810; only one 2F brick shop building at x 818–806"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "N",
+   "sStart": 770,
+   "sEnd": 793,
+   "startXZ": [
+    455.1,
+    622.4
+   ],
+   "endXZ": [
+    432.1,
+    623.9
+   ],
+   "reason": "中国石化 SINOPEC gas station forecourt + canopy (real open lot, not shophouse)"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "N",
+   "sStart": 1106,
+   "sEnd": 1203,
+   "startXZ": [
+    120.1,
+    648.6
+   ],
+   "endXZ": [
+    23.5,
+    656.6
+   ],
+   "reason": "湖陵二路 junction polygon + billboard hoarding (三棵树/银座装饰) around demolition/construction lot x 100–62; only x 120–102 has a 5–6F commercial building (not included: 16 m sub-segment)"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "N",
+   "sStart": 894,
+   "sEnd": 936,
+   "startXZ": [
+    331.4,
+    630.8
+   ],
+   "endXZ": [
+    289.5,
+    634.0
+   ],
+   "reason": "湖陵一路 × 鱼新一路 junction (corner buildings 大厦/鱼新宾馆/三棵树 exist in real at both corners)"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "N",
+   "sStart": 336,
+   "sEnd": 371,
+   "startXZ": [
+    883.0,
+    634.1
+   ],
+   "endXZ": [
+    849.8,
+    622.9
+   ],
+   "reason": "real = old 1–2F red-brick/mud-brick village houses + walled yard (bare tree, debris) — not 2–6F 门市房"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 494,
+   "sEnd": 532,
+   "startXZ": [
+    730.5,
+    604.5
+   ],
+   "endXZ": [
+    695,
+    607
+   ],
+   "reason": "real = old 1F mud-brick courtyard houses (汽车玻璃 sign) — not 2–6F 门市房"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 816,
+   "sEnd": 883,
+   "startXZ": [
+    409.2,
+    625.4
+   ],
+   "endXZ": [
+    342.4,
+    630.0
+   ],
+   "reason": "飞跃时代广场 mall forecourt: hedge/fence + parking + mall glass facade set back 45–60 m (landmark plaza)"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 891,
+   "sEnd": 935,
+   "startXZ": [
+    334.4,
+    630.6
+   ],
+   "endXZ": [
+    292,
+    634
+   ],
+   "reason": "湖陵一路 junction + mall corner plaza"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 1160,
+   "sEnd": 1203,
+   "startXZ": [
+    66.3,
+    653.3
+   ],
+   "endXZ": [
+    23.5,
+    656.6
+   ],
+   "reason": "湖陵二路 × 鱼新一路 junction polygon (新天地 corner 5F west, TCL/三星 corner 5F east — both real corners existing)"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 1656,
+   "sEnd": 1710,
+   "startXZ": [
+    -428.4,
+    689.2
+   ],
+   "endXZ": [
+    -478,
+    692.6
+   ],
+   "reason": "湖陵三路 × 鱼新一路 junction polygon (corner shops 福田五星/光教 east & 海通手机 3F west exist in real)"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 1763,
+   "sEnd": 1788,
+   "startXZ": [
+    -535.1,
+    696.0
+   ],
+   "endXZ": [
+    -560.1,
+    697.5
+   ],
+   "reason": "open freight yard/trucks + 1F sheds (白酒批发) — not continuous 2–6F"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 1865,
+   "sEnd": 1889,
+   "startXZ": [
+    -637.0,
+    702.2
+   ],
+   "endXZ": [
+    -660.9,
+    703.7
+   ],
+   "reason": "real = old 1F mud-brick houses/courtyards"
+  },
+  {
+   "roadName": "鱼新一路",
+   "side": "S",
+   "sStart": 1922,
+   "sEnd": 1992,
+   "startXZ": [
+    -693.8,
+    705.7
+   ],
+   "endXZ": [
+    -763.7,
+    709.9
+   ],
+   "reason": "long walled compound wall with faded ads (鱼台…临沂, 雨虹防水) + trees — real compound wall, not shophouses"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "N",
+   "sStart": 0,
+   "sEnd": 84,
+   "startXZ": [
+    -807.0,
+    962.6
+   ],
+   "endXZ": [
+    -723.2,
+    956.8
+   ],
+   "reason": "real = walled compound wall with slogan ads + open-air market (clothing/vegetable stalls, 兴贸市场 gate) — not 2–6F 门市房"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "N",
+   "sStart": 350,
+   "sEnd": 391,
+   "startXZ": [
+    -457.9,
+    938.4
+   ],
+   "endXZ": [
+    -417.0,
+    935.2
+   ],
+   "reason": "湖陵三路 × 鱼新二路 junction polygon (corner buildings 欧派兰家具 & 联友超市 4–5F exist in real at both corners)"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "N",
+   "sStart": 674,
+   "sEnd": 691,
+   "startXZ": [
+    -134.9,
+    912.1
+   ],
+   "endXZ": [
+    -118.0,
+    910.7
+   ],
+   "reason": "17 m — below 18 m threshold (real 5F 商住楼)"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "N",
+   "sStart": 852,
+   "sEnd": 933,
+   "startXZ": [
+    42.6,
+    899.1
+   ],
+   "endXZ": [
+    123.2,
+    891.9
+   ],
+   "reason": "湖陵二路 junction (x 45–73) + billboard hoarding & demolition/construction lot (x 75–140) with 1F white houses behind"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "N",
+   "sStart": 1444,
+   "sEnd": 1541,
+   "startXZ": [
+    632.7,
+    852.2
+   ],
+   "endXZ": [
+    729.4,
+    845.1
+   ],
+   "reason": "real N side x 636–735: vacant dirt lots (x 636–650, 672–692, 704–714), old 1F brick houses & market stalls — not continuous"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "N",
+   "sStart": 1552,
+   "sEnd": 1574,
+   "startXZ": [
+    740.4,
+    844.3
+   ],
+   "endXZ": [
+    762.2,
+    845.5
+   ],
+   "reason": "文昌路 × 鱼新二路 junction polygon"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 0,
+   "sEnd": 42,
+   "startXZ": [
+    -807.0,
+    962.6
+   ],
+   "endXZ": [
+    -765.1,
+    959.7
+   ],
+   "reason": "far-west edge x -807..-765: includes open market wall section at x -807..-790 (2F row starts x≈-790; note S 42–64 covers from x -765)"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 152,
+   "sEnd": 333,
+   "startXZ": [
+    -655.4,
+    952.1
+   ],
+   "endXZ": [
+    -474.8,
+    939.6
+   ],
+   "reason": "小区 entrance (towers/hedges x -677..-643, x -618..-600), 2F grey podium & old 1–2F/bus station forecourt x -336..-290, 湖陵三路 junction x -452..-428"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 350,
+   "sEnd": 390,
+   "startXZ": [
+    -457.9,
+    938.4
+   ],
+   "endXZ": [
+    -418.0,
+    935.3
+   ],
+   "reason": "湖陵三路 × 鱼新二路 junction polygon"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 472,
+   "sEnd": 491,
+   "startXZ": [
+    -336.3,
+    928.6
+   ],
+   "endXZ": [
+    -317.3,
+    927.1
+   ],
+   "reason": "鱼台汽车站 front plaza (transport hub, set back ~25 m behind wall/fence)"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 738,
+   "sEnd": 797,
+   "startXZ": [
+    -71.2,
+    906.9
+   ],
+   "endXZ": [
+    -12.3,
+    902.8
+   ],
+   "reason": "rd_0030 T-junction (x -71..-55) + 4–5F 商住楼 corner at x -55..-12 (partially existing IR bld_01856/01865)"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 833,
+   "sEnd": 895,
+   "startXZ": [
+    23.6,
+    900.4
+   ],
+   "endXZ": [
+    85.4,
+    895.2
+   ],
+   "reason": "湖陵二路 junction polygon (40–73) + 建行 6F corner building (x 25–50, S side) + 苏宁易购 5F corner (x 70–90)"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 988,
+   "sEnd": 1055,
+   "startXZ": [
+    178.0,
+    887.3
+   ],
+   "endXZ": [
+    244.8,
+    881.6
+   ],
+   "reason": "real x 200–245: old 1–2F mud-brick houses, 小区 hedges/towers, storefront walls — not continuous"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 1127,
+   "sEnd": 1138,
+   "startXZ": [
+    316.5,
+    875.4
+   ],
+   "endXZ": [
+    327,
+    874.5
+   ],
+   "reason": "湖陵一路 × 鱼新二路 junction polygon (x 317–335)"
+  },
+  {
+   "roadName": "鱼新二路",
+   "side": "S",
+   "sStart": 1553,
+   "sEnd": 1579,
+   "startXZ": [
+    741.4,
+    844.2
+   ],
+   "endXZ": [
+    767.1,
+    846.4
+   ],
+   "reason": "文昌路 × 鱼新二路 junction polygon"
+  },
+  {
+   "roadName": "湖陵一路",
+   "side": "E",
+   "sStart": 404,
+   "sEnd": 431,
+   "startXZ": [
+    304.6,
+    617.9
+   ],
+   "endXZ": [
+    307.1,
+    645.4
+   ],
+   "reason": "湖陵一路 × 鱼新一路 junction polygon (z 618–644)"
+  },
+  {
+   "roadName": "湖陵一路",
+   "side": "E",
+   "sStart": 460,
+   "sEnd": 567,
+   "startXZ": [
+    310.5,
+    674
+   ],
+   "endXZ": [
+    318.7,
+    780.9
+   ],
+   "reason": "mall glass-curtain facade + hedge/plaza forecourt + rd_0112 pedestrian plaza opening (z≈763–774); mall facade set back 40–55 m (landmark, not street wall)"
+  },
+  {
+   "roadName": "文昌路",
+   "side": "W",
+   "sStart": 232,
+   "sEnd": 260,
+   "startXZ": [
+    750.2,
+    863.7
+   ],
+   "endXZ": [
+    752.0,
+    836
+   ],
+   "reason": "鱼新二路 × 文昌路 junction polygon (z 836–864)"
+  },
+  {
+   "roadName": "文昌路",
+   "side": "W",
+   "sStart": 481,
+   "sEnd": 495,
+   "startXZ": [
+    782.0,
+    617.3
+   ],
+   "endXZ": [
+    784.0,
+    604
+   ],
+   "reason": "鱼新一路 × 文昌路 junction polygon (z 604–617)"
+  },
+  {
+   "roadName": "文昌路",
+   "side": "E",
+   "sStart": 399,
+   "sEnd": 416,
+   "startXZ": [
+    771.0,
+    699
+   ],
+   "endXZ": [
+    773.0,
+    682
+   ],
+   "reason": "opposite side of 文昌路 (not mall block); 17 m small gap — out of assigned perimeter scope"
+  }
+ ],
+ "realPois": [
+  {
+   "name": "新天地购物中心",
+   "category": "shopping_mall",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 72.8,
+   "z": 670.8,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "TCL王牌家电专卖",
+   "category": "appliance",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 26.9,
+   "z": 674.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国联通营业厅",
+   "category": "telecom",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 29.4,
+   "z": 638.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国移动（人民路营业厅）",
+   "category": "telecom",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 277.5,
+   "z": 617.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "九机手机数码广场",
+   "category": "telecom_retail",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 262.3,
+   "z": 618.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国电信营业厅",
+   "category": "telecom",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 260.4,
+   "z": 654.6,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国石化鱼新一路加油站",
+   "category": "gas_station",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 445.4,
+   "z": 605.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "裕兴宾馆",
+   "category": "hotel",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 420.0,
+   "z": 606.6,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "鱼新宾馆",
+   "category": "hotel",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 323.5,
+   "z": 613.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "三棵树健康漆",
+   "category": "building_materials",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 318.4,
+   "z": 613.7,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国移动（文昌路店）",
+   "category": "telecom",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 790.6,
+   "z": 622.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "朝阳轮胎",
+   "category": "auto_parts",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 577.4,
+   "z": 596.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "同乐小家电",
+   "category": "appliance",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 369.2,
+   "z": 610.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "泰顺机电城",
+   "category": "hardware_machinery",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 369.2,
+   "z": 610.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "上海凤凰电动车",
+   "category": "e_bike",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 521.6,
+   "z": 600.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "晨光文具",
+   "category": "stationery",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 521.6,
+   "z": 600.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "建华纸杯厂",
+   "category": "wholesale_packaging",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 686.4,
+   "z": 625.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "线缆工具钢丝绳三角带大全",
+   "category": "hardware_wholesale",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 630.5,
+   "z": 629.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "鱼台五金",
+   "category": "hardware",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": 587.6,
+   "z": 595.7,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "周黑鸭",
+   "category": "food_snack",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -346.2,
+   "z": 665.2,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "洋河蓝色经典超市",
+   "category": "supermarket",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -351.3,
+   "z": 665.6,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "红金龙酒楼",
+   "category": "restaurant",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -366.5,
+   "z": 666.7,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "保罗国际美发",
+   "category": "beauty_salon",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -366.5,
+   "z": 666.7,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国司法（司法所）",
+   "category": "government",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -432.5,
+   "z": 671.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "格力中央空调",
+   "category": "appliance",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -412.2,
+   "z": 670.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "鱼台县农业技术推广中心",
+   "category": "government_agriculture",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -412.2,
+   "z": 670.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "新日电动",
+   "category": "e_bike",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -412.2,
+   "z": 670.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "小刀电动车",
+   "category": "e_bike",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -508.5,
+   "z": 676.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "豪爵摩托",
+   "category": "motorcycle",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -523.7,
+   "z": 677.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "钱江摩托",
+   "category": "motorcycle",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -523.7,
+   "z": 677.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "洋河大曲专卖",
+   "category": "liquor",
+   "roadName": "鱼新一路",
+   "side": "N",
+   "x": -472.9,
+   "z": 674.2,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "海通手机数码",
+   "category": "telecom_retail",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": -470.7,
+   "z": 710.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "福田五星三轮车",
+   "category": "tricycle",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": -429.9,
+   "z": 707.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "陶瓷淋浴房卫浴",
+   "category": "building_materials",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": -521.5,
+   "z": 713.2,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "沛县小吃",
+   "category": "restaurant",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": -521.5,
+   "z": 713.2,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "小净水暖卫浴中心",
+   "category": "building_materials",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": -684.0,
+   "z": 723.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "人民商场（鱼新一路店）",
+   "category": "department_store",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 275.6,
+   "z": 653.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国移动手机卖场（九机）",
+   "category": "telecom_retail",
+   "roadName": "鱼新一路",
+   "side": "S",
+   "x": 275.6,
+   "z": 653.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "鱼台汽车站",
+   "category": "bus_station",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -301.9,
+   "z": 943.9,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "鱼台县妇幼保健院",
+   "category": "hospital",
+   "roadName": "鱼新二路",
+   "side": "N",
+   "x": 379.8,
+   "z": 852.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国建设银行（鱼新二路支行）",
+   "category": "bank",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 35.1,
+   "z": 917.7,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "苏宁易购",
+   "category": "appliance_retail",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 80.7,
+   "z": 913.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "天和食府",
+   "category": "restaurant",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 40.2,
+   "z": 917.3,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "海尔专卖店",
+   "category": "appliance",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -100.6,
+   "z": 927.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "意尔康",
+   "category": "shoes",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -145.9,
+   "z": 931.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "海澜之家",
+   "category": "apparel",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -140.9,
+   "z": 930.6,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "杉杉家纺",
+   "category": "home_textile",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -120.7,
+   "z": 929.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "以纯YISHION",
+   "category": "apparel",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -100.6,
+   "z": 927.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "华为专卖店",
+   "category": "electronics",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -65.4,
+   "z": 924.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "老北京布鞋",
+   "category": "shoes",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": -120.7,
+   "z": 929.0,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "德力西电气",
+   "category": "electrical",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 191.4,
+   "z": 904.2,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "大全五金机电",
+   "category": "hardware",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 191.4,
+   "z": 904.2,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "vivo专卖店",
+   "category": "electronics",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 186.4,
+   "z": 904.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "金彭电动车（鱼新二路店）",
+   "category": "e_bike",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 186.4,
+   "z": 904.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "老韩建材",
+   "category": "building_materials",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 578.8,
+   "z": 874.2,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "宏福装饰",
+   "category": "decoration",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 483.1,
+   "z": 881.2,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "美佳装饰",
+   "category": "decoration",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 503.3,
+   "z": 879.7,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "欣欣建材",
+   "category": "building_materials",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 513.4,
+   "z": 879.0,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "远南拉面馆",
+   "category": "restaurant",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 422.7,
+   "z": 885.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "淮南牛肉汤",
+   "category": "restaurant",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 422.7,
+   "z": 885.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "慈祥佛缘堂",
+   "category": "religious_goods",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 528.5,
+   "z": 877.9,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "雪峰窗帘",
+   "category": "curtains",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 800.3,
+   "z": 870.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "天成名门",
+   "category": "doors_windows",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 800.3,
+   "z": 870.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "华莱士",
+   "category": "fast_food",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 146.1,
+   "z": 908.1,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "温州香辣米线",
+   "category": "restaurant",
+   "roadName": "鱼新二路",
+   "side": "N",
+   "x": -239.4,
+   "z": 902.6,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "九九鸭脖",
+   "category": "food_snack",
+   "roadName": "鱼新二路",
+   "side": "N",
+   "x": -234.4,
+   "z": 902.2,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "利民批发部",
+   "category": "wholesale",
+   "roadName": "鱼新二路",
+   "side": "N",
+   "x": 606.4,
+   "z": 836.1,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "美开门窗",
+   "category": "doors_windows",
+   "roadName": "鱼新二路",
+   "side": "S",
+   "x": 859.9,
+   "z": 881.3,
+   "captureDate": "2016-03-29",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "人民商场 / 飞跃时代广场",
+   "category": "shopping_mall",
+   "roadName": "湖陵一路",
+   "side": "E",
+   "x": 480.2,
+   "z": 741.1,
+   "captureDate": "2016-04-05",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "山东省农村信用社",
+   "category": "bank",
+   "roadName": "湖陵一路",
+   "side": "E",
+   "x": 342.0,
+   "z": 841.6,
+   "captureDate": "2016-04-05",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "湖西大药房",
+   "category": "pharmacy",
+   "roadName": "湖陵一路",
+   "side": "E",
+   "x": 344.5,
+   "z": 870.2,
+   "captureDate": "2016-04-05",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "洲达皮鞋",
+   "category": "shoes",
+   "roadName": "湖陵一路",
+   "side": "E",
+   "x": 339.4,
+   "z": 810.8,
+   "captureDate": "2016-04-05",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "粥麦饼",
+   "category": "restaurant",
+   "roadName": "湖陵一路",
+   "side": "E",
+   "x": 337.1,
+   "z": 784.4,
+   "captureDate": "2016-04-05",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "渝火卤夫火锅",
+   "category": "restaurant",
+   "roadName": "湖陵一路",
+   "side": "E",
+   "x": 335.8,
+   "z": 769.0,
+   "captureDate": "2016-04-05",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "金彭电动车（飞跃广场店）",
+   "category": "e_bike",
+   "roadName": "湖陵一路",
+   "side": "E",
+   "x": 326.0,
+   "z": 654.6,
+   "captureDate": "2016-04-05",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "高洪桥螃蟹甲鱼专卖店",
+   "category": "seafood",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 742.0,
+   "z": 777.1,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "喜顺甲鱼",
+   "category": "seafood",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 738.8,
+   "z": 800.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "永康活鱼行",
+   "category": "seafood",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 738.8,
+   "z": 800.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "小光活鱼行",
+   "category": "seafood",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 736.3,
+   "z": 817.9,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "洋河大曲杨家羊汤馆",
+   "category": "restaurant",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 753.2,
+   "z": 695.6,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "老北京羊汤",
+   "category": "restaurant",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 756.4,
+   "z": 672.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "天宾宾馆",
+   "category": "hotel",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 756.4,
+   "z": 672.3,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "中国人寿保险",
+   "category": "insurance",
+   "roadName": "文昌路",
+   "side": "E",
+   "x": 797.7,
+   "z": 636.4,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  },
+  {
+   "name": "阳谷羊汤馆",
+   "category": "restaurant",
+   "roadName": "文昌路",
+   "side": "W",
+   "x": 758.8,
+   "z": 654.8,
+   "captureDate": "2016-04-12",
+   "source": "baidu_streetview_pano_2016 (observed signboard text + station georef bd09mc→local AEQD)"
+  }
+ ]
+}

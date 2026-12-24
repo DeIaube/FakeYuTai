@@ -1,0 +1,149 @@
+{
+  "targetId": "shot_11",
+  "category": "audit_shot",
+  "corridorName": null,
+  "title": "鱼台县人民政府 · 英雄机位",
+  "expectedEpoch": "2021-07",
+  "cameraType": "aerial_ground_anchor",
+  "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/11_county_government.png",
+  "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_11.png",
+  "width": 1280,
+  "height": 720,
+  "worldX": 28.6,
+  "worldZ": -876.63,
+  "yawDeg": 0.0,
+  "pitchDeg": 4.0,
+  "fovDeg": 72.0,
+  "sid": "0901630012210706175630635HM",
+  "captureDate": "20210706",
+  "timelineDates": [
+    "202107",
+    "201603"
+  ],
+  "timelineEntries": [
+    {
+      "id": "0901630012210706175630635HM",
+      "timeLine": "202107",
+      "date": "20210706",
+      "dateDerivedFromSid": false,
+      "year": "2021",
+      "isCurrent": true
+    },
+    {
+      "id": "09016300011603291347283585H",
+      "timeLine": "201603",
+      "date": "",
+      "dateDerivedFromSid": false,
+      "year": "2016",
+      "isCurrent": false
+    }
+  ],
+  "timelineMaxId": "0901630012210706175630635HM",
+  "timelineMaxYM": "202107",
+  "timelineMaxDate": "20210706",
+  "freshnessViolation": false,
+  "moveDir": 355.88,
+  "heading": 355.88,
+  "stationRoadName": "湖陵二路",
+  "stationDistM": 89.66,
+  "stationWorldX": -61.05,
+  "stationWorldZ": -877.87,
+  "stationBd09mc": [
+    12986213.69,
+    4141727.33
+  ],
+  "stationDeviceHeightM": 2.32,
+  "stationPitchDeg": 1.83,
+  "stationRollDeg": 0.65,
+  "requestedSid": "0901630012210706175630635HM",
+  "epochPolicy": "nearest_2021_within_120m",
+  "epochFallback": false,
+  "candidateCount": 34,
+  "candidates": [
+    {
+      "sid": "0901630012210706175630635HM",
+      "distM": 89.66,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175629166HM",
+      "distM": 90.19,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175632150HM",
+      "distM": 93.73,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175627603HM",
+      "distM": 95.39,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175154102HM",
+      "distM": 101.45,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175633541HM",
+      "distM": 102.36,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175626150HM",
+      "distM": 103.89,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175157822HM",
+      "distM": 105.95,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    }
+  ],
+  "zoomLevel": 4,
+  "tileGrid": "8x4",
+  "panoSize": [
+    4096,
+    2048
+  ],
+  "panoSource": "repo_cache_z4",
+  "zoomFallback": false,
+  "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210706175630635HM.jpg",
+  "probeLog": {
+    "anchorBd09mc": [
+      12986323.61,
+      4141724.68
+    ],
+    "centerProbe": {
+      "sid": "0901630012210706175629166HM",
+      "distM": 90.7,
+      "road": ""
+    },
+    "ringProbes": 16,
+    "qsdataSids": [
+      "0901630012210705181212419HM",
+      "0901630012210706175154102HM",
+      "0901630012210706175629166HM",
+      "0901630012210706175630635HM",
+      "0901630012210706175632150HM"
+    ]
+  },
+  "renderStats": {
+    "meanLum": 134.15,
+    "nonBlackFrac": 0.9845,
+    "nonWhiteFrac": 0.7422,
+    "panoSize": [
+      4096,
+      2048
+    ]
+  }
+}

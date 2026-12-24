@@ -1,0 +1,345 @@
+{
+  "schema": "yutai-compile-report-v1",
+  "generated_at": "2026-12-23T19:43:50+08:00",
+  "ok": true,
+  "timing_s": {
+    "total": 3.66,
+    "stages": {
+      "load": 0.386,
+      "roads": 0.016,
+      "water": 0.013,
+      "intersections": 0.059,
+      "bridge_elevation": 0.016,
+      "blocks": 0.098,
+      "buildings": 1.005,
+      "props_overrides": 1.196,
+      "pack": 0.262
+    }
+  },
+  "outputs": {
+    "ir_gz": {
+      "path": "public/data/yutai-ir.json.gz",
+      "bytes": 616909,
+      "sha256": "c165945eb102a7e319d7892d370f9855b2e9d69c0763adb3de2b3d5afac37195"
+    },
+    "horizon_json": {
+      "path": "public/data/yutai-horizon.json",
+      "bytes": 725148,
+      "buildings": 5931
+    },
+    "audit_svg": {
+      "path": "dist/audit-compiled-2d.svg",
+      "bytes": 559856
+    }
+  },
+  "counts": {
+    "grid_cells": 400,
+    "core_grid_cells": 99,
+    "roads": 167,
+    "road_profiles": {
+      "arterial_4lane": 5,
+      "old_town_commercial": 5,
+      "riverside_trail_alley": 114,
+      "secondary_branch": 43
+    },
+    "intersections": 137,
+    "water": 6,
+    "blocks": 118,
+    "buildings": 2074,
+    "landmarks": 5,
+    "prop_batches": 360,
+    "prop_instances": 15255,
+    "total_building_area_m2": 736715.7,
+    "shop_units": 2093,
+    "horizon_buildings": 5931
+  },
+  "geometry_checks": {
+    "buildings_overlap_road_corridor": 0,
+    "buildings_overlap_road_samples": [],
+    "buildings_in_water": 0,
+    "buildings_in_water_samples": [],
+    "buildings_below_min_area_18m2": 0,
+    "invalid_polygon_count": 0,
+    "invalid_polygon_features": {},
+    "uncovered_core_area_m2": 0.28,
+    "xizhi_bridge_road_ids": [
+      "rd_0001",
+      "rd_0002",
+      "rd_0003",
+      "rd_0004",
+      "rd_0040",
+      "rd_0043",
+      "rd_0045",
+      "rd_0084"
+    ],
+    "xizhi_railing_chain_count": 11,
+    "building_footprint_ccw_bad": 0,
+    "pydantic_validation": "passed",
+    "ir_gz_roundtrip": "passed"
+  },
+  "connectivity": {
+    "road_count": 167,
+    "connected_components": 3,
+    "largest_component_share_pct": 99.85,
+    "largest_component_length_m": 39988.6,
+    "total_length_m": 40047.2,
+    "single_road_short_components": 2,
+    "component_sizes": [
+      165,
+      1,
+      1
+    ],
+    "intersection_degree_histogram": {
+      "3": 91,
+      "4": 46
+    },
+    "signalized_intersections": 44,
+    "bridge_roads": [
+      "rd_0004",
+      "rd_0045",
+      "rd_0084"
+    ],
+    "elevated_road_count": 7
+  },
+  "bridge_reports": [
+    {
+      "road_id": "rd_0001",
+      "name": "北环路",
+      "peak_m": 1.5,
+      "bridge_flag": false,
+      "deck_span_m": 47.9,
+      "ramp_left_m": 48.0,
+      "ramp_right_m": 48.0,
+      "max_slope_pct": 4.91,
+      "total_length_m": 2014.7
+    },
+    {
+      "road_id": "rd_0002",
+      "name": "湖陵三路",
+      "peak_m": 0.58,
+      "bridge_flag": false,
+      "deck_span_m": 53.9,
+      "ramp_left_m": 18.5,
+      "ramp_right_m": 31.8,
+      "max_slope_pct": 4.95,
+      "total_length_m": 2339.2
+    },
+    {
+      "road_id": "rd_0003",
+      "name": "湖陵二路",
+      "peak_m": 1.5,
+      "bridge_flag": false,
+      "deck_span_m": 53.1,
+      "ramp_left_m": 48.0,
+      "ramp_right_m": 48.0,
+      "max_slope_pct": 4.91,
+      "total_length_m": 2338.6
+    },
+    {
+      "road_id": "rd_0004",
+      "name": "西支河桥",
+      "peak_m": 1.18,
+      "bridge_flag": true,
+      "deck_span_m": 47.9,
+      "ramp_left_m": 37.5,
+      "ramp_right_m": 46.5,
+      "max_slope_pct": 4.95,
+      "total_length_m": 131.9
+    },
+    {
+      "road_id": "rd_0043",
+      "name": null,
+      "peak_m": 1.5,
+      "bridge_flag": false,
+      "deck_span_m": 65.4,
+      "ramp_left_m": 48.0,
+      "ramp_right_m": 48.0,
+      "max_slope_pct": 4.91,
+      "total_length_m": 285.7
+    },
+    {
+      "road_id": "rd_0045",
+      "name": null,
+      "peak_m": 0.76,
+      "bridge_flag": true,
+      "deck_span_m": 21.1,
+      "ramp_left_m": 24.1,
+      "ramp_right_m": 48.0,
+      "max_slope_pct": 4.95,
+      "total_length_m": 253.2
+    },
+    {
+      "road_id": "rd_0084",
+      "name": null,
+      "peak_m": 1.03,
+      "bridge_flag": true,
+      "deck_span_m": 52.4,
+      "ramp_left_m": 41.3,
+      "ramp_right_m": 32.6,
+      "max_slope_pct": 4.95,
+      "total_length_m": 126.3
+    }
+  ],
+  "water_meta": {
+    "river_polygon_area_m2": 137457.1,
+    "river_avg_width_m": 47.3,
+    "railing_chain_count": 11,
+    "railing_total_length_m": 5113.8,
+    "bridge_road_ids": [
+      "rd_0001",
+      "rd_0002",
+      "rd_0003",
+      "rd_0004",
+      "rd_0040",
+      "rd_0043",
+      "rd_0045",
+      "rd_0084"
+    ],
+    "other_water_count": 4,
+    "water_line_count": 1
+  },
+  "block_stats": {
+    "block_count": 118,
+    "land_use_histogram": {
+      "residential": 52,
+      "industrial": 3,
+      "park": 44,
+      "other": 5,
+      "mixed": 10,
+      "education": 2,
+      "commercial": 1,
+      "medical": 1
+    },
+    "named_blocks": 44,
+    "walled_blocks": 22,
+    "wall_chain_count": 43,
+    "aoi_count": 93
+  },
+  "building_stats": {
+    "overture_candidates": 8250,
+    "osm_named_candidates": 134,
+    "dropped_blocked": 0,
+    "dropped_tiny": 196,
+    "clipped_count": 226,
+    "retained": 2074,
+    "osm_added": 0,
+    "archetype_histogram": {
+      "civic_compound": 56,
+      "commercial_mall": 10,
+      "highrise_residential": 426,
+      "industrial_warehouse": 255,
+      "old_town_house": 1100,
+      "riverside_pavilion": 6,
+      "street_shophouse": 221
+    },
+    "roof_type_histogram": {
+      "flat": 983,
+      "gabled": 908,
+      "hipped": 125,
+      "shed": 58
+    },
+    "floors_histogram": {
+      "1": 377,
+      "2": 469,
+      "3": 168,
+      "4": 187,
+      "5": 253,
+      "6": 194,
+      "12": 67,
+      "13": 168,
+      "14": 13,
+      "15": 40,
+      "16": 77,
+      "18": 61
+    },
+    "usage_histogram": {
+      "commercial": 10,
+      "education": 24,
+      "industrial": 21,
+      "medical": 18,
+      "mixed": 221,
+      "other": 286,
+      "public": 14,
+      "residential": 1480
+    },
+    "compound_count": 36,
+    "compound_members": 723,
+    "landmark_override_histogram": {
+      "renmin_plaza_feiyue_era": 1,
+      "yutai_civic_center": 1,
+      "yutai_county_government": 1
+    },
+    "landmark_override_count": 3,
+    "street_front_edge_count": 2009,
+    "shop_unit_count": 2093,
+    "poi_snapped_count": 6,
+    "poi_assignments": [
+      {
+        "name": "阿水大杯茶",
+        "fid": "bld_01594",
+        "unit_index": 6,
+        "distance_m": 8.6,
+        "business_kind": "restaurant"
+      },
+      {
+        "name": "肯德基",
+        "fid": "bld_01708",
+        "unit_index": 44,
+        "distance_m": 31.3,
+        "business_kind": "restaurant"
+      },
+      {
+        "name": "人民商场",
+        "fid": "bld_01715",
+        "unit_index": 0,
+        "distance_m": 44.5,
+        "business_kind": "supermarket"
+      },
+      {
+        "name": "蜜雪冰城",
+        "fid": "bld_01715",
+        "unit_index": 9,
+        "distance_m": 52.1,
+        "business_kind": "restaurant"
+      },
+      {
+        "name": "瑞幸咖啡",
+        "fid": "bld_01715",
+        "unit_index": 1,
+        "distance_m": 58.2,
+        "business_kind": "restaurant"
+      },
+      {
+        "name": "无印良品",
+        "fid": "bld_01708",
+        "unit_index": 43,
+        "distance_m": 60.7,
+        "business_kind": "supermarket"
+      }
+    ],
+    "sampler_cache_size": 2074
+  },
+  "prop_stats": {
+    "batch_count": 10,
+    "street_tree_platanus": 1859,
+    "street_tree_willow": 181,
+    "street_lamp": 1401,
+    "traffic_signal": 90,
+    "road_sign": 44,
+    "railing": 6757,
+    "parked_bike": 4911,
+    "bus_stop": 12,
+    "total_instances": 15255
+  },
+  "overrides_applied": [],
+  "landmark_carve_radii": {
+    "xiaoxian_square": 42.0,
+    "huling2_xizhi_bridge": 20.0,
+    "yutai_county_government": 34.0,
+    "yutai_civic_center": 34.0,
+    "renmin_plaza_feiyue_era": 44.0
+  },
+  "road_meta": {
+    "total_corridor_area_m2": 683695.4
+  }
+}

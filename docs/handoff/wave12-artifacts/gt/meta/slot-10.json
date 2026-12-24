@@ -1,0 +1,281 @@
+{
+  "schema": "yutai-real-streetview-gt-slot/v1",
+  "slot": "10",
+  "generatedAt": "2026-12-24T14:38:29+00:00",
+  "count": 2,
+  "results": [
+    {
+      "targetId": "shot_17",
+      "category": "audit_shot",
+      "corridorName": null,
+      "title": "鱼新一路实景商铺 · 百度街景立面 / 电线杆 / 三轮车",
+      "expectedEpoch": "2016-03/04_sole",
+      "cameraType": "street_level",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/17_yuxin1_real_shopfronts.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_17.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": 364.0,
+      "worldZ": 628.0,
+      "yawDeg": -60.161,
+      "pitchDeg": 0.0,
+      "fovDeg": 72.0,
+      "sid": "09016300011604121221026315H",
+      "captureDate": "20160412",
+      "timelineDates": [
+        "201604"
+      ],
+      "timelineEntries": [
+        {
+          "id": "09016300011604121221026315H",
+          "timeLine": "201604",
+          "date": "20160412",
+          "dateDerivedFromSid": false,
+          "year": "2016",
+          "isCurrent": true
+        }
+      ],
+      "timelineMaxId": "09016300011604121221026315H",
+      "timelineMaxYM": "201604",
+      "timelineMaxDate": "20160412",
+      "freshnessViolation": false,
+      "moveDir": 85.46,
+      "heading": 85.46,
+      "stationRoadName": "鱼新一路",
+      "stationDistM": 7.27,
+      "stationWorldX": 371.15,
+      "stationWorldZ": 626.66,
+      "stationBd09mc": [
+        12986743.79,
+        4139884.77
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 1.51,
+      "stationRollDeg": -1.18,
+      "requestedSid": "09016300011604121221026315H",
+      "epochPolicy": "nearest_any_epoch_2016_sole_zone",
+      "epochFallback": false,
+      "candidateCount": 55,
+      "candidates": [
+        {
+          "sid": "09016300011604121221026315H",
+          "distM": 7.27,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221013105H",
+          "distM": 7.5,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221040245H",
+          "distM": 23.33,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121220597385H",
+          "distM": 23.49,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121220583975H",
+          "distM": 34.95,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221053755H",
+          "distM": 38.85,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121220568865H",
+          "distM": 45.55,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121220550325H",
+          "distM": 55.64,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/09016300011604121221026315H.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12986735.07,
+          4139883.09
+        ],
+        "centerProbe": {
+          "sid": "09016300011604121221026315H",
+          "distM": 6.54,
+          "road": ""
+        },
+        "ringProbes": 0,
+        "qsdataSids": [
+          "09016300011604121221026315H"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 141.19,
+        "nonBlackFrac": 0.993,
+        "nonWhiteFrac": 0.8506,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    },
+    {
+      "targetId": "shot_18",
+      "category": "audit_shot",
+      "corridorName": null,
+      "title": "中石化易捷加油站 & 谷亭镇建设小学门楼",
+      "expectedEpoch": "2016-03/04_sole",
+      "cameraType": "street_level",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/18_sinopec_school_gate.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_18.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": 427.0,
+      "worldZ": 623.73,
+      "yawDeg": -66.749,
+      "pitchDeg": -0.501,
+      "fovDeg": 72.0,
+      "sid": "09016300011604121221068965H",
+      "captureDate": "20160412",
+      "timelineDates": [
+        "201604"
+      ],
+      "timelineEntries": [
+        {
+          "id": "09016300011604121221068965H",
+          "timeLine": "201604",
+          "date": "20160412",
+          "dateDerivedFromSid": false,
+          "year": "2016",
+          "isCurrent": true
+        }
+      ],
+      "timelineMaxId": "09016300011604121221068965H",
+      "timelineMaxYM": "201604",
+      "timelineMaxDate": "20160412",
+      "freshnessViolation": false,
+      "moveDir": 85.24,
+      "heading": 85.24,
+      "stationRoadName": "鱼新一路",
+      "stationDistM": 6.52,
+      "stationWorldX": 420.49,
+      "stationWorldZ": 624.16,
+      "stationBd09mc": [
+        12986804.33,
+        4139887.03
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 1.39,
+      "stationRollDeg": -1.14,
+      "requestedSid": "09016300011604121221068965H",
+      "epochPolicy": "nearest_any_epoch_2016_sole_zone",
+      "epochFallback": false,
+      "candidateCount": 53,
+      "candidates": [
+        {
+          "sid": "09016300011604121221068965H",
+          "distM": 6.52,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221082125H",
+          "distM": 8.47,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221094635H",
+          "distM": 23.53,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221053755H",
+          "distM": 24.3,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221040245H",
+          "distM": 39.82,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221108555H",
+          "distM": 41.47,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221026315H",
+          "distM": 55.93,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        },
+        {
+          "sid": "09016300011604121221122275H",
+          "distM": 60.25,
+          "captureDate": "20160412",
+          "road": "鱼新一路"
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/09016300011604121221068965H.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12986812.37,
+          4139887.28
+        ],
+        "centerProbe": {
+          "sid": "09016300011604121221068965H",
+          "distM": 6.79,
+          "road": ""
+        },
+        "ringProbes": 0,
+        "qsdataSids": [
+          "09016300011604121221068965H"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 182.83,
+        "nonBlackFrac": 0.9999,
+        "nonWhiteFrac": 0.8597,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    }
+  ],
+  "failed": []
+}

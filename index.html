@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="骑行鱼台 · Bike Around Yutai — 山东济宁鱼台县城 3D 骑行：午后暖阳 / 黄金落日 / 华灯初上三时段光影，湖陵二路、西支河与 6 大地标速传，含鱼新一路实景街景与中石化走廊"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326221c'/%3E%3Ccircle cx='18' cy='42' r='9' fill='none' stroke='%23ffe2b8' stroke-width='4'/%3E%3Ccircle cx='46' cy='42' r='9' fill='none' stroke='%23ffe2b8' stroke-width='4'/%3E%3Cpath d='M18 42l10-16h12l6 16M28 26l8 16' fill='none' stroke='%23ffe2b8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>骑行鱼台 · Bike Around Yutai</title>
+  </head>
+  <body>
+    <div id="app" aria-label="Bike Around Yutai 3D 场景"></div>
+
+    <div id="boot-splash" class="boot-splash" role="status" aria-live="polite">
+      <div class="boot-card">
+        <p class="boot-eyebrow">山东 · 济宁 · 鱼台</p>
+        <h1 class="boot-title">骑行鱼台 · Bike Around Yutai</h1>
+        <p class="boot-subtitle">午后四点，单车沿湖陵二路向南，穿过西支河的风。</p>
+        <div class="boot-keys" aria-label="键盘操作提示">
+          <span class="boot-key"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>骑行 · 转向</span></span>
+          <span class="boot-key"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><span>方向键控车</span></span>
+          <span class="boot-key"><kbd>Shift</kbd><span>冲刺</span></span>
+          <span class="boot-key"><kbd>Space</kbd><kbd>B</kbd><span>车铃</span></span>
+          <span class="boot-key"><kbd>V</kbd><span>车把 / 巡航视角</span></span>
+          <span class="boot-key"><kbd>M</kbd><kbd>Tab</kbd><span>170m 航拍</span></span>
+          <span class="boot-key"><kbd>T</kbd><span>三时段</span></span>
+          <span class="boot-key"><kbd>U</kbd><span>静音</span></span>
+          <span class="boot-key"><kbd>R</kbd><span>回起点</span></span>
+          <span class="boot-key"><kbd>1–6</kbd><span>地标速传 · 6 处</span></span>
+        </div>
+        <p class="boot-tip">鼠标拖拽旋转 / 滚轮缩放视角 · 首次按键或点击后解锁环境音与车铃 · 黄金时刻 / 黄昏自动亮起车头大灯</p>
+        <div class="boot-track" aria-hidden="true">
+          <div id="boot-progress" class="boot-progress"></div>
+        </div>
+        <p id="boot-status" class="boot-status">加载鱼台城市数据</p>
+      </div>
+    </div>
+
+    <noscript>此 3D 场景需要启用 JavaScript 与 WebGL2。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

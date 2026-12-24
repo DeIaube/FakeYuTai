@@ -1,0 +1,136 @@
+{
+  "targetId": "corridor_09",
+  "category": "corridor_checkpoint",
+  "corridorName": "湖陵二路 中",
+  "title": null,
+  "expectedEpoch": "2021-07",
+  "cameraType": "corridor_checkpoint",
+  "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/11_county_government.png",
+  "outputPath": "/tmp/yutai-real-streetview-gt/corridors/gt_corridor_09.png",
+  "width": 1280,
+  "height": 720,
+  "worldX": -83.517,
+  "worldZ": -940.0,
+  "yawDeg": -175.636,
+  "pitchDeg": 4.0,
+  "fovDeg": 72.0,
+  "sid": "0901630012210706175149501HM",
+  "captureDate": "20210706",
+  "timelineDates": [
+    "202107"
+  ],
+  "timelineEntries": [
+    {
+      "id": "0901630012210706175149501HM",
+      "timeLine": "202107",
+      "date": "20210706",
+      "dateDerivedFromSid": false,
+      "year": "2021",
+      "isCurrent": true
+    }
+  ],
+  "timelineMaxId": "0901630012210706175149501HM",
+  "timelineMaxYM": "202107",
+  "timelineMaxDate": "20210706",
+  "freshnessViolation": false,
+  "moveDir": 175.95,
+  "heading": 175.95,
+  "stationRoadName": "湖陵二路",
+  "stationDistM": 8.66,
+  "stationWorldX": -76.38,
+  "stationWorldZ": -935.1,
+  "stationBd09mc": [
+    12986194.92,
+    4141797.38
+  ],
+  "stationDeviceHeightM": 2.32,
+  "stationPitchDeg": 1.59,
+  "stationRollDeg": 0.09,
+  "requestedSid": "0901630012210706175149501HM",
+  "epochPolicy": "nearest_2021_within_120m",
+  "epochFallback": false,
+  "candidateCount": 23,
+  "candidates": [
+    {
+      "sid": "0901630012210706175149501HM",
+      "distM": 8.66,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175634901HM",
+      "distM": 17.12,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175147331HM",
+      "distM": 20.16,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175150860HM",
+      "distM": 22.56,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175636151HM",
+      "distM": 25.83,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175633541HM",
+      "distM": 28.14,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175145346HM",
+      "distM": 40.32,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    },
+    {
+      "sid": "0901630012210706175637820HM",
+      "distM": 47.98,
+      "captureDate": "20210706",
+      "road": "湖陵二路"
+    }
+  ],
+  "zoomLevel": 4,
+  "tileGrid": "8x4",
+  "panoSize": [
+    4096,
+    2048
+  ],
+  "panoSource": "repo_cache_z4",
+  "zoomFallback": false,
+  "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210706175149501HM.jpg",
+  "probeLog": {
+    "anchorBd09mc": [
+      12986186.2,
+      4141803.29
+    ],
+    "centerProbe": {
+      "sid": "0901630012210706175149501HM",
+      "distM": 8.25,
+      "road": ""
+    },
+    "ringProbes": 0,
+    "qsdataSids": [
+      "0901630012210706175149501HM"
+    ]
+  },
+  "renderStats": {
+    "meanLum": 130.52,
+    "nonBlackFrac": 0.9934,
+    "nonWhiteFrac": 0.7623,
+    "panoSize": [
+      4096,
+      2048
+    ]
+  }
+}

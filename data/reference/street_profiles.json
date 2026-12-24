@@ -1,0 +1,2258 @@
+{
+  "schema_version": "1.0.0",
+  "status": "calibrated_wave1",
+  "calibrated_at": "2026-12-23",
+  "title": "鱼台县城（鲁西南）默认道路断面模板",
+  "description": "程序化生成街道横断面的声明式模板。cross_section 按『道路中心线 → 一侧路缘』由内向外排列；mirror=true 时镜像生成另一侧，total_width_m = 2 × Σ(cross_section.width_m × count)。所有尺寸单位：米。",
+  "coordinate_note": "高程基准见 config/region.toml [elevation_m]：地面 0.00m，道牙/街坊 +0.15m，水面 -1.80m，河床 -3.20m。",
+  "curb_height_m": 0.15,
+  "osm_class_to_default_profile": {
+    "trunk": "arterial_4lane",
+    "primary": "arterial_4lane",
+    "secondary": "secondary_branch",
+    "tertiary": "secondary_branch",
+    "unclassified": "secondary_branch",
+    "residential": "secondary_branch",
+    "living_street": "secondary_branch",
+    "service": "riverside_trail_alley",
+    "pedestrian": "riverside_trail_alley",
+    "cycleway": "riverside_trail_alley",
+    "footway": "riverside_trail_alley",
+    "path": "riverside_trail_alley",
+    "track": "riverside_trail_alley",
+    "steps": "riverside_trail_alley"
+  },
+  "osm_class_mapping_note": "默认断面映射与 tools/map-compiler/yutai_compiler/roads.py::select_profile_id 保持一致：命名走廊覆盖优先（ARTERIAL_NAMES → arterial_4lane；OLD_TOWN_NAMES → old_town_commercial；西支河* 前缀 → riverside_trail_alley），未命中再按 OSM highway 类别：trunk/primary → arterial_4lane；service/pedestrian/cycleway/footway/path/track/steps → riverside_trail_alley；其余（含无名 secondary、tertiary、unclassified、residential、living_street）→ secondary_branch。故本表 secondary 默认断面为 secondary_branch；鱼新一路、湖陵一路、鱼新二路、古亭老街、鱼新三路等命名走廊由 OLD_TOWN_NAMES 覆盖为 old_town_commercial，湖陵二路、观鱼大道、北环路、湖陵三路等命名走廊由 ARTERIAL_NAMES 覆盖为 arterial_4lane。",
+  "profiles": [
+    {
+      "id": "arterial_4lane",
+      "name": "主干道（双向四车道三块板）",
+      "examples": [
+        "湖陵二路",
+        "观鱼大道",
+        "鱼新一路",
+        "北环路"
+      ],
+      "osm_classes": [
+        "trunk",
+        "primary"
+      ],
+      "speed_limit_kmh": 50,
+      "total_width_m": 36.0,
+      "carriageway_width_m": 15.0,
+      "lanes_total": 4,
+      "lane_width_m": 3.5,
+      "median_width_m": 1.0,
+      "median_type": "double_yellow_line_with_guardrail",
+      "sidewalk_width_m": 5.0,
+      "bike_lane_width_m": 4.0,
+      "verge_width_m": 1.5,
+      "mirror": true,
+      "cross_section": [
+        {
+          "code": "median",
+          "width_m": 1.0,
+          "count": 1,
+          "surface": "asphalt",
+          "markings": "double_yellow_line",
+          "description": "中央分隔（双黄线，局部加装隔离护栏）"
+        },
+        {
+          "code": "motor_lane",
+          "width_m": 3.5,
+          "count": 2,
+          "surface": "asphalt",
+          "markings": "white_dashed",
+          "description": "机动车道（单向 2 车道）"
+        },
+        {
+          "code": "bike_lane",
+          "width_m": 4.0,
+          "count": 1,
+          "surface": "asphalt",
+          "description": "机非混行非机动车道（电动车/三轮车高频）"
+        },
+        {
+          "code": "verge",
+          "width_m": 1.5,
+          "count": 1,
+          "surface": "curb_stone",
+          "elements": [
+            "street_tree",
+            "street_lamp"
+          ],
+          "description": "绿化设施带"
+        },
+        {
+          "code": "sidewalk",
+          "width_m": 5.0,
+          "count": 1,
+          "surface": "brick_paver",
+          "elements": [
+            "street_tree",
+            "street_lamp",
+            "bench",
+            "trash_bin"
+          ],
+          "description": "人行道（临街底商退界 0–3m）"
+        }
+      ],
+      "tree": {
+        "species": [
+          "法桐"
+        ],
+        "spacing_m": 8.0,
+        "offset_from_curb_m": 0.8,
+        "canopy_diameter_m": 5.5,
+        "trunk_height_m": 3.2
+      },
+      "street_light": {
+        "spacing_m": 30.0,
+        "height_m": 9.0,
+        "type": "双臂路灯"
+      },
+      "shopfront": {
+        "allowed": true,
+        "setback_m": 0.0,
+        "max_sign_height_m": 1.2,
+        "arcade": false
+      },
+      "notes": [
+        "县城主干道典型三块板断面，机非混行普遍。",
+        "跨西支河的湖陵二路主桥段按本断面缩窄为无中央绿化带版本。"
+      ]
+    },
+    {
+      "id": "old_town_commercial",
+      "name": "老城商业街（双向两车道窄红线）",
+      "examples": [
+        "鱼新一路老城段",
+        "湖陵一路",
+        "古亭老街"
+      ],
+      "osm_classes": [
+        "secondary",
+        "primary"
+      ],
+      "speed_limit_kmh": 30,
+      "total_width_m": 22.0,
+      "carriageway_width_m": 7.0,
+      "lanes_total": 2,
+      "lane_width_m": 3.5,
+      "median_width_m": 0.0,
+      "median_type": "single_dashed_white",
+      "sidewalk_width_m": 5.0,
+      "bike_lane_width_m": 2.5,
+      "verge_width_m": 0.0,
+      "mirror": true,
+      "cross_section": [
+        {
+          "code": "motor_lane",
+          "width_m": 3.5,
+          "count": 1,
+          "surface": "asphalt",
+          "markings": "white_dashed",
+          "description": "机动车道（单向 1 车道）"
+        },
+        {
+          "code": "parking_bike_strip",
+          "width_m": 2.5,
+          "count": 1,
+          "surface": "asphalt",
+          "description": "路侧停车 + 非机动车混行带（电动车、三轮车、临时停车）"
+        },
+        {
+          "code": "sidewalk",
+          "width_m": 5.0,
+          "count": 1,
+          "surface": "brick_paver",
+          "elements": [
+            "street_tree",
+            "street_lamp",
+            "ebike_parking",
+            "shop_awning"
+          ],
+          "description": "宽人行道，临街底商连续门头"
+        }
+      ],
+      "tree": {
+        "species": [
+          "法桐",
+          "国槐"
+        ],
+        "spacing_m": 10.0,
+        "offset_from_curb_m": 0.7,
+        "canopy_diameter_m": 5.0,
+        "trunk_height_m": 3.0
+      },
+      "street_light": {
+        "spacing_m": 25.0,
+        "height_m": 7.0,
+        "type": "单臂路灯"
+      },
+      "shopfront": {
+        "allowed": true,
+        "setback_m": 0.0,
+        "max_sign_height_m": 1.4,
+        "arcade": false,
+        "sign_density": "continuous"
+      },
+      "notes": [
+        "老城商业街人行道宽、底商连续，是最重要的街景切片段落。",
+        "无中央分隔，高峰期机非人混行。"
+      ]
+    },
+    {
+      "id": "secondary_branch",
+      "name": "次干道 / 支路（双向两车道）",
+      "examples": [
+        "三贤路",
+        "文昌路",
+        "花园路",
+        "悯农路",
+        "双拥路"
+      ],
+      "osm_classes": [
+        "tertiary",
+        "unclassified",
+        "residential",
+        "living_street"
+      ],
+      "speed_limit_kmh": 30,
+      "total_width_m": 15.0,
+      "carriageway_width_m": 7.0,
+      "lanes_total": 2,
+      "lane_width_m": 3.5,
+      "median_width_m": 0.0,
+      "median_type": "dashed_white",
+      "sidewalk_width_m": 3.0,
+      "bike_lane_width_m": 0.0,
+      "verge_width_m": 1.0,
+      "mirror": true,
+      "cross_section": [
+        {
+          "code": "motor_lane",
+          "width_m": 3.5,
+          "count": 1,
+          "surface": "asphalt",
+          "markings": "white_dashed",
+          "description": "机动车道（单向 1 车道）"
+        },
+        {
+          "code": "verge",
+          "width_m": 1.0,
+          "count": 1,
+          "surface": "curb_stone",
+          "elements": [
+            "street_tree"
+          ],
+          "description": "树池 / 绿化设施带"
+        },
+        {
+          "code": "sidewalk",
+          "width_m": 3.0,
+          "count": 1,
+          "surface": "concrete_paver",
+          "elements": [
+            "street_lamp",
+            "trash_bin"
+          ],
+          "description": "人行道"
+        }
+      ],
+      "tree": {
+        "species": [
+          "国槐",
+          "法桐"
+        ],
+        "spacing_m": 12.0,
+        "offset_from_curb_m": 0.6,
+        "canopy_diameter_m": 4.5,
+        "trunk_height_m": 2.8
+      },
+      "street_light": {
+        "spacing_m": 35.0,
+        "height_m": 7.0,
+        "type": "单臂路灯"
+      },
+      "shopfront": {
+        "allowed": true,
+        "setback_m": 1.0,
+        "max_sign_height_m": 1.2,
+        "arcade": false
+      },
+      "notes": [
+        "县城支路典型断面，两侧多为住宅小区围墙与零散底商。"
+      ]
+    },
+    {
+      "id": "riverside_trail_alley",
+      "name": "滨河步道 / 背街小巷（慢行共享）",
+      "examples": [
+        "西支河沿线步道",
+        "西支河北路/南路滨河段",
+        "背街小巷"
+      ],
+      "osm_classes": [
+        "service",
+        "pedestrian",
+        "cycleway",
+        "footway",
+        "path",
+        "track",
+        "steps"
+      ],
+      "speed_limit_kmh": 15,
+      "total_width_m": 5.0,
+      "carriageway_width_m": 0.0,
+      "lanes_total": 0,
+      "lane_width_m": 0.0,
+      "median_width_m": 0.0,
+      "median_type": "none",
+      "sidewalk_width_m": 0.0,
+      "bike_lane_width_m": 0.0,
+      "verge_width_m": 0.5,
+      "mirror": true,
+      "cross_section": [
+        {
+          "code": "shared_path",
+          "width_m": 2.0,
+          "count": 1,
+          "surface": "colored_asphalt",
+          "markings": "pedestrian_cycle_symbols",
+          "description": "行人与非机动车共享步道"
+        },
+        {
+          "code": "verge",
+          "width_m": 0.5,
+          "count": 1,
+          "surface": "grass",
+          "elements": [
+            "street_tree",
+            "railing",
+            "bench",
+            "bollard"
+          ],
+          "description": "滨河绿化带 / 护栏（临水侧）"
+        }
+      ],
+      "tree": {
+        "species": [
+          "垂柳",
+          "法桐"
+        ],
+        "spacing_m": 7.0,
+        "offset_from_curb_m": 0.4,
+        "canopy_diameter_m": 5.0,
+        "trunk_height_m": 2.8
+      },
+      "street_light": {
+        "spacing_m": 20.0,
+        "height_m": 4.5,
+        "type": "庭院灯 / 草坪灯"
+      },
+      "shopfront": {
+        "allowed": false,
+        "setback_m": 0.0,
+        "max_sign_height_m": 0.0,
+        "arcade": false
+      },
+      "notes": [
+        "临西支河一侧需生成护栏与垂柳；背街小巷版本可去掉护栏元素。",
+        "共享步道，无机动车道。"
+      ]
+    }
+  ],
+  "calibration_sources": {
+    "ir_network": "public/data/yutai-ir.json.gz (yutai-cityir-v1, generated 2026-12-23T19:43:50+08:00)",
+    "streetview_stations": "/tmp/yutai-sv-freshness/latest_yutai_stations.json (2,638 latest-per-spot stations; DeviceHeight/Heading from /tmp/yutai-sv-freshness/sdata/*.json)",
+    "streetview_alignment_reference": "/tmp/yutai-sv-cache/alignment-report.json",
+    "streetview_freshness": "/tmp/yutai-sv-freshness/road_freshness.json",
+    "region_config": "config/region.toml",
+    "osm_snapshot": "data/raw/osm_horizon.json",
+    "freshness_rule": "AGENTS.md §2 — newest Baidu TimeLine always wins: 2021-07-05/06 for 观鱼大街 / 建设路 / 孝贤大道+湖陵二路北段 / 湖凌三路; 2016-03/04 only where no 2021 capture exists (湖陵二路南段, 鱼新一路, 鱼新二路, 湖陵一路, 西支河滨河步道)."
+  },
+  "profile_geometry_checks": {
+    "convention": "mirror=true 时，位于中心线的首段 median（count=1）只计一次；其余段镜像。total_width_m = median_once + 2 × Σ(other width_m × count)。",
+    "naive_double_all_segments_matches": false,
+    "profiles": {
+      "arterial_4lane": {
+        "mirror": true,
+        "total_width_m": 36.0,
+        "median_once_m": 1.0,
+        "sum_cross_section_m": 18.5,
+        "naive_2x_all_m": 37.0,
+        "computed_total_width_m": 36.0,
+        "balanced": true
+      },
+      "old_town_commercial": {
+        "mirror": true,
+        "total_width_m": 22.0,
+        "median_once_m": 0.0,
+        "sum_cross_section_m": 11.0,
+        "naive_2x_all_m": 22.0,
+        "computed_total_width_m": 22.0,
+        "balanced": true
+      },
+      "secondary_branch": {
+        "mirror": true,
+        "total_width_m": 15.0,
+        "median_once_m": 0.0,
+        "sum_cross_section_m": 7.5,
+        "naive_2x_all_m": 15.0,
+        "computed_total_width_m": 15.0,
+        "balanced": true
+      },
+      "riverside_trail_alley": {
+        "mirror": true,
+        "total_width_m": 5.0,
+        "median_once_m": 0.0,
+        "sum_cross_section_m": 2.5,
+        "naive_2x_all_m": 5.0,
+        "computed_total_width_m": 5.0,
+        "balanced": true
+      }
+    },
+    "note": "arterial_4lane 的 naive 2×Σ(all)=37.0 m 与 total_width_m=36.0 m 差 1.0 m，因 1.0 m 中央分隔带只在中心计一次；old_town_commercial / secondary_branch / riverside_trail_alley 无中央分隔带，naive 校验同样成立。"
+  },
+  "ir_network_summary": {
+    "source": "public/data/yutai-ir.json.gz",
+    "ir_id": "yutai-cityir-v1",
+    "city": "鱼台县",
+    "generated_at": "2026-12-23T19:43:50+08:00",
+    "total_roads": 167,
+    "total_road_length_m": 40047.16,
+    "total_road_length_km": 40.047,
+    "roads_by_profile_id": {
+      "secondary_branch": {
+        "count": 43,
+        "length_m": 14748.73,
+        "length_km": 14.749
+      },
+      "riverside_trail_alley": {
+        "count": 114,
+        "length_m": 11757.81,
+        "length_km": 11.758
+      },
+      "arterial_4lane": {
+        "count": 5,
+        "length_m": 7555.84,
+        "length_km": 7.556
+      },
+      "old_town_commercial": {
+        "count": 5,
+        "length_m": 5984.78,
+        "length_km": 5.985
+      }
+    },
+    "roads_by_road_class": {
+      "secondary": {
+        "count": 8,
+        "length_m": 10450.5,
+        "length_km": 10.45
+      },
+      "tertiary": {
+        "count": 30,
+        "length_m": 10094.96,
+        "length_km": 10.095
+      },
+      "primary": {
+        "count": 5,
+        "length_m": 7253.06,
+        "length_km": 7.253
+      },
+      "unclassified": {
+        "count": 4,
+        "length_m": 2698.17,
+        "length_km": 2.698
+      },
+      "path": {
+        "count": 38,
+        "length_m": 2502.24,
+        "length_km": 2.502
+      },
+      "footway": {
+        "count": 50,
+        "length_m": 2435.19,
+        "length_km": 2.435
+      },
+      "living_street": {
+        "count": 6,
+        "length_m": 1783.49,
+        "length_km": 1.783
+      },
+      "residential": {
+        "count": 5,
+        "length_m": 1539.24,
+        "length_km": 1.539
+      },
+      "pedestrian": {
+        "count": 6,
+        "length_m": 843.56,
+        "length_km": 0.844
+      },
+      "service": {
+        "count": 15,
+        "length_m": 446.75,
+        "length_km": 0.447
+      }
+    },
+    "named_road_count": 24,
+    "named_road_length_m": 24691.63,
+    "unnamed_road_count": 143,
+    "unnamed_road_length_m": 15355.53,
+    "bridge_road_count": 3,
+    "bridge_road_ids": [
+      "rd_0004",
+      "rd_0045",
+      "rd_0084"
+    ],
+    "bridge_total_length_m": 511.14,
+    "tunnel_road_count": 6,
+    "tunnel_road_ids": [
+      "rd_0021",
+      "rd_0023",
+      "rd_0024",
+      "rd_0040",
+      "rd_0042",
+      "rd_0043"
+    ],
+    "intersection_total": 137,
+    "intersections_by_kind": {
+      "junction": 88,
+      "signalized": 40,
+      "bridge_head": 9
+    },
+    "intersection_degree_counts": {
+      "3": 91,
+      "4": 46
+    },
+    "signalized_intersection_count": 40,
+    "intersection_has_signal_true_count": 44,
+    "bridge_head_intersection_count": 9,
+    "core_vs_horizon": {
+      "definition": "grid_cells.is_core via owner_cell_id / cell_ids",
+      "grid_cells": {
+        "core": 99,
+        "horizon": 301,
+        "total": 400
+      },
+      "core": {
+        "roads": 167,
+        "road_length_m": 40047.16,
+        "intersections": 137
+      },
+      "horizon": {
+        "roads": 0,
+        "road_length_m": 0,
+        "intersections": 0
+      },
+      "core_bounds_local": {
+        "min_x": -807.03,
+        "min_z": -1233.74,
+        "max_x": 1201.11,
+        "max_z": 1096.06
+      },
+      "horizon_bounds_local": {
+        "min_x": -2268.04,
+        "min_z": -2476.59,
+        "max_x": 2661.06,
+        "max_z": 2404.91
+      },
+      "note": "编译期所有道路/交叉口均裁剪至 core_box（contents 167 条道路与 137 个交叉口全部归属 core 格网）；horizon 格网保留 301 格但无独立道路记录。"
+    }
+  },
+  "corridor_calibrations": [
+    {
+      "corridor_id": "huling2_north_xiaoxian",
+      "road_name": "湖陵二路北段 / 孝贤大道",
+      "aliases": {
+        "osm_ir": [
+          "湖陵二路"
+        ],
+        "streetview": [
+          "湖陵二路",
+          "孝贤大道",
+          "湖凌二路"
+        ],
+        "local": [
+          "孝贤大道",
+          "湖陵二路北段"
+        ]
+      },
+      "assigned_profile_id": "arterial_4lane",
+      "ir_road_ids": [
+        "rd_0003"
+      ],
+      "ir_road_count": 1,
+      "ir_total_length_m": 2338.53,
+      "compiled_segment_length_m": 1436.99,
+      "local_bounds_m": {
+        "x_range": [
+          -103.74,
+          13.1
+        ],
+        "z_range": [
+          -1233.74,
+          197.47
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.643703,
+        "min_lat": 35.0039,
+        "max_lon": 116.644984,
+        "max_lat": 35.016801
+      },
+      "corridor_right_of_way_m": 36.0,
+      "carriageway_width_m": 15.0,
+      "lanes_total": 4,
+      "bike_lane_w_m": 4.0,
+      "sidewalk_w_m": 5.0,
+      "has_median": true,
+      "has_guardrail": true,
+      "typical_building_setback_m": 11.15,
+      "street_tree_spacing_m": 13.0,
+      "street_lamp_spacing_m": 28.0,
+      "dominant_frontage_archetype": "old_town_house",
+      "street_tree_count": 216,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 52,
+      "street_lamp_archetypes": [
+        "double_arm",
+        "single_arm"
+      ],
+      "frontage_archetype_counts": {
+        "old_town_house": 15,
+        "street_shophouse": 6,
+        "civic_compound": 3,
+        "commercial_mall": 3,
+        "industrial_warehouse": 1
+      },
+      "median_distance_to_building_m": 29.15,
+      "ir_links": [
+        {
+          "road_id": "rd_0003",
+          "name": "湖陵二路",
+          "road_class": "primary",
+          "profile_id": "arterial_4lane",
+          "length_m": 2338.53,
+          "width_m": 15.0,
+          "lanes": 4,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": false,
+          "surface": null,
+          "segment": "north segment z <= 197.47 (西支河主桥北端 → 县政府 → 孝贤广场), compiled segment 1436.99 m of 2338.53 m"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 163,
+        "capture_dates": {
+          "20160329": 22,
+          "20210705": 34,
+          "20210706": 107
+        },
+        "newest_capture_date": "20210706",
+        "newest_epoch": "2021-07",
+        "newest_epoch_station_count": 141,
+        "station_ids": [
+          "0901630012210706175649928HM",
+          "0901630012210706175308623HM",
+          "0901630012210706175350648HM"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "0901630012210706175649928HM",
+            "capture_date": "20210706",
+            "device_height_m": 2.32,
+            "heading_deg": 355.75,
+            "local_x": -80.61,
+            "local_z": -1146.16,
+            "road_name": "湖陵二路"
+          },
+          {
+            "sid": "0901630012210706175308623HM",
+            "capture_date": "20210706",
+            "device_height_m": 2.32,
+            "heading_deg": 176.05,
+            "local_x": -41.34,
+            "local_z": -490.14,
+            "road_name": "孝贤大道"
+          },
+          {
+            "sid": "0901630012210706175350648HM",
+            "capture_date": "20210706",
+            "device_height_m": 2.32,
+            "heading_deg": 175.78,
+            "local_x": -1.59,
+            "local_z": 0.42,
+            "road_name": "孝贤大道"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 163,
+          "median_dx_m": 9.32,
+          "median_dz_m": -0.82,
+          "median_dist_m": 10.07,
+          "median_signed_lateral_m": 9.36,
+          "mean_dist_m": 13.72,
+          "p90_dist_m": 20.42,
+          "max_dist_m": 76.86
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 141,
+          "median_dx_m": 10.04,
+          "median_dz_m": -0.86,
+          "median_dist_m": 14.79,
+          "median_signed_lateral_m": 10.07,
+          "mean_dist_m": 14.95,
+          "p90_dist_m": 22.55,
+          "max_dist_m": 76.86
+        }
+      },
+      "notes": [
+        "Baidu 街景在本段北端标注为「湖陵二路」（县政府/市民中心，z < -720），南侧标注为「孝贤大道」；OSM/IR 统一为 rd_0003 湖陵二路（primary, arterial_4lane）。",
+        "最新 2021-07 影像覆盖整段（湖陵二路 47 + 孝贤大道 85 + 湖凌二路 9 = 141 站）；2021-07 站相对编译中心线中位东偏 10.04 m（实测车道中心偏东），与 alignment-report huling2_by_year.2021 的 14.79 m 中位距一致。",
+        "建议建筑退界按 profile total_width_m/2=18.0 m 扣除：中位距建筑 29.15 m → 退界约 11.15 m。"
+      ]
+    },
+    {
+      "corridor_id": "huling2_south",
+      "road_name": "湖陵二路南段",
+      "aliases": {
+        "osm_ir": [
+          "湖陵二路"
+        ],
+        "streetview": [
+          "孝贤大道"
+        ],
+        "local": [
+          "湖陵二路南段",
+          "西支河桥南"
+        ]
+      },
+      "assigned_profile_id": "arterial_4lane",
+      "ir_road_ids": [
+        "rd_0003"
+      ],
+      "ir_road_count": 1,
+      "ir_total_length_m": 2338.53,
+      "compiled_segment_length_m": 901.54,
+      "local_bounds_m": {
+        "x_range": [
+          9.48,
+          72.78
+        ],
+        "z_range": [
+          197.47,
+          1096.06
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.644944,
+        "min_lat": 34.9958,
+        "max_lon": 116.645637,
+        "max_lat": 35.0039
+      },
+      "corridor_right_of_way_m": 36.0,
+      "carriageway_width_m": 15.0,
+      "lanes_total": 4,
+      "bike_lane_w_m": 4.0,
+      "sidewalk_w_m": 5.0,
+      "has_median": true,
+      "has_guardrail": true,
+      "typical_building_setback_m": 1.1,
+      "street_tree_spacing_m": 13.0,
+      "street_lamp_spacing_m": 28.0,
+      "dominant_frontage_archetype": "street_shophouse",
+      "street_tree_count": 132,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 29,
+      "street_lamp_archetypes": [
+        "double_arm",
+        "single_arm"
+      ],
+      "frontage_archetype_counts": {
+        "street_shophouse": 25,
+        "old_town_house": 19,
+        "highrise_residential": 9,
+        "industrial_warehouse": 4,
+        "commercial_mall": 2
+      },
+      "median_distance_to_building_m": 19.1,
+      "ir_links": [
+        {
+          "road_id": "rd_0003",
+          "name": "湖陵二路",
+          "road_class": "primary",
+          "profile_id": "arterial_4lane",
+          "length_m": 2338.53,
+          "width_m": 15.0,
+          "lanes": 4,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": false,
+          "surface": null,
+          "segment": "south segment z >= 197.47 (西支河主桥南端 → 鱼新一路 → 鱼新二路), compiled segment 901.54 m of 2338.53 m"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 157,
+        "capture_dates": {
+          "20160329": 157
+        },
+        "newest_capture_date": "20160329",
+        "newest_epoch": "2016-03",
+        "newest_epoch_station_count": 157,
+        "station_ids": [
+          "09016300011603291300414675H",
+          "09016300011603291300134815H",
+          "09016300011603291120255775H"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "09016300011603291300414675H",
+            "capture_date": "20160329",
+            "device_height_m": 2.32,
+            "heading_deg": 354.64,
+            "local_x": 27.32,
+            "local_z": 298.19,
+            "road_name": "孝贤大道"
+          },
+          {
+            "sid": "09016300011603291300134815H",
+            "capture_date": "20160329",
+            "device_height_m": 2.32,
+            "heading_deg": 354.69,
+            "local_x": 50.32,
+            "local_z": 602.13,
+            "road_name": "孝贤大道"
+          },
+          {
+            "sid": "09016300011603291120255775H",
+            "capture_date": "20160329",
+            "device_height_m": 2.32,
+            "heading_deg": 173.7,
+            "local_x": 64.24,
+            "local_z": 900.9,
+            "road_name": "孝贤大道"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 157,
+          "median_dx_m": 6.8,
+          "median_dz_m": -0.42,
+          "median_dist_m": 6.83,
+          "median_signed_lateral_m": 6.23,
+          "mean_dist_m": 10.26,
+          "p90_dist_m": 14.11,
+          "max_dist_m": 74.09
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 157,
+          "median_dx_m": 6.8,
+          "median_dz_m": -0.42,
+          "median_dist_m": 6.83,
+          "median_signed_lateral_m": 6.23,
+          "mean_dist_m": 10.26,
+          "p90_dist_m": 14.11,
+          "max_dist_m": 74.09
+        }
+      },
+      "notes": [
+        "西支河桥以南无 2021-07 采集，仅存 2016-03-29 影像（157 站全部为孝贤大道，latest_date_exact=20160329），符合 AGENTS.md §2 的最新鲜规则。",
+        "2016 站相对编译中心线中位东偏 6.80 m（早期采集车道位置），中位距 6.83 m。",
+        "临街以 street_shophouse（25 栋，45m 内）为主，其次 old_town_house（19 栋）。"
+      ]
+    },
+    {
+      "corridor_id": "guanyu_street",
+      "road_name": "观鱼大街",
+      "aliases": {
+        "osm_ir": [
+          "观鱼大道",
+          "北环路",
+          "西支河桥"
+        ],
+        "streetview": [
+          "观鱼大街"
+        ],
+        "local": [
+          "观鱼大街"
+        ]
+      },
+      "assigned_profile_id": "arterial_4lane",
+      "ir_road_ids": [
+        "rd_0001",
+        "rd_0004",
+        "rd_0005"
+      ],
+      "ir_road_count": 3,
+      "ir_total_length_m": 2879.14,
+      "compiled_segment_length_m": 2879.15,
+      "local_bounds_m": {
+        "x_range": [
+          -807.03,
+          1201.11
+        ],
+        "z_range": [
+          -779.34,
+          -671.74
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.635998,
+        "min_lat": 35.011735,
+        "max_lon": 116.657999,
+        "max_lat": 35.012704
+      },
+      "corridor_right_of_way_m": 36.0,
+      "carriageway_width_m": 15.0,
+      "lanes_total": 4,
+      "bike_lane_w_m": 4.0,
+      "sidewalk_w_m": 5.0,
+      "has_median": true,
+      "has_guardrail": true,
+      "typical_building_setback_m": 24.5,
+      "street_tree_spacing_m": 12.99,
+      "street_lamp_spacing_m": 27.99,
+      "dominant_frontage_archetype": "highrise_residential",
+      "street_tree_count": 398,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 93,
+      "street_lamp_archetypes": [
+        "double_arm",
+        "single_arm"
+      ],
+      "frontage_archetype_counts": {
+        "highrise_residential": 8,
+        "old_town_house": 5,
+        "civic_compound": 3,
+        "street_shophouse": 3,
+        "riverside_pavilion": 2,
+        "industrial_warehouse": 1,
+        "commercial_mall": 1
+      },
+      "median_distance_to_building_m": 42.5,
+      "ir_links": [
+        {
+          "road_id": "rd_0001",
+          "name": "北环路",
+          "road_class": "primary",
+          "profile_id": "arterial_4lane",
+          "length_m": 2014.2,
+          "width_m": 15.0,
+          "lanes": 4,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": false,
+          "surface": "asphalt",
+          "segment": "北环路（north carriageway, 2014.20 m, lanes=4）"
+        },
+        {
+          "road_id": "rd_0004",
+          "name": "西支河桥",
+          "road_class": "primary",
+          "profile_id": "arterial_4lane",
+          "length_m": 131.93,
+          "width_m": 15.0,
+          "lanes": 4,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": true,
+          "surface": null,
+          "segment": "西支河桥（bridge, 131.93 m, 北环路跨西支河段）"
+        },
+        {
+          "road_id": "rd_0005",
+          "name": "观鱼大道",
+          "road_class": "primary",
+          "profile_id": "arterial_4lane",
+          "length_m": 733.01,
+          "width_m": 15.0,
+          "lanes": 2,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": false,
+          "surface": "asphalt",
+          "segment": "观鱼大道（south carriageway x=476.2–1201.1, 733.01 m, lanes=2, oneway）"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 218,
+        "capture_dates": {
+          "20160329": 7,
+          "20160405": 5,
+          "20210705": 206
+        },
+        "newest_capture_date": "20210705",
+        "newest_epoch": "2021-07",
+        "newest_epoch_station_count": 206,
+        "station_ids": [
+          "0901630012210705175758593HM",
+          "0901630012210705175659308HM",
+          "0901630012210705175608099HM"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "0901630012210705175758593HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 268.01,
+            "local_x": -598.21,
+            "local_z": -680.71,
+            "road_name": "观鱼大街"
+          },
+          {
+            "sid": "0901630012210705175659308HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 265.06,
+            "local_x": -7.35,
+            "local_z": -715.07,
+            "road_name": "观鱼大街"
+          },
+          {
+            "sid": "0901630012210705175608099HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 266.97,
+            "local_x": 591.65,
+            "local_z": -759.7,
+            "road_name": "观鱼大街"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 218,
+          "median_dx_m": 0.29,
+          "median_dz_m": 5.93,
+          "median_dist_m": 6.66,
+          "median_signed_lateral_m": -5.85,
+          "mean_dist_m": 16.97,
+          "p90_dist_m": 37.01,
+          "max_dist_m": 179.36
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 206,
+          "median_dx_m": 0.29,
+          "median_dz_m": 5.93,
+          "median_dist_m": 6.61,
+          "median_signed_lateral_m": -5.8,
+          "mean_dist_m": 17.29,
+          "p90_dist_m": 37.32,
+          "max_dist_m": 179.36
+        }
+      },
+      "notes": [
+        "OSM/IR 将北部东西向主干道拆成并行的两条单行板：北幅「北环路 rd_0001」+「西支河桥 rd_0004」，南幅「观鱼大道 rd_0005」，两者中心线间距约 13.5 m；Baidu 街景统一命名为「观鱼大街」。",
+        "本条目按街景全段 218 站（x −985.5…998.8，z −774.7…−626.8）对 3 条编译中心线取最近投影；2021-07 站 206 个（20210705: 206）。",
+        "全段中位距 6.66 m（中位 dz +5.93 m，站点偏南幅车道）；东段 x≥476.2 对 3 条编译中心线（南幅 rd_0005 为主）中位距仅 3.79 m，说明南幅对齐良好。",
+        "profile 中 rd_0005 记录 lanes=2（单行双车道）；合并双向有效 4 车道。"
+      ]
+    },
+    {
+      "corridor_id": "jianshe_road",
+      "road_name": "建设路",
+      "aliases": {
+        "osm_ir": [
+          "建设路",
+          "(unnamed secondary rd_0028)"
+        ],
+        "streetview": [
+          "建设路"
+        ],
+        "local": [
+          "建设路"
+        ]
+      },
+      "assigned_profile_id": "secondary_branch",
+      "ir_road_ids": [
+        "rd_0028",
+        "rd_0015"
+      ],
+      "ir_road_count": 2,
+      "ir_total_length_m": 1576.34,
+      "compiled_segment_length_m": 1576.35,
+      "local_bounds_m": {
+        "x_range": [
+          -807.03,
+          1201.11
+        ],
+        "z_range": [
+          -365.72,
+          -243.17
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.635999,
+        "min_lat": 35.007872,
+        "max_lon": 116.657999,
+        "max_lat": 35.008976
+      },
+      "corridor_right_of_way_m": 15.0,
+      "carriageway_width_m": 7.0,
+      "lanes_total": 5,
+      "bike_lane_w_m": 0.0,
+      "sidewalk_w_m": 3.0,
+      "has_median": false,
+      "has_guardrail": false,
+      "typical_building_setback_m": 22.94,
+      "street_tree_spacing_m": 24.83,
+      "street_lamp_spacing_m": 32.0,
+      "dominant_frontage_archetype": "old_town_house",
+      "street_tree_count": 11,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 98,
+      "street_lamp_archetypes": [
+        "single_arm",
+        "double_arm"
+      ],
+      "frontage_archetype_counts": {
+        "old_town_house": 24,
+        "industrial_warehouse": 7,
+        "highrise_residential": 7,
+        "commercial_mall": 2,
+        "street_shophouse": 1
+      },
+      "median_distance_to_building_m": 30.44,
+      "ir_links": [
+        {
+          "road_id": "rd_0028",
+          "name": "(unnamed)",
+          "road_class": "secondary",
+          "profile_id": "secondary_branch",
+          "length_m": 1303.7,
+          "width_m": 7.0,
+          "lanes": 5,
+          "bike_lane_w_m": 0.0,
+          "sidewalk_w_m": 3.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": null,
+          "segment": "西段主廊道（OSM way/318121450 无 name 标签，Baidu 命名建设路；x −807.0…480.7, 1303.70 m, lanes=5）"
+        },
+        {
+          "road_id": "rd_0015",
+          "name": "建设路",
+          "road_class": "tertiary",
+          "profile_id": "secondary_branch",
+          "length_m": 272.64,
+          "width_m": 7.0,
+          "lanes": 4,
+          "bike_lane_w_m": 0.0,
+          "sidewalk_w_m": 3.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": "asphalt",
+          "segment": "东段（OSM way/346409380 tertiary name=建设路；x 929.6…1201.1, 272.64 m, lanes=4）；与西段之间隔西支河/河滩无编译连接"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 151,
+        "capture_dates": {
+          "20160412": 8,
+          "20210705": 143
+        },
+        "newest_capture_date": "20210705",
+        "newest_epoch": "2021-07",
+        "newest_epoch_station_count": 143,
+        "station_ids": [
+          "0901630012210705140159375HM",
+          "0901630012210705135757563HM",
+          "0901630012210705135652148HM"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "0901630012210705140159375HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 266.35,
+            "local_x": -597.76,
+            "local_z": -258.63,
+            "road_name": "建设路"
+          },
+          {
+            "sid": "0901630012210705135757563HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 266.43,
+            "local_x": -95.38,
+            "local_z": -289.58,
+            "road_name": "建设路"
+          },
+          {
+            "sid": "0901630012210705135652148HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 85.96,
+            "local_x": 259.96,
+            "local_z": -301.03,
+            "road_name": "建设路"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 151,
+          "median_dx_m": -0.18,
+          "median_dz_m": 2.3,
+          "median_dist_m": 4.68,
+          "median_signed_lateral_m": -0.9,
+          "mean_dist_m": 17.26,
+          "p90_dist_m": 43.3,
+          "max_dist_m": 182.31
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 143,
+          "median_dx_m": -0.17,
+          "median_dz_m": 3.11,
+          "median_dist_m": 4.68,
+          "median_signed_lateral_m": 1.6,
+          "mean_dist_m": 17.91,
+          "p90_dist_m": 46.05,
+          "max_dist_m": 182.31
+        }
+      },
+      "notes": [
+        "OSM 中仅东段有 name=建设路，西段（x −807…480.7）为 unnamed secondary；IR 中分别编译为 rd_0028 与 rd_0015，合计 1576.35 m。Baidu 街景 2021-07 覆盖西段全部（143 站 20210705）及 8 个 2016 补点。",
+        "2021-07 站对编译中心线中位距 4.68 m（重点在西段，x≥476 无 2021 命名站）。",
+        "临街建筑以 old_town_house 为主（24 栋），局部 industrial_warehouse/highrise_residential；IR 行道树较少（11 株，间距中位约 24.8 m，多集中在交叉口/节点），路灯 32.0 m。"
+      ]
+    },
+    {
+      "corridor_id": "huling3_road",
+      "road_name": "湖凌三路",
+      "aliases": {
+        "osm_ir": [
+          "湖陵三路"
+        ],
+        "streetview": [
+          "湖凌三路"
+        ],
+        "local": [
+          "湖凌三路",
+          "湖陵三路"
+        ]
+      },
+      "assigned_profile_id": "arterial_4lane",
+      "ir_road_ids": [
+        "rd_0002"
+      ],
+      "ir_road_count": 1,
+      "ir_total_length_m": 2338.17,
+      "compiled_segment_length_m": 2338.17,
+      "local_bounds_m": {
+        "x_range": [
+          -582.61,
+          -428.62
+        ],
+        "z_range": [
+          -1233.74,
+          1096.06
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.638457,
+        "min_lat": 34.9958,
+        "max_lon": 116.640145,
+        "max_lat": 35.016801
+      },
+      "corridor_right_of_way_m": 36.0,
+      "carriageway_width_m": 15.0,
+      "lanes_total": 4,
+      "bike_lane_w_m": 4.0,
+      "sidewalk_w_m": 5.0,
+      "has_median": true,
+      "has_guardrail": true,
+      "typical_building_setback_m": 6.45,
+      "street_tree_spacing_m": 13.0,
+      "street_lamp_spacing_m": 28.0,
+      "dominant_frontage_archetype": "street_shophouse",
+      "street_tree_count": 337,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 78,
+      "street_lamp_archetypes": [
+        "double_arm",
+        "single_arm"
+      ],
+      "frontage_archetype_counts": {
+        "street_shophouse": 54,
+        "old_town_house": 48,
+        "highrise_residential": 16,
+        "industrial_warehouse": 5,
+        "civic_compound": 1
+      },
+      "median_distance_to_building_m": 24.45,
+      "ir_links": [
+        {
+          "road_id": "rd_0002",
+          "name": "湖陵三路",
+          "road_class": "secondary",
+          "profile_id": "arterial_4lane",
+          "length_m": 2338.17,
+          "width_m": 15.0,
+          "lanes": 4,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": false,
+          "surface": null,
+          "segment": "湖陵三路（secondary class 但被 ARTERIAL_NAMES 覆盖为 arterial_4lane；全长 2338.17 m）"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 277,
+        "capture_dates": {
+          "20160329": 204,
+          "20160412": 1,
+          "20210705": 65,
+          "20210706": 7
+        },
+        "newest_capture_date": "20210706",
+        "newest_epoch": "2021-07",
+        "newest_epoch_station_count": 72,
+        "station_ids": [
+          "0901630012210705181353739HM",
+          "0901630012210705135922279HM",
+          "0901630012210705140010212HM"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "0901630012210705181353739HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 317.2,
+            "local_x": -537.27,
+            "local_z": -701.4,
+            "road_name": "湖凌三路"
+          },
+          {
+            "sid": "0901630012210705135922279HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 175.43,
+            "local_x": -533.45,
+            "local_z": -297.82,
+            "road_name": "湖凌三路"
+          },
+          {
+            "sid": "0901630012210705140010212HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 175.54,
+            "local_x": -512.04,
+            "local_z": -49.51,
+            "road_name": "湖凌三路"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 277,
+          "median_dx_m": 0.36,
+          "median_dz_m": 0.03,
+          "median_dist_m": 5.28,
+          "median_signed_lateral_m": -0.24,
+          "mean_dist_m": 7.27,
+          "p90_dist_m": 9.9,
+          "max_dist_m": 74.56
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 72,
+          "median_dx_m": -3.89,
+          "median_dz_m": 0.18,
+          "median_dist_m": 5.51,
+          "median_signed_lateral_m": -3.89,
+          "mean_dist_m": 7.09,
+          "p90_dist_m": 13.89,
+          "max_dist_m": 38.15
+        }
+      },
+      "notes": [
+        "OSM 名为「湖陵三路」（secondary, lanes=4），Baidu 街景写作「湖凌三路」；2021-07 覆盖北段（z ≤ 4.5，72 站：20210705 65 + 20210706 7），南段仅 2016-03-29。",
+        "站点中位距 5.28 m；2021-07 子集中位 dx −3.89 m（站点偏西）。",
+        "临街 street_shophouse 54 + old_town_house 48，路灯 78 盏（以 double_arm 为主）。"
+      ]
+    },
+    {
+      "corridor_id": "yuxin1_road",
+      "road_name": "鱼新一路",
+      "aliases": {
+        "osm_ir": [
+          "鱼新一路"
+        ],
+        "streetview": [
+          "鱼新一路"
+        ],
+        "local": [
+          "鱼新一路"
+        ]
+      },
+      "assigned_profile_id": "old_town_commercial",
+      "ir_road_ids": [
+        "rd_0009"
+      ],
+      "ir_road_count": 1,
+      "ir_total_length_m": 2035.39,
+      "compiled_segment_length_m": 2035.39,
+      "local_bounds_m": {
+        "x_range": [
+          -807.03,
+          1201.11
+        ],
+        "z_range": [
+          600.99,
+          742.22
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.636,
+        "min_lat": 34.998989,
+        "max_lon": 116.657997,
+        "max_lat": 35.000262
+      },
+      "corridor_right_of_way_m": 22.0,
+      "carriageway_width_m": 7.0,
+      "lanes_total": 4,
+      "bike_lane_w_m": 2.5,
+      "sidewalk_w_m": 5.0,
+      "has_median": false,
+      "has_guardrail": false,
+      "typical_building_setback_m": 8.23,
+      "street_tree_spacing_m": 13.0,
+      "street_lamp_spacing_m": 32.0,
+      "dominant_frontage_archetype": "street_shophouse",
+      "street_tree_count": 300,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 124,
+      "street_lamp_archetypes": [
+        "single_arm"
+      ],
+      "frontage_archetype_counts": {
+        "street_shophouse": 42,
+        "old_town_house": 41,
+        "industrial_warehouse": 8,
+        "highrise_residential": 8,
+        "commercial_mall": 3,
+        "civic_compound": 2
+      },
+      "median_distance_to_building_m": 19.23,
+      "ir_links": [
+        {
+          "road_id": "rd_0009",
+          "name": "鱼新一路",
+          "road_class": "primary",
+          "profile_id": "old_town_commercial",
+          "length_m": 2035.39,
+          "width_m": 7.0,
+          "lanes": 4,
+          "bike_lane_w_m": 2.5,
+          "sidewalk_w_m": 5.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": "asphalt",
+          "segment": "鱼新一路（primary class, old_town_commercial profile, lanes=4 OSM tag, 2035.39 m）"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 140,
+        "capture_dates": {
+          "20160412": 140
+        },
+        "newest_capture_date": "20160412",
+        "newest_epoch": "2016-04",
+        "newest_epoch_station_count": 140,
+        "station_ids": [
+          "09016300011604121219236425H",
+          "09016300011604121220192185H",
+          "09016300011604121221203935H"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "09016300011604121219236425H",
+            "capture_date": "20160412",
+            "device_height_m": 2.32,
+            "heading_deg": 85.33,
+            "local_x": -298.87,
+            "local_z": 677.76,
+            "road_name": "鱼新一路"
+          },
+          {
+            "sid": "09016300011604121220192185H",
+            "capture_date": "20160412",
+            "device_height_m": 2.32,
+            "heading_deg": 85.82,
+            "local_x": 103.12,
+            "local_z": 649.56,
+            "road_name": "鱼新一路"
+          },
+          {
+            "sid": "09016300011604121221203935H",
+            "capture_date": "20160412",
+            "device_height_m": 2.32,
+            "heading_deg": 86.67,
+            "local_x": 596.98,
+            "local_z": 611.61,
+            "road_name": "鱼新一路"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 140,
+          "median_dx_m": -0.07,
+          "median_dz_m": -0.35,
+          "median_dist_m": 1.48,
+          "median_signed_lateral_m": -0.35,
+          "mean_dist_m": 7.47,
+          "p90_dist_m": 4.24,
+          "max_dist_m": 167.77
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 140,
+          "median_dx_m": -0.07,
+          "median_dz_m": -0.35,
+          "median_dist_m": 1.48,
+          "median_signed_lateral_m": -0.35,
+          "mean_dist_m": 7.47,
+          "p90_dist_m": 4.24,
+          "max_dist_m": 167.77
+        }
+      },
+      "notes": [
+        "无 2021-07 采集；全部 140 站均为 2016-04-12（latest_date_exact=20160412），符合最鲜规则。",
+        "中心线对齐极佳：中位 dx −0.07 m、中位 dz −0.35 m、中位距 1.48 m（与 alignment-report yuxin1 1.44 m 一致）；10 站位于核心裁剪边界 x<−807 之外（max 167.77 m）。",
+        "临街 street_shophouse 42 + old_town_house 41；行道树 300 株（中位间距 13.0 m），路灯 124 盏（32.0 m）。"
+      ]
+    },
+    {
+      "corridor_id": "huling1_road",
+      "road_name": "湖陵一路",
+      "aliases": {
+        "osm_ir": [
+          "湖陵一路"
+        ],
+        "streetview": [
+          "湖陵一路",
+          "湖凌一路"
+        ],
+        "local": [
+          "湖陵一路"
+        ]
+      },
+      "assigned_profile_id": "old_town_commercial",
+      "ir_road_ids": [
+        "rd_0008"
+      ],
+      "ir_road_count": 1,
+      "ir_total_length_m": 883.48,
+      "compiled_segment_length_m": 883.49,
+      "local_bounds_m": {
+        "x_range": [
+          273.81,
+          347.63
+        ],
+        "z_range": [
+          215.72,
+          1096.06
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.64784,
+        "min_lat": 34.9958,
+        "max_lon": 116.648648,
+        "max_lat": 35.003736
+      },
+      "corridor_right_of_way_m": 22.0,
+      "carriageway_width_m": 7.0,
+      "lanes_total": 2,
+      "bike_lane_w_m": 2.5,
+      "sidewalk_w_m": 5.0,
+      "has_median": false,
+      "has_guardrail": false,
+      "typical_building_setback_m": 3.19,
+      "street_tree_spacing_m": 13.0,
+      "street_lamp_spacing_m": 32.0,
+      "dominant_frontage_archetype": "street_shophouse",
+      "street_tree_count": 111,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 47,
+      "street_lamp_archetypes": [
+        "single_arm"
+      ],
+      "frontage_archetype_counts": {
+        "street_shophouse": 42,
+        "old_town_house": 32,
+        "industrial_warehouse": 22,
+        "civic_compound": 3,
+        "commercial_mall": 1
+      },
+      "median_distance_to_building_m": 14.19,
+      "ir_links": [
+        {
+          "road_id": "rd_0008",
+          "name": "湖陵一路",
+          "road_class": "secondary",
+          "profile_id": "old_town_commercial",
+          "length_m": 883.48,
+          "width_m": 7.0,
+          "lanes": 2,
+          "bike_lane_w_m": 2.5,
+          "sidewalk_w_m": 5.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": "concrete",
+          "segment": "湖陵一路（secondary class, old_town_commercial profile, 883.48 m；x 273.8…347.6, z 215.7…1096.1）"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 92,
+        "capture_dates": {
+          "20160405": 92
+        },
+        "newest_capture_date": "20160405",
+        "newest_epoch": "2016-04",
+        "newest_epoch_station_count": 92,
+        "station_ids": [
+          "09016300011604051608327445H",
+          "09016300011604051607443255H",
+          "09016300011604051606343185H"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "09016300011604051608327445H",
+            "capture_date": "20160405",
+            "device_height_m": 2.32,
+            "heading_deg": 356.7,
+            "local_x": 285.05,
+            "local_z": 349.8,
+            "road_name": "湖凌一路"
+          },
+          {
+            "sid": "09016300011604051607443255H",
+            "capture_date": "20160405",
+            "device_height_m": 2.32,
+            "heading_deg": 358.1,
+            "local_x": 309.62,
+            "local_z": 653.47,
+            "road_name": "湖陵一路"
+          },
+          {
+            "sid": "09016300011604051606343185H",
+            "capture_date": "20160405",
+            "device_height_m": 2.32,
+            "heading_deg": 354.43,
+            "local_x": 334.12,
+            "local_z": 948.26,
+            "road_name": "湖凌一路"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 92,
+          "median_dx_m": 0.71,
+          "median_dz_m": -0.03,
+          "median_dist_m": 1.54,
+          "median_signed_lateral_m": 0.37,
+          "mean_dist_m": 4.59,
+          "p90_dist_m": 3.18,
+          "max_dist_m": 74.15
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 92,
+          "median_dx_m": 0.71,
+          "median_dz_m": -0.03,
+          "median_dist_m": 1.54,
+          "median_signed_lateral_m": 0.37,
+          "mean_dist_m": 4.59,
+          "p90_dist_m": 3.18,
+          "max_dist_m": 74.15
+        }
+      },
+      "notes": [
+        "Baidu 站名为「湖凌一路」（69 站）与「湖陵一路」（23 站），均 2016-04-05 采集（92 站）；无 2021-07 影像。",
+        "中位距 1.54 m，对齐好。临街 street_shophouse 42 + old_town_house 32；退界中位 3.19 m（老城贴线率高）。"
+      ]
+    },
+    {
+      "corridor_id": "yuxin2_road",
+      "road_name": "鱼新二路",
+      "aliases": {
+        "osm_ir": [
+          "鱼新二路"
+        ],
+        "streetview": [
+          "鱼新二路"
+        ],
+        "local": [
+          "鱼新二路"
+        ]
+      },
+      "assigned_profile_id": "old_town_commercial",
+      "ir_road_ids": [
+        "rd_0010"
+      ],
+      "ir_road_count": 1,
+      "ir_total_length_m": 2019.9,
+      "compiled_segment_length_m": 2019.9,
+      "local_bounds_m": {
+        "x_range": [
+          -807.03,
+          1201.11
+        ],
+        "z_range": [
+          843.53,
+          962.61
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.636,
+        "min_lat": 34.997003,
+        "max_lon": 116.657997,
+        "max_lat": 34.998076
+      },
+      "corridor_right_of_way_m": 22.0,
+      "carriageway_width_m": 7.0,
+      "lanes_total": 2,
+      "bike_lane_w_m": 2.5,
+      "sidewalk_w_m": 5.0,
+      "has_median": false,
+      "has_guardrail": false,
+      "typical_building_setback_m": 7.84,
+      "street_tree_spacing_m": 13.0,
+      "street_lamp_spacing_m": 32.0,
+      "dominant_frontage_archetype": "old_town_house",
+      "street_tree_count": 282,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 121,
+      "street_lamp_archetypes": [
+        "single_arm",
+        "double_arm"
+      ],
+      "frontage_archetype_counts": {
+        "old_town_house": 40,
+        "street_shophouse": 22,
+        "civic_compound": 6,
+        "highrise_residential": 4,
+        "industrial_warehouse": 3,
+        "commercial_mall": 2
+      },
+      "median_distance_to_building_m": 18.84,
+      "ir_links": [
+        {
+          "road_id": "rd_0010",
+          "name": "鱼新二路",
+          "road_class": "secondary",
+          "profile_id": "old_town_commercial",
+          "length_m": 2019.9,
+          "width_m": 7.0,
+          "lanes": 2,
+          "bike_lane_w_m": 2.5,
+          "sidewalk_w_m": 5.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": null,
+          "segment": "鱼新二路（secondary class, old_town_commercial profile, lanes=2, 2019.90 m）"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 278,
+        "capture_dates": {
+          "20160329": 267,
+          "20160412": 11
+        },
+        "newest_capture_date": "20160412",
+        "newest_epoch": "2016-04",
+        "newest_epoch_station_count": 11,
+        "station_ids": [
+          "09016300011603291244104215H",
+          "09016300011603291242433365H",
+          "09016300011603291237380415H"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "09016300011603291244104215H",
+            "capture_date": "20160329",
+            "device_height_m": 2.32,
+            "heading_deg": 265.13,
+            "local_x": -395.99,
+            "local_z": 929.95,
+            "road_name": "鱼新二路"
+          },
+          {
+            "sid": "09016300011603291242433365H",
+            "capture_date": "20160329",
+            "device_height_m": 2.32,
+            "heading_deg": 262.54,
+            "local_x": 101.75,
+            "local_z": 893.69,
+            "road_name": "鱼新二路"
+          },
+          {
+            "sid": "09016300011603291237380415H",
+            "capture_date": "20160329",
+            "device_height_m": 2.32,
+            "heading_deg": 86.62,
+            "local_x": 580.12,
+            "local_z": 863.58,
+            "road_name": "鱼新二路"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 278,
+          "median_dx_m": 0.1,
+          "median_dz_m": 2.98,
+          "median_dist_m": 3.46,
+          "median_signed_lateral_m": -2.93,
+          "mean_dist_m": 9.58,
+          "p90_dist_m": 8.09,
+          "max_dist_m": 194.36
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 11,
+          "median_dx_m": -128.09,
+          "median_dz_m": 31.17,
+          "median_dist_m": 131.83,
+          "median_signed_lateral_m": -22.23,
+          "mean_dist_m": 126.03,
+          "p90_dist_m": 183.56,
+          "max_dist_m": 194.36
+        }
+      },
+      "notes": [
+        "2016 采集：20160329 267 站 + 20160412 11 站（最新 exact date 20160412）；无 2021-07 影像。",
+        "全池 278 站中位距 3.46 m（中位 dz +2.98 m，站点偏南）；11 个 20160412 站中有 10 个位于核心裁剪边界 x<−807 之外（x −995…−885），单看该子集中位距 131.83 m 属边界截断而非对齐误差。"
+      ]
+    },
+    {
+      "corridor_id": "beihuan_road_binhu",
+      "road_name": "北环路 / 滨湖大道",
+      "aliases": {
+        "osm_ir": [
+          "北环路",
+          "西支河桥"
+        ],
+        "streetview": [
+          "观鱼大街"
+        ],
+        "local": [
+          "北环路",
+          "滨湖大道"
+        ]
+      },
+      "assigned_profile_id": "arterial_4lane",
+      "ir_road_ids": [
+        "rd_0001",
+        "rd_0004"
+      ],
+      "ir_road_count": 2,
+      "ir_total_length_m": 2146.13,
+      "compiled_segment_length_m": 2146.14,
+      "local_bounds_m": {
+        "x_range": [
+          -807.03,
+          1201.11
+        ],
+        "z_range": [
+          -779.34,
+          -671.74
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.635998,
+        "min_lat": 35.011735,
+        "max_lon": 116.657999,
+        "max_lat": 35.012704
+      },
+      "corridor_right_of_way_m": 36.0,
+      "carriageway_width_m": 15.0,
+      "lanes_total": 4,
+      "bike_lane_w_m": 4.0,
+      "sidewalk_w_m": 5.0,
+      "has_median": true,
+      "has_guardrail": true,
+      "typical_building_setback_m": 25.06,
+      "street_tree_spacing_m": 13.0,
+      "street_lamp_spacing_m": 28.0,
+      "dominant_frontage_archetype": "highrise_residential",
+      "street_tree_count": 345,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 91,
+      "street_lamp_archetypes": [
+        "double_arm",
+        "single_arm"
+      ],
+      "frontage_archetype_counts": {
+        "highrise_residential": 5,
+        "civic_compound": 3,
+        "old_town_house": 3,
+        "street_shophouse": 3,
+        "riverside_pavilion": 2,
+        "industrial_warehouse": 1,
+        "commercial_mall": 1
+      },
+      "median_distance_to_building_m": 43.06,
+      "ir_links": [
+        {
+          "road_id": "rd_0001",
+          "name": "北环路",
+          "road_class": "primary",
+          "profile_id": "arterial_4lane",
+          "length_m": 2014.2,
+          "width_m": 15.0,
+          "lanes": 4,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": false,
+          "surface": "asphalt",
+          "segment": "北环路（primary, arterial_4lane, 2014.20 m；西段单中心线，东段与 rd_0005 并行）"
+        },
+        {
+          "road_id": "rd_0004",
+          "name": "西支河桥",
+          "road_class": "primary",
+          "profile_id": "arterial_4lane",
+          "length_m": 131.93,
+          "width_m": 15.0,
+          "lanes": 4,
+          "bike_lane_w_m": 4.0,
+          "sidewalk_w_m": 5.0,
+          "has_median": true,
+          "has_guardrail": true,
+          "bridge": true,
+          "surface": null,
+          "segment": "西支河桥（primary bridge, 131.93 m, 跨西支河，北环路北幅桥段）"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 166,
+        "capture_dates": {
+          "20160329": 7,
+          "20160405": 3,
+          "20210705": 156
+        },
+        "newest_capture_date": "20210705",
+        "newest_epoch": "2021-07",
+        "newest_epoch_station_count": 156,
+        "station_ids": [
+          "0901630012210705175758593HM",
+          "0901630012210705130620869HM",
+          "0901630012210705130700257HM"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "0901630012210705175758593HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 268.01,
+            "local_x": -598.21,
+            "local_z": -680.71,
+            "road_name": "观鱼大街"
+          },
+          {
+            "sid": "0901630012210705130620869HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 89.46,
+            "local_x": -94.81,
+            "local_z": -702.51,
+            "road_name": "观鱼大街"
+          },
+          {
+            "sid": "0901630012210705130700257HM",
+            "capture_date": "20210705",
+            "device_height_m": 2.32,
+            "heading_deg": 83.68,
+            "local_x": 302.85,
+            "local_z": -730.44,
+            "road_name": "观鱼大街"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 166,
+          "median_dx_m": 0.37,
+          "median_dz_m": 5.93,
+          "median_dist_m": 6.61,
+          "median_signed_lateral_m": -5.81,
+          "mean_dist_m": 8.8,
+          "p90_dist_m": 16.99,
+          "max_dist_m": 23.02
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 156,
+          "median_dx_m": 0.37,
+          "median_dz_m": 5.8,
+          "median_dist_m": 6.55,
+          "median_signed_lateral_m": -5.73,
+          "mean_dist_m": 8.56,
+          "p90_dist_m": 16.35,
+          "max_dist_m": 23.02
+        }
+      },
+      "notes": [
+        "北环路为鱼台北侧环湖/外环主干道（本地亦称滨湖大道）；OSM/IR 中北幅为 rd_0001 + 西支河桥 rd_0004，南幅为 rd_0005 观鱼大道（x≥476.2）。",
+        "街景站名为「观鱼大街」；本条目站池限定为最近编译线属于 rd_0001/rd_0004 且 ≤25 m 的 166 站（20210705 156 站）。",
+        "x<476.2 西段 IR 仅编译北幅一条中心线，街景车在南幅行驶，故 x<476.2 子集 dz 中位 +12.36 m（中位距 14.17 m）；按最近线筛出的整段 166 站中位距 6.61 m。"
+      ]
+    },
+    {
+      "corridor_id": "xizhi_riverside_trail",
+      "road_name": "西支河滨河步道",
+      "aliases": {
+        "osm_ir": [
+          "西支河北路",
+          "西支河南路",
+          "西支河右路",
+          "西支河左路"
+        ],
+        "streetview": [
+          "(unnamed riverside)"
+        ],
+        "local": [
+          "西支河滨河步道"
+        ]
+      },
+      "assigned_profile_id": "riverside_trail_alley",
+      "ir_road_ids": [
+        "rd_0054",
+        "rd_0055",
+        "rd_0056",
+        "rd_0057",
+        "rd_0058"
+      ],
+      "ir_road_count": 5,
+      "ir_total_length_m": 5530.07,
+      "compiled_segment_length_m": 5530.08,
+      "local_bounds_m": {
+        "x_range": [
+          -807.03,
+          726.69
+        ],
+        "z_range": [
+          -1233.74,
+          538.13
+        ]
+      },
+      "wgs84_span": {
+        "min_lon": 116.635999,
+        "min_lat": 35.000829,
+        "max_lon": 116.652801,
+        "max_lat": 35.016801
+      },
+      "corridor_right_of_way_m": 5.0,
+      "carriageway_width_m": 0.0,
+      "lanes_total": 0,
+      "bike_lane_w_m": 0.0,
+      "sidewalk_w_m": 0.0,
+      "has_median": false,
+      "has_guardrail": true,
+      "typical_building_setback_m": 20.29,
+      "street_tree_spacing_m": 24.46,
+      "street_lamp_spacing_m": 29.29,
+      "dominant_frontage_archetype": "old_town_house",
+      "shared_path_width_m": 5.0,
+      "river_railing_chains": 11,
+      "street_tree_count": 31,
+      "street_tree_archetypes": [
+        "platanus"
+      ],
+      "street_lamp_count": 32,
+      "street_lamp_archetypes": [
+        "single_arm",
+        "double_arm"
+      ],
+      "frontage_archetype_counts": {
+        "old_town_house": 94,
+        "highrise_residential": 45,
+        "industrial_warehouse": 30,
+        "street_shophouse": 15,
+        "riverside_pavilion": 4,
+        "civic_compound": 2,
+        "commercial_mall": 1
+      },
+      "median_distance_to_building_m": 22.79,
+      "ir_links": [
+        {
+          "road_id": "rd_0054",
+          "name": "西支河北路",
+          "road_class": "tertiary",
+          "profile_id": "riverside_trail_alley",
+          "length_m": 1528.78,
+          "width_m": 5.0,
+          "lanes": null,
+          "bike_lane_w_m": 0.0,
+          "sidewalk_w_m": 0.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": null,
+          "segment": "西支河北路（tertiary, 1528.78 m）"
+        },
+        {
+          "road_id": "rd_0055",
+          "name": "西支河南路",
+          "road_class": "unclassified",
+          "profile_id": "riverside_trail_alley",
+          "length_m": 1695.8,
+          "width_m": 5.0,
+          "lanes": null,
+          "bike_lane_w_m": 0.0,
+          "sidewalk_w_m": 0.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": null,
+          "segment": "西支河南路（unclassified, 1695.80 m）"
+        },
+        {
+          "road_id": "rd_0056",
+          "name": "西支河南路",
+          "road_class": "unclassified",
+          "profile_id": "riverside_trail_alley",
+          "length_m": 6.67,
+          "width_m": 5.0,
+          "lanes": null,
+          "bike_lane_w_m": 0.0,
+          "sidewalk_w_m": 0.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": null,
+          "segment": "西支河南路短段（unclassified, 6.67 m）"
+        },
+        {
+          "road_id": "rd_0057",
+          "name": "西支河右路",
+          "road_class": "tertiary",
+          "profile_id": "riverside_trail_alley",
+          "length_m": 1206.45,
+          "width_m": 5.0,
+          "lanes": null,
+          "bike_lane_w_m": 0.0,
+          "sidewalk_w_m": 0.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": null,
+          "segment": "西支河右路（tertiary, 1206.45 m）"
+        },
+        {
+          "road_id": "rd_0058",
+          "name": "西支河左路",
+          "road_class": "tertiary",
+          "profile_id": "riverside_trail_alley",
+          "length_m": 1092.37,
+          "width_m": 5.0,
+          "lanes": null,
+          "bike_lane_w_m": 0.0,
+          "sidewalk_w_m": 0.0,
+          "has_median": false,
+          "has_guardrail": false,
+          "bridge": false,
+          "surface": null,
+          "segment": "西支河左路（tertiary, 1092.37 m）"
+        }
+      ],
+      "streetview_calibration": {
+        "station_count": 296,
+        "capture_dates": {
+          "20160329": 1,
+          "20160405": 292,
+          "20160412": 3
+        },
+        "newest_capture_date": "20160412",
+        "newest_epoch": "2016-04",
+        "newest_epoch_station_count": 295,
+        "station_ids": [
+          "09016300011604051641232465H",
+          "09016300011604121259338455H",
+          "09016300011604051614579685H"
+        ],
+        "representative_station_ids": [
+          {
+            "sid": "09016300011604051641232465H",
+            "capture_date": "20160405",
+            "device_height_m": 2.32,
+            "heading_deg": 329.14,
+            "local_x": 538.12,
+            "local_z": -608.08,
+            "road_name": "(unnamed)"
+          },
+          {
+            "sid": "09016300011604121259338455H",
+            "capture_date": "20160412",
+            "device_height_m": 2.32,
+            "heading_deg": 7.15,
+            "local_x": 555.81,
+            "local_z": 64.3,
+            "road_name": "(unnamed)"
+          },
+          {
+            "sid": "09016300011604051614579685H",
+            "capture_date": "20160405",
+            "device_height_m": 2.32,
+            "heading_deg": 256.83,
+            "local_x": -648.21,
+            "local_z": 450.38,
+            "road_name": "(unnamed)"
+          }
+        ],
+        "centerline_alignment": {
+          "count": 296,
+          "median_dx_m": 0.24,
+          "median_dz_m": 0.15,
+          "median_dist_m": 1.55,
+          "median_signed_lateral_m": 0.84,
+          "mean_dist_m": 2.4,
+          "p90_dist_m": 5.49,
+          "max_dist_m": 16.41
+        },
+        "centerline_alignment_newest_epoch": {
+          "count": 295,
+          "median_dx_m": 0.24,
+          "median_dz_m": 0.16,
+          "median_dist_m": 1.54,
+          "median_signed_lateral_m": 0.84,
+          "mean_dist_m": 2.36,
+          "p90_dist_m": 5.47,
+          "max_dist_m": 16.41
+        }
+      },
+      "notes": [
+        "西支河滨河慢行廊道：5 条命名西支河路（合计 5530.08 m, riverside_trail_alley）+ 沿河无名 footway/path（全网 riverside_trail_alley 114 条 / 11757.81 m）；廊道总宽 5.0 m（共享步道 2.0 m + 两侧绿化/护栏 0.5 m 镜像）。",
+        "街景为无名站点（Rname=\"\"）296 站：20160405 292 + 20160412 3 + 20160329 1（最新 exact date 20160412）；中位距 1.55 m，证明河岸步道中心线与街景高度一致。",
+        "IR road record 的 has_guardrail 为 false（仅按 median>0/bridge 生成），但临水侧护栏由 water.railing_chains（11 段）与 profile verge 元素 railing 生成，故此处按实测记 has_guardrail=true。",
+        "建筑以 old_town_house (94) 为主，另有 riverside_pavilion (4) 等；中位建筑退界约 20.3 m。"
+      ]
+    }
+  ]
+}

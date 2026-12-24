@@ -1,0 +1,282 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --splash-ink: #3b2b1c;
+  --splash-muted: #6f5540;
+  --splash-accent: #b46a3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #d9c4a8;
+}
+
+body {
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Layout / style containment                                                */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * Isolate per-frame DOM writes inside the HUD (road pill, speedometer digits,
+ * compass needle transform, status chips, warning/toast) and the minimap 2D
+ * redraw from invalidating layout/style of the WebGL canvas or the rest of the
+ * page. `paint` containment is deliberately omitted so the glass card / chip
+ * outer shadows and glows are never clipped. Pure containment: zero visual
+ * change, zero effect on shrink-to-fit widths (layout containment does not
+ * apply size containment).
+ */
+#app,
+.hud-root,
+.hud-card,
+.yutai-minimap {
+  contain: layout style;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Warm afternoon boot splash                                                */
+/* -------------------------------------------------------------------------- */
+
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  color: var(--splash-ink);
+  background:
+    radial-gradient(120% 95% at 76% 14%, #fff0d2 0%, rgba(255, 240, 210, 0) 46%),
+    radial-gradient(90% 80% at 20% 92%, #d8a774 0%, rgba(216, 167, 116, 0) 62%),
+    linear-gradient(165deg, #f8e6c8 0%, #eed2a8 46%, #dcb382 100%);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 0.75s ease;
+}
+
+.boot-splash::before {
+  content: '';
+  position: absolute;
+  top: -18vmin;
+  right: -12vmin;
+  width: 58vmin;
+  height: 58vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 42%, rgba(255, 244, 218, 0.95), rgba(255, 224, 174, 0.35) 48%, rgba(255, 224, 174, 0) 70%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.boot-splash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 247, 232, 0) 58%, rgba(124, 82, 46, 0.14) 100%);
+  pointer-events: none;
+}
+
+.boot-splash.is-hiding {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-splash.is-hidden {
+  display: none;
+}
+
+.boot-card {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 92vw);
+  text-align: center;
+  animation: boot-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.boot-eyebrow {
+  margin: 0 0 14px;
+  color: var(--splash-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+}
+
+.boot-title {
+  margin: 0;
+  color: var(--splash-ink);
+  font-family: 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'SimSun', 'PingFang SC', serif;
+  font-size: clamp(26px, 4.6vw, 42px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+.boot-subtitle {
+  margin: 14px 0 0;
+  color: var(--splash-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.boot-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px 8px;
+  max-width: 540px;
+  margin: 22px auto 0;
+}
+
+.boot-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.5);
+  border: 1px solid rgba(120, 86, 54, 0.16);
+  box-shadow:
+    0 4px 12px rgba(96, 64, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: var(--splash-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.boot-key kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(110, 78, 48, 0.22);
+  box-shadow: 0 1px 0 rgba(110, 78, 48, 0.18);
+  color: var(--splash-ink);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.boot-key span {
+  margin-left: 2px;
+}
+
+.boot-tip {
+  margin: 12px 0 0;
+  color: var(--splash-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  opacity: 0.78;
+}
+
+.boot-track {
+  position: relative;
+  width: min(300px, 72%);
+  height: 3px;
+  margin: 22px auto 14px;
+  border-radius: 999px;
+  background: rgba(110, 80, 52, 0.16);
+  overflow: hidden;
+}
+
+.boot-progress {
+  width: 8%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c98a55, #a85a2c);
+  transition: width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.boot-status {
+  margin: 0;
+  color: var(--splash-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+@keyframes boot-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bot / audit modes: skip the splash instantly so headless frames are clean. */
+html[data-bot='audit'] .boot-splash,
+html[data-bot='bench'] .boot-splash {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-card {
+    animation: none;
+  }
+
+  .boot-splash,
+  .boot-progress {
+    transition: none;
+  }
+}
+
+noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #211c15;
+  color: #fff6e8;
+  font-size: 14px;
+  text-align: center;
+}

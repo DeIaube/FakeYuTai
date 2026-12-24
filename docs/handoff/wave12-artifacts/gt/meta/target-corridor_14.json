@@ -1,0 +1,145 @@
+{
+  "targetId": "corridor_14",
+  "category": "corridor_checkpoint",
+  "corridorName": "湖凌三路 北",
+  "title": null,
+  "expectedEpoch": "2021-07",
+  "cameraType": "corridor_checkpoint",
+  "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/11_county_government.png",
+  "outputPath": "/tmp/yutai-real-streetview-gt/corridors/gt_corridor_14.png",
+  "width": 1280,
+  "height": 720,
+  "worldX": -561.648,
+  "worldZ": -780.0,
+  "yawDeg": -177.361,
+  "pitchDeg": 4.0,
+  "fovDeg": 72.0,
+  "sid": "0901630012210705181405466HM",
+  "captureDate": "20210705",
+  "timelineDates": [
+    "202107",
+    "201603"
+  ],
+  "timelineEntries": [
+    {
+      "id": "0901630012210705181405466HM",
+      "timeLine": "202107",
+      "date": "20210705",
+      "dateDerivedFromSid": false,
+      "year": "2021",
+      "isCurrent": true
+    },
+    {
+      "id": "09016300011603291219344655H",
+      "timeLine": "201603",
+      "date": "",
+      "dateDerivedFromSid": false,
+      "year": "2016",
+      "isCurrent": false
+    }
+  ],
+  "timelineMaxId": "0901630012210705181405466HM",
+  "timelineMaxYM": "202107",
+  "timelineMaxDate": "20210705",
+  "freshnessViolation": false,
+  "moveDir": 357.76,
+  "heading": 357.76,
+  "stationRoadName": "湖凌三路",
+  "stationDistM": 5.43,
+  "stationWorldX": -556.38,
+  "stationWorldZ": -778.69,
+  "stationBd09mc": [
+    12985607.1,
+    4141609.66
+  ],
+  "stationDeviceHeightM": 2.32,
+  "stationPitchDeg": 2.66,
+  "stationRollDeg": 0.39,
+  "requestedSid": "0901630012210705181405466HM",
+  "epochPolicy": "nearest_2021_within_120m",
+  "epochFallback": false,
+  "candidateCount": 72,
+  "candidates": [
+    {
+      "sid": "0901630012210705181405466HM",
+      "distM": 5.43,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    },
+    {
+      "sid": "0901630012210705181438986HM",
+      "distM": 5.45,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    },
+    {
+      "sid": "0901630012210705181436000HM",
+      "distM": 16.47,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    },
+    {
+      "sid": "0901630012210705181408451HM",
+      "distM": 22.7,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    },
+    {
+      "sid": "0901630012210705181402747HM",
+      "distM": 22.8,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    },
+    {
+      "sid": "0901630012210705181442909HM",
+      "distM": 24.74,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    },
+    {
+      "sid": "0901630012210705181432343HM",
+      "distM": 39.05,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    },
+    {
+      "sid": "0901630012210705181400372HM",
+      "distM": 39.6,
+      "captureDate": "20210705",
+      "road": "湖凌三路"
+    }
+  ],
+  "zoomLevel": 4,
+  "tileGrid": "8x4",
+  "panoSize": [
+    4096,
+    2048
+  ],
+  "panoSource": "repo_cache_z4",
+  "zoomFallback": false,
+  "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210705181405466HM.jpg",
+  "probeLog": {
+    "anchorBd09mc": [
+      12985600.66,
+      4141611.2
+    ],
+    "centerProbe": {
+      "sid": "0901630012210705181405466HM",
+      "distM": 5.51,
+      "road": ""
+    },
+    "ringProbes": 0,
+    "qsdataSids": [
+      "0901630012210705181405466HM"
+    ]
+  },
+  "renderStats": {
+    "meanLum": 99.5,
+    "nonBlackFrac": 0.9859,
+    "nonWhiteFrac": 0.9925,
+    "panoSize": [
+      4096,
+      2048
+    ]
+  }
+}

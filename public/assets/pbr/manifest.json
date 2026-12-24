@@ -1,0 +1,228 @@
+{
+  "generatedBy": "scripts/fetch-pbr.mjs",
+  "provider": "Poly Haven",
+  "license": "CC0",
+  "resolution": "1k",
+  "basePath": "/assets/pbr/",
+  "textures": {
+    "asphalt": {
+      "key": "asphalt",
+      "label": "沥青路面",
+      "assetId": "worn_asphalt",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/worn_asphalt",
+      "maps": {
+        "diffuse": {
+          "file": "asphalt/asphalt_diffuse_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_diff_1k.jpg",
+          "size": 914719,
+          "md5": "8777234b139e454eaabcda0eb8115e45"
+        },
+        "normal": {
+          "file": "asphalt/asphalt_normal_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_nor_gl_1k.jpg",
+          "size": 1503498,
+          "md5": "706a5c4e817c4d927029920578c01312"
+        },
+        "arm": {
+          "file": "asphalt/asphalt_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_arm_1k.jpg",
+          "size": 1184182,
+          "md5": "266dd8657cd7ead2f2fd16651e316bbf"
+        }
+      },
+      "bytes": 3602399,
+      "status": "cached"
+    },
+    "sidewalk": {
+      "key": "sidewalk",
+      "label": "人行道/广场砖",
+      "assetId": "large_floor_tiles_02",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/large_floor_tiles_02",
+      "maps": {
+        "diffuse": {
+          "file": "sidewalk/sidewalk_diffuse_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_diff_1k.jpg",
+          "size": 557814,
+          "md5": "929f604bfe0f38041afdcf4676a9f777"
+        },
+        "normal": {
+          "file": "sidewalk/sidewalk_normal_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_nor_gl_1k.jpg",
+          "size": 228980,
+          "md5": "3e7cb144a9928dcc8edc336614814d45"
+        },
+        "arm": {
+          "file": "sidewalk/sidewalk_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_arm_1k.jpg",
+          "size": 193823,
+          "md5": "d2ec5504a81e01ede73517c3a7c0155e"
+        }
+      },
+      "bytes": 980617,
+      "status": "cached"
+    },
+    "plaster": {
+      "key": "plaster",
+      "label": "真石漆外墙",
+      "assetId": "painted_plaster_wall",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/painted_plaster_wall",
+      "maps": {
+        "diffuse": {
+          "file": "plaster/plaster_diffuse_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+          "size": 686726,
+          "md5": "15ba8c1f63a5ab412b1eabe31728540a"
+        },
+        "normal": {
+          "file": "plaster/plaster_normal_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+          "size": 900461,
+          "md5": "43fff290583dbdfc9bfa088a2750e840"
+        },
+        "arm": {
+          "file": "plaster/plaster_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_arm_1k.jpg",
+          "size": 511105,
+          "md5": "a4c1ff7470669daec9e274d915471246"
+        }
+      },
+      "bytes": 2098292,
+      "status": "cached"
+    },
+    "old_tiles": {
+      "key": "old_tiles",
+      "label": "老瓷砖外墙",
+      "assetId": "floor_tiles_08",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/floor_tiles_08",
+      "maps": {
+        "diffuse": {
+          "file": "old_tiles/old_tiles_diffuse_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_diff_1k.jpg",
+          "size": 414119,
+          "md5": "9bc91e302a76ad75a9b7e539fe48c28d"
+        },
+        "normal": {
+          "file": "old_tiles/old_tiles_normal_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_nor_gl_1k.jpg",
+          "size": 259727,
+          "md5": "bb50864feaf77042db591638f382d920"
+        },
+        "arm": {
+          "file": "old_tiles/old_tiles_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_arm_1k.jpg",
+          "size": 71636,
+          "md5": "b3347b0424a0bca1f0d6d185d876adcb"
+        }
+      },
+      "bytes": 745482,
+      "status": "cached"
+    },
+    "corrugated_iron": {
+      "key": "corrugated_iron",
+      "label": "蓝彩钢瓦",
+      "assetId": "corrugated_iron",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/corrugated_iron",
+      "maps": {
+        "diffuse": {
+          "file": "corrugated_iron/corrugated_iron_diffuse_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_diff_1k.jpg",
+          "size": 719557,
+          "md5": "fabb629c5ad6f427e6862bb4043564bd"
+        },
+        "normal": {
+          "file": "corrugated_iron/corrugated_iron_normal_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_nor_gl_1k.jpg",
+          "size": 755185,
+          "md5": "02249d61a2b1839552938f35a20d075a"
+        },
+        "arm": {
+          "file": "corrugated_iron/corrugated_iron_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_arm_1k.jpg",
+          "size": 513485,
+          "md5": "1aa3a922ef522a8b98e6d38a810d8a3e"
+        }
+      },
+      "bytes": 1988227,
+      "status": "cached"
+    },
+    "roof_tiles": {
+      "key": "roof_tiles",
+      "label": "坡屋顶瓦片",
+      "assetId": "roof_tiles",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/roof_tiles",
+      "maps": {
+        "diffuse": {
+          "file": "roof_tiles/roof_tiles_diffuse_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_tiles/roof_tiles_diff_1k.jpg",
+          "size": 1105673,
+          "md5": "525e8cac13027e36f47844f3240fdde8"
+        },
+        "normal": {
+          "file": "roof_tiles/roof_tiles_normal_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_tiles/roof_tiles_nor_gl_1k.jpg",
+          "size": 883229,
+          "md5": "4123966e766370bd7d4b107c97a2ed97"
+        },
+        "arm": {
+          "file": "roof_tiles/roof_tiles_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_tiles/roof_tiles_arm_1k.jpg",
+          "size": 1079696,
+          "md5": "c79de39188a60e9acbdd787a1d56fdcc"
+        }
+      },
+      "bytes": 3068598,
+      "status": "cached"
+    },
+    "stone_wall": {
+      "key": "stone_wall",
+      "label": "西支河驳岸块石",
+      "assetId": "stone_wall",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/stone_wall",
+      "maps": {
+        "diffuse": {
+          "file": "stone_wall/stone_wall_diffuse_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_diff_1k.jpg",
+          "size": 836975,
+          "md5": "451e4c5e2309af341fcdc1f1d637b1d6"
+        },
+        "normal": {
+          "file": "stone_wall/stone_wall_normal_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_nor_gl_1k.jpg",
+          "size": 1172420,
+          "md5": "5c686c6c907ae2a1bb5c438ad96da055"
+        },
+        "arm": {
+          "file": "stone_wall/stone_wall_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_arm_1k.jpg",
+          "size": 586703,
+          "md5": "d5d55c2e68c56448e4af54791da47a6d"
+        }
+      },
+      "bytes": 2596098,
+      "status": "cached"
+    }
+  },
+  "sky": {
+    "key": "sky",
+    "label": "晴空环境天光 HDR",
+    "assetId": "kloofendal_43d_clear_puresky",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+    "hdri": {
+      "file": "sky/kloofendal_43d_clear_puresky_1k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_puresky_1k.hdr",
+      "size": 1184531,
+      "md5": "ebc2045f4fa29ba75cd3834089ad8d14"
+    },
+    "bytes": 1184531,
+    "status": "cached"
+  },
+  "totalBytes": 16264244
+}

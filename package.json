@@ -1,0 +1,29 @@
+{
+  "name": "bike-around-yutai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "smoke:webgl": "node scripts/smoke-webgl.mjs",
+    "audit:bot": "node scripts/robot-cyclist.mjs"
+  },
+  "dependencies": {
+    "earcut": "^3.3.0",
+    "fflate": "^0.8.4",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/earcut": "^3.2.4",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

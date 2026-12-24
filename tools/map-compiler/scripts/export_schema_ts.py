@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Export the City IR v1 Pydantic schema to a clean TypeScript declaration file.
+
+Source of truth : tools/map-compiler/yutai_compiler/schema.py
+Output          : src/ir/schema.d.ts (auto-generated — do not edit by hand)
+
+Usage:
+    .venv/bin/python tools/map-compiler/scripts/export_schema_ts.py
+    .venv/bin/python tools/map-compiler/scripts/export_schema_ts.py --check
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+COMPILER_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parents[2]
+if str(COMPILER_ROOT) not in sys.path:
+    sys.path.insert(0, str(COMPILER_ROOT))
+
+from yutai_compiler.schema import CityIRBundle, SCHEMA_VERSION  # noqa: E402
+
+OUT_PATH = REPO_ROOT / "src" / "ir" / "schema.d.ts"
+IDENT_RE = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*$")
+
+
+def jsdoc(description: str | None, indent: str = "") -> list[str]:
+    if not description:
+        return []
+    text = " ".join(description.strip().split())
+    text = text.replace("*/", "* /")
+    return [f"{indent}/** {text} */"]
+
+
+def _union(parts: list[str]) -> str:
+    seen: list[str] = []
+    for p in parts:
+        if p not in seen:
+            seen.append(p)
+    return " | ".join(seen)
+
+
+def ts_type(schema: dict[str, Any]) -> str:
+    if not schema:
+        return "unknown"
+    if "$ref" in schema:
+        return schema["$ref"].rsplit("/", 1)[-1]
+    if "const" in schema:
+        return json.dumps(schema["const"], ensure_ascii=False)
+    if "enum" in schema:
+        return _union([json.dumps(v, ensure_ascii=False) for v in schema["enum"]])
+    for key in ("anyOf", "oneOf"):
+        if key in schema:
+            variants = schema[key]
+            parts: list[str] = []
+            for v in variants:
+                t = ts_type(v)
+                if len(variants) > 1 and " | " in t and not t.startswith("("):
+                    t = f"({t})"
+                parts.append(t)
+            return _union(parts)
+    if "allOf" in schema:
+        return " & ".join(ts_type(v) for v in schema["allOf"])
+    t = schema.get("type")
+    if isinstance(t, list):
+        return _union([ts_type({**schema, "type": x}) for x in t])
+    if t == "array":
+        prefix = schema.get("prefixItems")
+        if prefix:
+            return "[" + ", ".join(ts_type(v) for v in prefix) + "]"
+        items = schema.get("items")
+        inner = ts_type(items) if isinstance(items, dict) else "unknown"
+        if " | " in inner or " & " in inner:
+            inner = f"({inner})"
+        return f"{inner}[]"
+    if t == "object":
+        props = schema.get("properties")
+        if props:
+            parts = []
+            for key, sub in props.items():
+                k = key if IDENT_RE.match(key) else json.dumps(key, ensure_ascii=False)
+                parts.append(f"{k}: {ts_type(sub)}")
+            return "{ " + "; ".join(parts) + " }"
+        ap = schema.get("additionalProperties")
+        if isinstance(ap, dict):
+            return f"Record<string, {ts_type(ap)}>"
+        return "Record<string, unknown>"
+    if t == "string":
+        return "string"
+    if t in ("number", "integer"):
+        return "number"
+    if t == "boolean":
+        return "boolean"
+    if t == "null":
+        return "null"
+    return "unknown"
+
+
+def render_definition(name: str, schema: dict[str, Any]) -> str:
+    description = schema.get("description")
+    if "enum" in schema:
+        lines = jsdoc(description)
+        values = _union([json.dumps(v, ensure_ascii=False) for v in schema["enum"]])
+        lines.append(f"export type {name} = {values};")
+        return "\n".join(lines)
+
+    if schema.get("type") == "object" and "properties" in schema:
+        lines = jsdoc(description)
+        lines.append(f"export interface {name} {{")
+        required = set(schema.get("required", []))
+        for prop, sub in schema["properties"].items():
+            lines.extend(jsdoc(sub.get("description"), "  "))
+            key = prop if IDENT_RE.match(prop) else json.dumps(prop, ensure_ascii=False)
+            opt = "" if prop in required else "?"
+            lines.append(f"  {key}{opt}: {ts_type(sub)};")
+        lines.append("}")
+        return "\n".join(lines)
+
+    lines = jsdoc(description)
+    lines.append(f"export type {name} = {ts_type(schema)};")
+    return "\n".join(lines)
+
+
+def generate_dts() -> str:
+    schema = CityIRBundle.model_json_schema()
+    defs: dict[str, Any] = dict(schema.get("$defs", {}))
+    # The root model schema lives at the top level, not under $defs — re-register it
+    # so the bundle interface is exported alongside every referenced type.
+    root_def = {k: v for k, v in schema.items() if k != "$defs"}
+    defs.setdefault("CityIRBundle", root_def)
+
+    blocks: list[str] = [
+        "// AUTO-GENERATED by tools/map-compiler/scripts/export_schema_ts.py — DO NOT EDIT.",
+        "// Source: tools/map-compiler/yutai_compiler/schema.py (City IR v1, Pydantic v2).",
+        "// Regenerate: .venv/bin/python tools/map-compiler/scripts/export_schema_ts.py",
+        "//",
+        "// Coordinate conventions: WGS-84 lon/lat for anchors; local planar metres",
+        "// [x_east, z_south] with Three.js world +X = East, +Y = Up, -Z = North.",
+        "",
+        f'/** City IR schema version ("{SCHEMA_VERSION}"). */',
+        f'export type CityIRSchemaVersion = "{SCHEMA_VERSION}";',
+        "",
+        "/** [x_east_m, z_south_m] in local planar metres (Three.js world space). */",
+        "export type PlanarXY = [number, number];",
+        "",
+    ]
+
+    enum_names = sorted(n for n, d in defs.items() if "enum" in d)
+    other_names = sorted(n for n, d in defs.items() if "enum" not in d)
+
+    for name in enum_names + other_names:
+        blocks.append(render_definition(name, defs[name]))
+        blocks.append("")
+
+    blocks.extend(
+        [
+            "/** Convenience alias for the complete compiled City IR v1 bundle. */",
+            "export type CityIR = CityIRBundle;",
+            "",
+        ]
+    )
+    return "\n".join(blocks)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Export City IR v1 schema to TypeScript")
+    parser.add_argument("--check", action="store_true", help="exit non-zero if output is stale")
+    parser.add_argument("--out", type=Path, default=OUT_PATH, help="output .d.ts path")
+    args = parser.parse_args(argv)
+
+    content = generate_dts()
+    out: Path = args.out
+    if args.check:
+        if not out.exists() or out.read_text(encoding="utf-8") != content:
+            print(f"[schema-ts] stale: {out}")
+            return 1
+        print(f"[schema-ts] up to date: {out}")
+        return 0
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(content, encoding="utf-8")
+    n_types = content.count("\nexport type ") + content.count("\nexport interface ")
+    print(f"[schema-ts] wrote {out.relative_to(REPO_ROOT)} ({len(content)} bytes, {n_types} exported types)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

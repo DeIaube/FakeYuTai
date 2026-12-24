@@ -1,0 +1,299 @@
+{
+  "schema": "yutai-real-streetview-gt-slot/v1",
+  "slot": "17",
+  "generatedAt": "2026-12-24T14:56:32+00:00",
+  "count": 2,
+  "results": [
+    {
+      "targetId": "corridor_11",
+      "category": "corridor_checkpoint",
+      "corridorName": "建设路 西",
+      "title": null,
+      "expectedEpoch": "2021-07",
+      "cameraType": "corridor_checkpoint",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/19_huling2_2021_streetscape.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/corridors/gt_corridor_11.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": -700.0,
+      "worldZ": -249.366,
+      "yawDeg": -86.687,
+      "pitchDeg": 4.0,
+      "fovDeg": 72.0,
+      "sid": "0901630012210705140212052HM",
+      "captureDate": "20210705",
+      "timelineDates": [
+        "202107",
+        "201604"
+      ],
+      "timelineEntries": [
+        {
+          "id": "0901630012210705140212052HM",
+          "timeLine": "202107",
+          "date": "20210705",
+          "dateDerivedFromSid": false,
+          "year": "2021",
+          "isCurrent": true
+        },
+        {
+          "id": "09016300011604121315109415H",
+          "timeLine": "201604",
+          "date": "",
+          "dateDerivedFromSid": false,
+          "year": "2016",
+          "isCurrent": false
+        }
+      ],
+      "timelineMaxId": "0901630012210705140212052HM",
+      "timelineMaxYM": "202107",
+      "timelineMaxDate": "20210705",
+      "freshnessViolation": false,
+      "moveDir": 267.7,
+      "heading": 267.7,
+      "stationRoadName": "建设路",
+      "stationDistM": 3.62,
+      "stationWorldX": -699.73,
+      "stationWorldZ": -252.97,
+      "stationBd09mc": [
+        12985431.75,
+        4140968.08
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 2.82,
+      "stationRollDeg": -0.01,
+      "requestedSid": "0901630012210705140212052HM",
+      "epochPolicy": "nearest_2021_within_120m",
+      "epochFallback": false,
+      "candidateCount": 35,
+      "candidates": [
+        {
+          "sid": "0901630012210705140212052HM",
+          "distM": 3.62,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705135436165HM",
+          "distM": 4.07,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705135437994HM",
+          "distM": 19.29,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705140208506HM",
+          "distM": 21.2,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705140216799HM",
+          "distM": 22.07,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705140206589HM",
+          "distM": 37.65,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705135439791HM",
+          "distM": 39.16,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705140220190HM",
+          "distM": 44.16,
+          "captureDate": "20210705",
+          "road": "建设路"
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210705140212052HM.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12985431.43,
+          4140963.63
+        ],
+        "centerProbe": {
+          "sid": "0901630012210705140212052HM",
+          "distM": 3.56,
+          "road": ""
+        },
+        "ringProbes": 0,
+        "qsdataSids": [
+          "0901630012210705140212052HM"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 74.17,
+        "nonBlackFrac": 0.9147,
+        "nonWhiteFrac": 0.9998,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    },
+    {
+      "targetId": "corridor_12",
+      "category": "corridor_checkpoint",
+      "corridorName": "建设路 中",
+      "title": null,
+      "expectedEpoch": "2021-07",
+      "cameraType": "corridor_checkpoint",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/19_huling2_2021_streetscape.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/corridors/gt_corridor_12.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": -250.0,
+      "worldZ": -276.072,
+      "yawDeg": -86.85,
+      "pitchDeg": 4.0,
+      "fovDeg": 72.0,
+      "sid": "0901630012210705135518792HM",
+      "captureDate": "20210705",
+      "timelineDates": [
+        "202107",
+        "201604"
+      ],
+      "timelineEntries": [
+        {
+          "id": "0901630012210705135518792HM",
+          "timeLine": "202107",
+          "date": "20210705",
+          "dateDerivedFromSid": false,
+          "year": "2021",
+          "isCurrent": true
+        },
+        {
+          "id": "09016300011604121307225555H",
+          "timeLine": "201604",
+          "date": "",
+          "dateDerivedFromSid": false,
+          "year": "2016",
+          "isCurrent": false
+        }
+      ],
+      "timelineMaxId": "0901630012210705135518792HM",
+      "timelineMaxYM": "202107",
+      "timelineMaxDate": "20210705",
+      "freshnessViolation": false,
+      "moveDir": 88.26,
+      "heading": 88.26,
+      "stationRoadName": "建设路",
+      "stationDistM": 4.4,
+      "stationWorldX": -251.13,
+      "stationWorldZ": -271.82,
+      "stationBd09mc": [
+        12985980.76,
+        4140989.08
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 2.99,
+      "stationRollDeg": 0.34,
+      "requestedSid": "0901630012210705135518792HM",
+      "epochPolicy": "nearest_2021_within_120m",
+      "epochFallback": false,
+      "candidateCount": 50,
+      "candidates": [
+        {
+          "sid": "0901630012210705135518792HM",
+          "distM": 4.4,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705135810954HM",
+          "distM": 6.31,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "0901630012210705135809642HM",
+          "distM": 10.05,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "09016300011604121310176335H",
+          "distM": 16.75,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210705135517261HM",
+          "distM": 18.41,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "09016300011604121312126175H",
+          "distM": 19.88,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210705135521016HM",
+          "distM": 23.08,
+          "captureDate": "20210705",
+          "road": "建设路"
+        },
+        {
+          "sid": "09016300011604121312105215H",
+          "distM": 24.35,
+          "captureDate": "20160412",
+          "road": ""
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210705135518792HM.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12985982.17,
+          4140994.15
+        ],
+        "centerProbe": {
+          "sid": "0901630012210705135518792HM",
+          "distM": 4.66,
+          "road": ""
+        },
+        "ringProbes": 0,
+        "qsdataSids": [
+          "0901630012210705135518792HM"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 108.96,
+        "nonBlackFrac": 0.9591,
+        "nonWhiteFrac": 0.9922,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    }
+  ],
+  "failed": []
+}

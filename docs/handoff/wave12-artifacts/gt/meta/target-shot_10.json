@@ -1,0 +1,136 @@
+{
+  "targetId": "shot_10",
+  "category": "audit_shot",
+  "corridorName": null,
+  "title": "人民商场 / 飞跃时代广场商圈 · 英雄机位",
+  "expectedEpoch": "2016-03/04_sole",
+  "cameraType": "aerial_ground_anchor",
+  "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/10_feiyue_renmin_hub.png",
+  "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_10.png",
+  "width": 1280,
+  "height": 720,
+  "worldX": 491.15,
+  "worldZ": 751.46,
+  "yawDeg": 44.496,
+  "pitchDeg": 4.0,
+  "fovDeg": 72.0,
+  "sid": "09016300011604121422400485H",
+  "captureDate": "20160412",
+  "timelineDates": [
+    "201604"
+  ],
+  "timelineEntries": [
+    {
+      "id": "09016300011604121422400485H",
+      "timeLine": "201604",
+      "date": "20160412",
+      "dateDerivedFromSid": false,
+      "year": "2016",
+      "isCurrent": true
+    }
+  ],
+  "timelineMaxId": "09016300011604121422400485H",
+  "timelineMaxYM": "201604",
+  "timelineMaxDate": "20160412",
+  "freshnessViolation": false,
+  "moveDir": 193.16,
+  "heading": 193.16,
+  "stationRoadName": "",
+  "stationDistM": 100.72,
+  "stationWorldX": 591.64,
+  "stationWorldZ": 758.27,
+  "stationBd09mc": [
+    12987014.43,
+    4139720.34
+  ],
+  "stationDeviceHeightM": 2.32,
+  "stationPitchDeg": 0.43,
+  "stationRollDeg": 0.84,
+  "requestedSid": "09016300011604121422400485H",
+  "epochPolicy": "nearest_any_epoch_2016_sole_zone",
+  "epochFallback": false,
+  "candidateCount": 64,
+  "candidates": [
+    {
+      "sid": "09016300011604121422400485H",
+      "distM": 100.72,
+      "captureDate": "20160412",
+      "road": ""
+    },
+    {
+      "sid": "09016300011604121422373665H",
+      "distM": 101.77,
+      "captureDate": "20160412",
+      "road": ""
+    },
+    {
+      "sid": "09016300011604121422355355H",
+      "distM": 102.86,
+      "captureDate": "20160412",
+      "road": ""
+    },
+    {
+      "sid": "09016300011604121422339035H",
+      "distM": 106.43,
+      "captureDate": "20160412",
+      "road": ""
+    },
+    {
+      "sid": "09016300011604121422496465H",
+      "distM": 107.51,
+      "captureDate": "20160412",
+      "road": ""
+    },
+    {
+      "sid": "09016300011604121422324465H",
+      "distM": 111.02,
+      "captureDate": "20160412",
+      "road": ""
+    },
+    {
+      "sid": "09016300011604121423175375H",
+      "distM": 114.4,
+      "captureDate": "20160412",
+      "road": ""
+    },
+    {
+      "sid": "09016300011603291241446235H",
+      "distM": 115.57,
+      "captureDate": "20160329",
+      "road": "鱼新二路"
+    }
+  ],
+  "zoomLevel": 4,
+  "tileGrid": "8x4",
+  "panoSize": [
+    4096,
+    2048
+  ],
+  "panoSource": "downloaded_z4",
+  "zoomFallback": false,
+  "panoPath": "/tmp/yutai-real-streetview-gt/cache/panos/09016300011604121422400485H_z4.jpg",
+  "probeLog": {
+    "anchorBd09mc": [
+      12986891.14,
+      4139730.29
+    ],
+    "centerProbe": {
+      "sid": "09016300011604121422373665H",
+      "distM": 100.99,
+      "road": ""
+    },
+    "ringProbes": 16,
+    "qsdataSids": [
+      "09016300011604121422373665H"
+    ]
+  },
+  "renderStats": {
+    "meanLum": 124.41,
+    "nonBlackFrac": 0.9998,
+    "nonWhiteFrac": 0.874,
+    "panoSize": [
+      4096,
+      2048
+    ]
+  }
+}

@@ -1,0 +1,916 @@
+{
+  "type": "FeatureCollection",
+  "name": "yutai_overrides",
+  "metadata": {
+    "schema_version": "1.0.0",
+    "title": "鱼台城市 IR 人工补丁层（overrides）",
+    "description": "受 Git 跟踪的人工补丁层空模板。所有几何均为 WGS-84 (EPSG:4326) GeoJSON，由 map-compiler 在原始数据（OSM + Overture）之后、City IR 编译之前应用。",
+    "target_ir_schema": "City IR v1 (src/ir/schema.d.ts)",
+    "feature_id_property": "id",
+    "target_type_enum": [
+      "road",
+      "intersection",
+      "water",
+      "block",
+      "building",
+      "landmark",
+      "prop_batch"
+    ],
+    "required_feature_properties": [
+      "id",
+      "op",
+      "target_type"
+    ],
+    "attribute": "每个 Feature 的 properties.op 决定操作类型；几何按 GeoJSON 规范放在 geometry 字段。",
+    "operation_priority": [
+      "carve_zone",
+      "delete",
+      "replace_geom",
+      "patch_attr",
+      "add"
+    ],
+    "supported_ops": {
+      "patch_attr": {
+        "summary": "仅覆盖目标要素的指定属性，不改变几何。",
+        "required_properties": [
+          "op",
+          "target_type",
+          "target_id",
+          "attrs"
+        ],
+        "example_properties": {
+          "id": "ovr_example_patch_attr",
+          "op": "patch_attr",
+          "target_type": "building",
+          "target_id": "bld_000123",
+          "attrs": {
+            "height_m": 18.0,
+            "floors": 6,
+            "height_source": "manual_override",
+            "archetype": "street_shophouse"
+          }
+        }
+      },
+      "replace_geom": {
+        "summary": "用补丁 Feature 的 GeoJSON geometry 替换目标要素几何；attrs 可选，一并覆盖属性。",
+        "required_properties": [
+          "op",
+          "target_type",
+          "target_id"
+        ],
+        "example_properties": {
+          "id": "ovr_example_replace_geom",
+          "op": "replace_geom",
+          "target_type": "water",
+          "target_id": "wat_00001",
+          "attrs": {
+            "name": "西支河"
+          }
+        }
+      },
+      "add": {
+        "summary": "新增一个 IR 要素；properties.feature 为符合 City IR 记录结构的完整对象（几何字段由编译器按 GeoJSON geometry 填充）。",
+        "required_properties": [
+          "op",
+          "target_type",
+          "feature"
+        ],
+        "example_properties": {
+          "id": "ovr_example_add",
+          "op": "add",
+          "target_type": "landmark",
+          "feature": {
+            "id": "lobster_square",
+            "name": "龙虾广场",
+            "category": "park"
+          }
+        }
+      },
+      "delete": {
+        "summary": "删除一个目标要素（按 target_type + target_id 精确匹配）。",
+        "required_properties": [
+          "op",
+          "target_type",
+          "target_id"
+        ],
+        "example_properties": {
+          "id": "ovr_example_delete",
+          "op": "delete",
+          "target_type": "building",
+          "target_id": "bld_000456"
+        }
+      },
+      "carve_zone": {
+        "summary": "在补丁 Feature 的 Polygon/MultiPolygon 区域内裁切（挖空）来自源数据的要素，常用于广场、水面、步行街等人工留白。",
+        "required_properties": [
+          "op",
+          "target_type",
+          "geometry"
+        ],
+        "optional_properties": [
+          "zone_name",
+          "notes"
+        ],
+        "example_properties": {
+          "id": "ovr_example_carve_zone",
+          "op": "carve_zone",
+          "target_type": "building",
+          "zone_name": "孝贤广场核心硬质铺装区",
+          "notes": "挖掉广场轮廓内误入的 OSM/Overture 建筑"
+        }
+      }
+    },
+    "notes": [
+      "features 为空即表示当前没有人工补丁；编译器遇到未知 op 应报错而非静默忽略。",
+      "补丁 Feature 建议带稳定 id；同一 target 上多个补丁按 operation_priority 顺序应用。",
+      "坐标一律 WGS-84；若来自百度/高德/腾讯，必须先在离线脚本中纠偏回 WGS-84 再写入本文件。"
+    ],
+    "status": "calibrated_wave1",
+    "feature_count": 29
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6442159,
+          35.005513
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_001",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00769",
+        "corridor": "slice_1_14km_huling2_north_2021",
+        "station_id": "0901630012210706175352242HM",
+        "capture_date": "20210706",
+        "notes": "2021-07-06 湖陵二路北段（孝贤广场南侧）3 层临街底商：白灰色瓷砖立面、平屋顶，树冠局部遮挡上层；保持已烘焙高度 9.0 m 不变，仅校准立面主色 #cfc7bc。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#cfc7bc",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6445429,
+          35.0051156
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_002",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00809",
+        "corridor": "slice_1_14km_huling2_north_2021",
+        "station_id": "0901630012210706175411299HM",
+        "capture_date": "20210706",
+        "notes": "2021-07-06 湖陵二路北段单层蓝色彩钢棚：全景可见蓝灰色彩钢板与单坡顶，校准主色 #54728f；保持已烘焙高度 3.2 m 不变。",
+        "attrs": {
+          "archetype": "industrial_warehouse",
+          "roof_type": "shed",
+          "facade_material": "corrugated_steel",
+          "facade_color": "#54728f",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6456593,
+          35.0029142
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_003",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01049",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291300371775H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路南段/古亭老街 4 层临街底商：白灰抹灰立面局部剥落，材质由 ceramic_tile 校准为 painted_plaster；平屋顶，主色 #d5c6b2；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "painted_plaster",
+          "facade_color": "#d5c6b2",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6453484,
+          35.0026135
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_004",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01096",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291300371775H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路南段 4 层底商：上层白灰色瓷砖板墙、一层连续红蓝招牌，平屋顶；校准主色 #cfcdc6；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#cfcdc6",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6448407,
+          35.0021071
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_005",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01224",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291118377765H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路南段 18 层高层住宅：全景可见平屋顶女儿墙与灰白真石漆立面，纠正 roof_type gabled→flat；主色 #ceced6；保持已烘焙高度 53.7 m 不变。",
+        "attrs": {
+          "archetype": "highrise_residential",
+          "roof_type": "flat",
+          "facade_material": "real_stone_paint",
+          "facade_color": "#ceced6",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6454679,
+          35.0020091
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_006",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01249",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291300316245H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路南段 4 层底商：暖米色瓷砖立面、平屋顶；校准主色 #d8c0a2；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#d8c0a2",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6456181,
+          35.0015813
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_007",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01320",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291118377765H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路/古亭老街 5 层底商：红褐色瓷砖立面、女儿墙平屋顶（纠正 roof_type gabled→flat）；主色 #ae8474；保持已烘焙高度 15.2 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#ae8474",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6454711,
+          35.0012439
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_008",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01397",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291300245735H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路南段 4 层连续底商：米白瓷砖立面、平屋顶；校准主色 #bfb19f；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#bfb19f",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6455428,
+          35.0004641
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_009",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01550",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291119001775H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路南段 6 层底商板楼：浅米灰瓷砖立面、平屋顶；校准主色 #b9ab9d；保持已烘焙高度 18.3 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#b9ab9d",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6450014,
+          35.0002345
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_010",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01586",
+        "corridor": "slice_1_14km_huling2_south_2016",
+        "station_id": "09016300011603291119084905H",
+        "capture_date": "20160329",
+        "notes": "2016-03-29 湖陵二路南段近鱼新一路口 5 层底商楼：白灰色瓷砖立面、平屋顶；校准主色 #b7b7ae；保持已烘焙高度 15.2 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#b7b7ae",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6450637,
+          34.9994977
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_011",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01655",
+        "corridor": "slice_1_14km_yuxin1_2016",
+        "station_id": "09016300011604121220095845H",
+        "capture_date": "20160412",
+        "notes": "2016-04-12 鱼新一路口 5 层底商：黄米色瓷砖立面、平屋顶（纠正 roof_type gabled→flat）；主色 #ceac7f；保持已烘焙高度 14.7 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#ceac7f",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6462745,
+          34.9997142
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_012",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01640",
+        "corridor": "slice_1_14km_yuxin1_2016",
+        "station_id": "09016300011604121220224925H",
+        "capture_date": "20160412",
+        "notes": "2016-04-12 鱼新一路 6 层底商（药房等连续店面）：米灰色瓷砖立面、平屋顶；校准主色 #bda893；保持已烘焙高度 18.3 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#bda893",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6485718,
+          35.0001957
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_013",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01594",
+        "corridor": "slice_1_14km_yuxin1_2016",
+        "station_id": "09016300011604121220597385H",
+        "capture_date": "20160412",
+        "notes": "2016-04-12 鱼新一路 6 层底商：暖赭红瓷砖立面、平屋顶；校准主色 #b37955；保持已烘焙高度 18.3 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#b37955",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6502874,
+          34.9999164
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_014",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_01625",
+        "corridor": "slice_1_14km_yuxin1_2016",
+        "station_id": "09016300011604121221176315H",
+        "capture_date": "20160412",
+        "notes": "2016-04-12 鱼新一路近人民商场/飞跃时代广场 5 层底商：暖米黄瓷砖立面、平屋顶；树冠局部遮挡，校准主色 #cdbb98；保持已烘焙高度 15.2 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#cdbb98",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6416428,
+          35.0121933
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_015",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00204",
+        "corridor": "guanyu_2021",
+        "station_id": "0901630012210705175727473HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 观鱼大街西段 4 层底商：米白色瓷砖立面、平屋顶（纠正 roof_type gabled→flat）；主色 #cdc3b1；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#cdc3b1",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6420553,
+          35.0122327
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_016",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00202",
+        "corridor": "guanyu_2021",
+        "station_id": "0901630012210705175727473HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 观鱼大街西段 3 层临街铺面：白灰色瓷砖上层、蓝色玻璃门头，平屋顶（纠正 roof_type gabled→flat）；主色 #c9c2b8；保持已烘焙高度 9.0 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#c9c2b8",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6423714,
+          35.0123546
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_017",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00200",
+        "corridor": "guanyu_2021",
+        "station_id": "0901630012210705180612391HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 观鱼大街西段 4 层公建：白石材/花岗岩立面、女儿墙平屋顶（纠正 roof_type gabled→flat）；主色 #c7bfb6；保持已烘焙高度 14.1 m 不变。",
+        "attrs": {
+          "archetype": "civic_compound",
+          "roof_type": "flat",
+          "facade_material": "granite_stone",
+          "facade_color": "#c7bfb6",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6484979,
+          35.0121797
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_018",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00205",
+        "corridor": "guanyu_2021",
+        "station_id": "0901630012210705175623656HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 西支河左路/观鱼大街滨河传统亭廊：瓦顶攒尖/庑殿式（纠正 roof_type gabled→hipped），深红木柱木作；主色 #8a5a3e；保持已烘焙高度 6.5 m 不变。",
+        "attrs": {
+          "archetype": "riverside_pavilion",
+          "roof_type": "hipped",
+          "facade_material": "wood_paint",
+          "facade_color": "#8a5a3e",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.641681,
+          35.0086489
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_019",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00518",
+        "corridor": "jianshe_2021",
+        "station_id": "0901630012210705135518792HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 建设路 6 层临街混合楼（底层商铺+上层住宅）：由 old_town_house 校准为 street_shophouse；灰米色抹灰立面、平屋顶；主色 #958375；保持已烘焙高度 17.7 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "painted_plaster",
+          "facade_color": "#958375",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6439825,
+          35.009002
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_020",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00497",
+        "corridor": "jianshe_2021",
+        "station_id": "0901630012210706175453323HM",
+        "capture_date": "20210706",
+        "notes": "2021-07-06 建设路 3 层大型公建：蓝色玻璃幕墙+浅色石材基座、平屋顶；校准幕墙主色 #5a86b8；保持已烘焙高度 12.3 m 不变。",
+        "attrs": {
+          "archetype": "commercial_mall",
+          "roof_type": "flat",
+          "facade_material": "glass_curtain_wall",
+          "facade_color": "#5a86b8",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6422975,
+          35.0086737
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_021",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00515",
+        "corridor": "jianshe_2021",
+        "station_id": "0901630012210705135521016HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 建设路 6 层临街混合楼（底层商铺+上层住宅）：由 old_town_house 校准为 street_shophouse；灰米色抹灰立面、平屋顶；主色 #ab917e；保持已烘焙高度 17.7 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "painted_plaster",
+          "facade_color": "#ab917e",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.646272,
+          35.0081765
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_022",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00541",
+        "corridor": "jianshe_2021",
+        "station_id": "0901630012210705135733031HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 建设路 12 层高层住宅：灰白真石漆立面、平屋顶（纠正 roof_type gabled→flat）；主色 #b0ada8；保持已烘焙高度 35.7 m 不变。",
+        "attrs": {
+          "archetype": "highrise_residential",
+          "roof_type": "flat",
+          "facade_material": "real_stone_paint",
+          "facade_color": "#b0ada8",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6438877,
+          35.0111535
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_023",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00286",
+        "corridor": "xiaoxian_2021",
+        "station_id": "0901630012210706175258461HM",
+        "capture_date": "20210706",
+        "notes": "2021-07-06 孝贤大道（湖陵二路北段）4 层临街底商：白灰色瓷砖立面、平屋顶，树冠局部遮挡上层；校准主色 #c9c8c2；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#c9c8c2",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6439319,
+          35.0106812
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_024",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00322",
+        "corridor": "xiaoxian_2021",
+        "station_id": "0901630012210706175306852HM",
+        "capture_date": "20210706",
+        "notes": "2021-07-06 孝贤大道 4 层底商：红绿招牌+白灰瓷砖立面、平屋顶；校准主色 #c4c2bd；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#c4c2bd",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6441981,
+          35.005809
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_025",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00740",
+        "corridor": "xiaoxian_2021",
+        "station_id": "0901630012210706175349008HM",
+        "capture_date": "20210706",
+        "notes": "2021-07-06 孝贤广场北侧/孝贤大道 6 层底商：浅灰米色瓷砖立面、平屋顶；校准主色 #c9c1b5；保持已烘焙高度 18.3 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#c9c1b5",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6379171,
+          35.0099799
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_026",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00388",
+        "corridor": "huling3_2021",
+        "station_id": "0901630012210705135850589HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 湖凌三路 6 层临街混合楼（8 面临街界面、底层门头）：由 old_town_house 校准为 street_shophouse；深蓝灰瓷砖立面、平屋顶；主色 #5e6876；保持已烘焙高度 17.7 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#5e6876",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6387225,
+          35.0090796
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_027",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00487",
+        "corridor": "huling3_2021",
+        "station_id": "0901630012210705135843046HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 湖凌三路 5 层底商：白灰色瓷砖立面、平屋顶；校准主色 #c6c8c3；保持已烘焙高度 15.2 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#c6c8c3",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6394553,
+          35.0084516
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_028",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00528",
+        "corridor": "huling3_2021",
+        "station_id": "0901630012210705135947147HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 湖凌三路 4 层底商：白米色瓷砖立面、平屋顶（纠正 roof_type hipped→flat）；主色 #b3a596；保持已烘焙高度 12.1 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#b3a596",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6395212,
+          35.0063151
+        ]
+      },
+      "properties": {
+        "id": "ovr_wave1_029",
+        "op": "patch_attr",
+        "target_type": "building",
+        "target_id": "bld_00695",
+        "corridor": "huling3_2021",
+        "station_id": "0901630012210705140010212HM",
+        "capture_date": "20210705",
+        "notes": "2021-07-05 湖凌三路 6 层底商（28 间店面）：暖米黄瓷砖立面、平屋顶；校准主色 #c7bd9f；保持已烘焙高度 17.7 m 不变。",
+        "attrs": {
+          "archetype": "street_shophouse",
+          "roof_type": "flat",
+          "facade_material": "ceramic_tile",
+          "facade_color": "#c7bd9f",
+          "height_source": "baidu_panorama_sample"
+        }
+      }
+    }
+  ]
+}

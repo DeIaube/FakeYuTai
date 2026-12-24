@@ -1,0 +1,168 @@
+{
+  "schema": "yutai-real-streetview-gt-slot/v1",
+  "slot": "w12-slot4",
+  "generatedAt": "2026-12-24T14:08:44+00:00",
+  "count": 1,
+  "results": [
+    {
+      "targetId": "shot_12",
+      "category": "audit_shot",
+      "corridorName": null,
+      "title": "鱼台市民中心·博物馆·图书馆 · 英雄机位",
+      "expectedEpoch": "2021-07",
+      "cameraType": "aerial_ground_anchor",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/12_civic_center.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_12.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": 30.5,
+      "worldZ": -1155.04,
+      "yawDeg": 0.0,
+      "pitchDeg": 4.0,
+      "fovDeg": 72.0,
+      "sid": "0901630012210706165407684HM",
+      "captureDate": "20210706",
+      "timelineDates": [
+        "202107"
+      ],
+      "timelineEntries": [
+        {
+          "id": "0901630012210706165407684HM",
+          "timeLine": "202107",
+          "date": "20210706",
+          "dateDerivedFromSid": false,
+          "year": "2021",
+          "isCurrent": true
+        }
+      ],
+      "timelineMaxId": "0901630012210706165407684HM",
+      "timelineMaxYM": "202107",
+      "timelineMaxDate": "20210706",
+      "freshnessViolation": false,
+      "moveDir": 88.15,
+      "heading": 88.15,
+      "stationRoadName": "",
+      "stationDistM": 110.12,
+      "stationWorldX": -23.02,
+      "stationWorldZ": -1251.28,
+      "stationBd09mc": [
+        12986260.43,
+        4142182.91
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 1.53,
+      "stationRollDeg": 0.08,
+      "requestedSid": "0901630012210706165407684HM",
+      "epochPolicy": "nearest_2021_within_120m",
+      "epochFallback": false,
+      "candidateCount": 19,
+      "candidates": [
+        {
+          "sid": "0901630012210706165407684HM",
+          "distM": 110.12,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706165416310HM",
+          "distM": 111.18,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706175649928HM",
+          "distM": 111.47,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        },
+        {
+          "sid": "0901630012210706175648600HM",
+          "distM": 112.95,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        },
+        {
+          "sid": "0901630012210706175651553HM",
+          "distM": 113.29,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        },
+        {
+          "sid": "0901630012210706165528067HM",
+          "distM": 113.91,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706165405793HM",
+          "distM": 119.97,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706175646415HM",
+          "distM": 120.17,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210706165407684HM.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12986326.03,
+          4142064.63
+        ],
+        "centerProbe": {
+          "sid": "0901630012210706165528067HM",
+          "distM": 113.3,
+          "road": ""
+        },
+        "ringProbes": 16,
+        "qsdataSids": [
+          "0901630012210706165405793HM",
+          "0901630012210706165407684HM",
+          "0901630012210706165416310HM",
+          "0901630012210706165418013HM",
+          "0901630012210706165419717HM",
+          "0901630012210706165528067HM"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 144.09,
+        "nonBlackFrac": 1.0,
+        "nonWhiteFrac": 0.9474,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    }
+  ],
+  "failed": [],
+  "targetId": "shot_12",
+  "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_12.png",
+  "sid": "0901630012210706165407684HM",
+  "captureDate": "20210706",
+  "timelineDates": [
+    "202107"
+  ],
+  "zoomLevel": 4,
+  "stationDistM": 110.12,
+  "worldX": 30.5,
+  "worldZ": -1155.04,
+  "yawDeg": 0.0,
+  "pitchDeg": 4.0,
+  "fovDeg": 72.0,
+  "moveDir": 88.15,
+  "width": 1280,
+  "height": 720,
+  "freshnessViolation": false
+}

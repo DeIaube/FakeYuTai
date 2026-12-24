@@ -1,0 +1,2481 @@
+{
+  "schema": "div4-streetview-corridor-spec/v1",
+  "generated_at": "2026-12-24",
+  "specialist": {
+    "division": "Division 4 (GEMINI-N-Mgr-4)",
+    "slot": "Resident Specialist Slot 1",
+    "campaign": "Wave 12 Campaign A — Corridor Streetview Survey: 湖陵二路全线 + 孝贤广场周边"
+  },
+  "scope": "湖陵二路 (IR rd_0003) full corridor z=-1233.74..+1096.06 and 孝贤广场 perimeter; north & south segments plus central 孝贤大道 stretch and 西支河 bridge.",
+  "coordinate_frame": {
+    "local": "yutai-ir local ENU metres: +x=East, +z=South (exact frame of public/data/yutai-ir.json.gz; Three.js world -Z=North)",
+    "wgs84": "EPSG:4326, converted local→BD09MC→BD09→GCJ02→WGS84 via tools/streetview-pipeline/sv_coords.py",
+    "convention": "Coordinates are [x, z] local metres unless key ends with _wgs84, which is [lon, lat]."
+  },
+  "inputs_read": {
+    "ir": "public/data/yutai-ir.json.gz (header origin 116.64484E,35.00568N; 2074 buildings; roads 167; intersections 137; water 6; blocks 118; landmarks 5)",
+    "streetview_station_metadata": "/tmp/yutai-sv-freshness/latest_yutai_stations.json (2,638 latest-per-spot stations)",
+    "cached_panos": "/tmp/yutai-sv-cache/panos/ (1,276 4096×2048 z=4 equirect JPEGs) + /tmp/yutai-sv-cache/build-report.json",
+    "div4_ir_gap_analysis": "/tmp/wave12_div4/ir_gap_analysis.json (read for corridor segmentation context; this spec adds 湖陵二路 gap survey)",
+    "real_pois": "/tmp/div4-real-yutai-pois.json (102 POIs within 90m of rd_0003 used for signage cross-check)",
+    "gt_evidence": "/tmp/yutai-real-streetview-gt/shots/gt_shot_04.png, gt_shot_05.png, gt_shot_08.png, gt_shot_11.png, gt_shot_12.png, gt_shot_22.png, corridors/gt_corridor_09.png and reports slot-02.md/slot-04.md"
+  },
+  "streetview_freshness_audit": {
+    "rule": "Inspect sdata.TimeLine max; never use 2016 where 2021-07 exists",
+    "verified_ceiling": "2021-07-05/06 for 湖陵二路北段 / 孝贤广场 / 县政府 / 市民中心 / 孝贤大道 stretch; 2016-03-29 (and 2016-04-05/12) only for 湖陵二路南段 (south of 西支河) and 鱼新一路 — 2016 sole zone",
+    "stations_within_45m_of_rd_0003": {
+      "total": 407,
+      "cached": 382,
+      "by_latest_date": {
+        "20210706": 109,
+        "20210705": 66,
+        "20160329": 189,
+        "20160412": 18,
+        "20160405": 25
+      },
+      "cached_by_date": {
+        "20210706": 109,
+        "20210705": 66,
+        "20160329": 179,
+        "20160412": 15,
+        "20160405": 13
+      }
+    },
+    "live_sdata_probes_2026_12_24": [
+      {
+        "sid": "0901630012210706175651553HM",
+        "own_date": "20210706",
+        "timeline_top": "202107 (self only)",
+        "note": "north edge 湖陵二路 station"
+      },
+      {
+        "sid": "0901630012210706175636151HM",
+        "own_date": "20210706",
+        "timeline_top": "202107 (self only)",
+        "note": "north segment near gov"
+      },
+      {
+        "sid": "0901630012210706175347476HM",
+        "own_date": "20210706",
+        "timeline_top": "202107 self, 201603 older",
+        "note": "孝贤广场 north edge"
+      },
+      {
+        "sid": "0901630012210706175413631HM",
+        "own_date": "20210706",
+        "timeline_top": "202107 self, 201603 older",
+        "note": "孝贤广场 south edge"
+      },
+      {
+        "sid": "09016300011603291118490085H",
+        "own_date": "20160329",
+        "timeline_top": "201603 (self only)",
+        "note": "south segment — sole capture"
+      },
+      {
+        "sid": "09016300011603291119311025H",
+        "own_date": "20160329",
+        "timeline_top": "201603 (self only)",
+        "note": "south segment — sole capture"
+      },
+      {
+        "sid": "09016300011603291120391025H",
+        "own_date": "20160329",
+        "timeline_top": "201603 (self only)",
+        "note": "south segment — sole capture"
+      },
+      {
+        "sid": "09016300011603291120555065H",
+        "own_date": "20160329",
+        "timeline_top": "201603 (self only)",
+        "note": "south end — sole capture"
+      }
+    ],
+    "selected_capture_rule_applied": "Every candidate and exclusion observation below cites the max-TimeLine capture; 2021-07 is used for north/central, 2016-03-29 for south."
+  },
+  "road": {
+    "ir_road_id": "rd_0003",
+    "name": "湖陵二路",
+    "road_class": "primary",
+    "profile_id": "arterial_4lane",
+    "lanes": 4,
+    "width_m": 15.0,
+    "oneway": false,
+    "bridge_flag": false,
+    "layer": 1,
+    "length_m": 2338.54,
+    "bike_lane_w_m": 4.0,
+    "sidewalk_w_m": 5.0,
+    "has_median": true,
+    "has_guardrail": true,
+    "centerline_point_count": 473,
+    "start_local": [
+      -103.74,
+      -1233.74
+    ],
+    "end_local": [
+      72.78,
+      1096.06
+    ],
+    "start_wgs84": [
+      116.6437034,
+      35.0168007
+    ],
+    "end_wgs84": [
+      116.6456372,
+      34.9958003
+    ],
+    "source_ids": [
+      "way/1239130044",
+      "way/1443649257",
+      "way/1200620862",
+      "way/318121442",
+      "way/1443214413",
+      "way/1200050269",
+      "way/1290403827"
+    ],
+    "owner_cell_id": "gc_c09_r09",
+    "centerline_polyline_samples": [
+      {
+        "d_m": 0,
+        "local": [
+          -103.74,
+          -1233.74
+        ],
+        "wgs84": [
+          116.6437034,
+          35.0168007
+        ]
+      },
+      {
+        "d_m": 50,
+        "local": [
+          -101.74,
+          -1183.78
+        ],
+        "wgs84": [
+          116.6437253,
+          35.0163504
+        ]
+      },
+      {
+        "d_m": 100,
+        "local": [
+          -98.4,
+          -1133.9
+        ],
+        "wgs84": [
+          116.6437619,
+          35.0159008
+        ]
+      },
+      {
+        "d_m": 150,
+        "local": [
+          -94.56,
+          -1084.04
+        ],
+        "wgs84": [
+          116.643804,
+          35.0154513
+        ]
+      },
+      {
+        "d_m": 200,
+        "local": [
+          -90.74,
+          -1034.19
+        ],
+        "wgs84": [
+          116.6438458,
+          35.015002
+        ]
+      },
+      {
+        "d_m": 300,
+        "local": [
+          -83.1,
+          -934.48
+        ],
+        "wgs84": [
+          116.6439295,
+          35.0141032
+        ]
+      },
+      {
+        "d_m": 400,
+        "local": [
+          -75.95,
+          -834.74
+        ],
+        "wgs84": [
+          116.6440079,
+          35.0132042
+        ]
+      },
+      {
+        "d_m": 515,
+        "local": [
+          -68.23,
+          -720.0
+        ],
+        "wgs84": [
+          116.6440925,
+          35.0121699
+        ]
+      },
+      {
+        "d_m": 600,
+        "local": [
+          -60.78,
+          -635.33
+        ],
+        "wgs84": [
+          116.6441741,
+          35.0114067
+        ]
+      },
+      {
+        "d_m": 700,
+        "local": [
+          -51.67,
+          -535.74
+        ],
+        "wgs84": [
+          116.6442739,
+          35.0105091
+        ]
+      },
+      {
+        "d_m": 800,
+        "local": [
+          -42.56,
+          -436.16
+        ],
+        "wgs84": [
+          116.6443737,
+          35.0096115
+        ]
+      },
+      {
+        "d_m": 900,
+        "local": [
+          -35.38,
+          -336.42
+        ],
+        "wgs84": [
+          116.6444524,
+          35.0087124
+        ]
+      },
+      {
+        "d_m": 948,
+        "local": [
+          -32.13,
+          -288.53
+        ],
+        "wgs84": [
+          116.644488,
+          35.0082808
+        ]
+      },
+      {
+        "d_m": 1000,
+        "local": [
+          -28.5,
+          -236.66
+        ],
+        "wgs84": [
+          116.6445278,
+          35.0078132
+        ]
+      },
+      {
+        "d_m": 1072,
+        "local": [
+          -23.4,
+          -164.84
+        ],
+        "wgs84": [
+          116.6445836,
+          35.0071658
+        ]
+      },
+      {
+        "d_m": 1100,
+        "local": [
+          -21.41,
+          -136.91
+        ],
+        "wgs84": [
+          116.6446054,
+          35.0069141
+        ]
+      },
+      {
+        "d_m": 1160,
+        "local": [
+          -17.16,
+          -77.06
+        ],
+        "wgs84": [
+          116.644652,
+          35.0063746
+        ]
+      },
+      {
+        "d_m": 1238,
+        "local": [
+          -11.64,
+          0.74
+        ],
+        "wgs84": [
+          116.6447125,
+          35.0056733
+        ]
+      },
+      {
+        "d_m": 1300,
+        "local": [
+          -7.24,
+          62.59
+        ],
+        "wgs84": [
+          116.6447607,
+          35.0051158
+        ]
+      },
+      {
+        "d_m": 1367,
+        "local": [
+          5.31,
+          128.27
+        ],
+        "wgs84": [
+          116.6448982,
+          35.0045238
+        ]
+      },
+      {
+        "d_m": 1417,
+        "local": [
+          12.6,
+          177.48
+        ],
+        "wgs84": [
+          116.644978,
+          35.0040802
+        ]
+      },
+      {
+        "d_m": 1437,
+        "local": [
+          13.1,
+          197.48
+        ],
+        "wgs84": [
+          116.6449835,
+          35.0038999
+        ]
+      },
+      {
+        "d_m": 1467,
+        "local": [
+          13.85,
+          227.47
+        ],
+        "wgs84": [
+          116.6449917,
+          35.0036296
+        ]
+      },
+      {
+        "d_m": 1512,
+        "local": [
+          10.46,
+          271.89
+        ],
+        "wgs84": [
+          116.6449546,
+          35.0032292
+        ]
+      },
+      {
+        "d_m": 1560,
+        "local": [
+          14.4,
+          319.73
+        ],
+        "wgs84": [
+          116.6449977,
+          35.002798
+        ]
+      },
+      {
+        "d_m": 1600,
+        "local": [
+          17.67,
+          359.6
+        ],
+        "wgs84": [
+          116.6450336,
+          35.0024386
+        ]
+      },
+      {
+        "d_m": 1679,
+        "local": [
+          24.16,
+          438.33
+        ],
+        "wgs84": [
+          116.6451047,
+          35.001729
+        ]
+      },
+      {
+        "d_m": 1800,
+        "local": [
+          34.07,
+          558.92
+        ],
+        "wgs84": [
+          116.6452132,
+          35.000642
+        ]
+      },
+      {
+        "d_m": 1897,
+        "local": [
+          42.01,
+          655.6
+        ],
+        "wgs84": [
+          116.6453002,
+          34.9997705
+        ]
+      },
+      {
+        "d_m": 2000,
+        "local": [
+          49.2,
+          758.35
+        ],
+        "wgs84": [
+          116.6453789,
+          34.9988444
+        ]
+      },
+      {
+        "d_m": 2050,
+        "local": [
+          52.68,
+          808.22
+        ],
+        "wgs84": [
+          116.6454171,
+          34.9983948
+        ]
+      },
+      {
+        "d_m": 2140,
+        "local": [
+          58.95,
+          898.01
+        ],
+        "wgs84": [
+          116.6454857,
+          34.9975855
+        ]
+      },
+      {
+        "d_m": 2200,
+        "local": [
+          63.13,
+          957.86
+        ],
+        "wgs84": [
+          116.6455315,
+          34.997046
+        ]
+      },
+      {
+        "d_m": 2300,
+        "local": [
+          70.1,
+          1057.62
+        ],
+        "wgs84": [
+          116.6456079,
+          34.9961468
+        ]
+      },
+      {
+        "d_m": 2338.54,
+        "local": [
+          72.78,
+          1096.06
+        ],
+        "wgs84": [
+          116.6456372,
+          34.9958003
+        ]
+      }
+    ],
+    "baidu_road_label_caveat": "Baidu station road_name labels z<-720 as 湖陵二路 / 湖凌二路 (typo variant), z≈[-698,+102] as 孝贤大道, and 2016 south stations as 孝贤大道 even though IR compiles the whole corridor as rd_0003 湖陵二路. This spec treats the entire IR rd_0003 as 湖陵二路全线."
+  },
+  "segments": [
+    {
+      "id": "N",
+      "name": "湖陵二路北段 (north)",
+      "d_range_m": [
+        0,
+        515
+      ],
+      "z_range_m": [
+        -1233.74,
+        -720.02
+      ],
+      "length_m": 515.0,
+      "start_local": [
+        -103.74,
+        -1233.74
+      ],
+      "end_local": [
+        -68.23,
+        -720.02
+      ],
+      "baidu_capture_epoch": "2021-07-05/06",
+      "character": "Landscaped civic boulevard: deep tree/hedge belts both sides; 市民中心 front lawn (east, d~40–120), 县政府 courtyard (east, d~330–390), residential compounds set back 35–70m; no continuous street-wall; 2021-07 shows mature whitewashed-trunk street trees, hedges, construction hoarding around d~430–470.",
+      "infill_candidates": 0
+    },
+    {
+      "id": "C",
+      "name": "孝贤广场 / 孝贤大道段 (central)",
+      "d_range_m": [
+        515,
+        1367
+      ],
+      "z_range_m": [
+        -720.02,
+        128.27
+      ],
+      "length_m": 852.0,
+      "start_local": [
+        -68.23,
+        -720.02
+      ],
+      "end_local": [
+        5.31,
+        128.27
+      ],
+      "baidu_capture_epoch": "2021-07-05/06",
+      "character": "Tree-lined 孝贤大道 boulevard; west side d 596–914 has 3–6F OSM street shophouses/malls (covered); east side is green belt/residential compounds/construction; 孝贤广场 park/plaza occupies east side d~1120–1350; west side d~972–1159 commercial forecourt parking + low-rise shops; intersections 北环路 (515), 建设路/rd_0028 (948), 双拥路 (1072), 西支河北路 (1367).",
+      "infill_candidates": 0
+    },
+    {
+      "id": "B",
+      "name": "西支河主桥段 (bridge corridor)",
+      "d_range_m": [
+        1367,
+        1512
+      ],
+      "z_range_m": [
+        128.27,
+        271.89
+      ],
+      "length_m": 145.0,
+      "start_local": [
+        5.31,
+        128.27
+      ],
+      "end_local": [
+        10.46,
+        271.89
+      ],
+      "baidu_capture_epoch": "2016-03-29 (sole)",
+      "character": "西支河 crossing: river polygon intersects centerline d 1417–1467; landmark 湖陵二路西支河主桥 at d=1437 (carve 20m, footprint d 1423–1451); 2016 streetview shows active construction blue corrugated hoarding with white slogan panels, plain concrete post-and-two-rail bridge fence, double-yellow 2-lane asphalt, riverside park promenade. No infill (river/bridge/park).",
+      "infill_candidates": 0
+    },
+    {
+      "id": "S",
+      "name": "湖陵二路南段 (south)",
+      "d_range_m": [
+        1512,
+        2338.5
+      ],
+      "z_range_m": [
+        271.89,
+        1096.06
+      ],
+      "length_m": 826.5,
+      "start_local": [
+        10.46,
+        271.89
+      ],
+      "end_local": [
+        72.78,
+        1096.06
+      ],
+      "baidu_capture_epoch": "2016-03-29/2016-04-05/2016-04-12 (sole)",
+      "character": "Dense old-town/commercial street wall both sides: 2–6F 90s white-strip-tile shophouses, cream-tan tile banks, red/white residential walk-ups above shops, occasional 4–6F arc-corner buildings and 2010s blue-glass/cream infill; 2016 construction/blue hoarding near bridge approach d 1512–1600; intersections 西支河南路 (1512), 古亭老街 (1560, 1679), 鱼新一路 (1897), 鱼新二路 (2140); real street wall is near-continuous (>90% of non-intersection frontage) while OSM/Overture frontage coverage ≤28m is only 31% E / 50% W.",
+      "infill_candidates": 5
+    }
+  ],
+  "exclusions": {
+    "intersections": [
+      {
+        "id": "int_0026",
+        "name": "北环路 × 湖陵二路",
+        "d_m": 515,
+        "kind": "signalized",
+        "cross_width_m": 15.0,
+        "exclusion_d_m": [
+          487,
+          543
+        ],
+        "position_local": [
+          -68.23,
+          -720.02
+        ]
+      },
+      {
+        "id": "rd_0028 × rd_0003",
+        "name": "建设路/无名次干路 × 湖陵二路 (rd_0028, IR unnamed secondary 7m)",
+        "d_m": 948,
+        "kind": "junction",
+        "cross_width_m": 7.0,
+        "exclusion_d_m": [
+          924,
+          972
+        ],
+        "position_local": [
+          -32.13,
+          -288.53
+        ]
+      },
+      {
+        "id": "int_0060",
+        "name": "湖陵二路 × 双拥路",
+        "d_m": 1072,
+        "kind": "signalized",
+        "cross_width_m": 7.0,
+        "exclusion_d_m": [
+          1048,
+          1096
+        ],
+        "position_local": [
+          -23.4,
+          -164.84
+        ]
+      },
+      {
+        "id": "int_0089",
+        "name": "湖陵二路 × 西支河北路",
+        "d_m": 1367,
+        "kind": "junction",
+        "cross_width_m": 5.0,
+        "exclusion_d_m": [
+          1343,
+          1391
+        ],
+        "position_local": [
+          5.31,
+          128.27
+        ]
+      },
+      {
+        "id": "int_0094",
+        "name": "湖陵二路 × 西支河南路",
+        "d_m": 1512,
+        "kind": "junction",
+        "cross_width_m": 5.0,
+        "exclusion_d_m": [
+          1488,
+          1536
+        ],
+        "position_local": [
+          10.46,
+          271.89
+        ]
+      },
+      {
+        "id": "int_0098",
+        "name": "湖陵二路 × 古亭老街",
+        "d_m": 1560,
+        "kind": "signalized",
+        "cross_width_m": 7.0,
+        "exclusion_d_m": [
+          1536,
+          1584
+        ],
+        "position_local": [
+          14.4,
+          319.73
+        ]
+      },
+      {
+        "id": "int_0105",
+        "name": "湖陵二路 × 古亭老街",
+        "d_m": 1679,
+        "kind": "signalized",
+        "cross_width_m": 7.0,
+        "exclusion_d_m": [
+          1655,
+          1703
+        ],
+        "position_local": [
+          24.16,
+          438.33
+        ]
+      },
+      {
+        "id": "int_0115",
+        "name": "湖陵二路 × 鱼新一路",
+        "d_m": 1897,
+        "kind": "signalized",
+        "cross_width_m": 7.0,
+        "exclusion_d_m": [
+          1873,
+          1921
+        ],
+        "position_local": [
+          42.01,
+          655.6
+        ]
+      },
+      {
+        "id": "int_0125",
+        "name": "湖陵二路 × 鱼新二路",
+        "d_m": 2140,
+        "kind": "signalized",
+        "cross_width_m": 7.0,
+        "exclusion_d_m": [
+          2116,
+          2164
+        ],
+        "position_local": [
+          58.95,
+          898.01
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "xiaoxian_square",
+        "name": "孝贤广场",
+        "category": "civic_square",
+        "position_local": [
+          0.0,
+          0.0
+        ],
+        "d_m": 1238,
+        "side": "E",
+        "carve_radius_m": 42,
+        "footprint_d_m": [
+          1211,
+          1265
+        ],
+        "exclusion_d_m": [
+          1120,
+          1350
+        ],
+        "note": "Exclude plaza/park/pond east side d 1120–1350; west side d 1120–1350 is also plaza-edge/compound wall, no street wall."
+      },
+      {
+        "id": "yutai_county_government",
+        "name": "鱼台县人民政府",
+        "category": "government",
+        "position_local": [
+          28.62,
+          -876.63
+        ],
+        "d_m": 365,
+        "side": "E",
+        "carve_radius_m": 34,
+        "min_dist_to_road_m": 82.7,
+        "footprint_bounds_local": [
+          4.1,
+          -901.1,
+          53.1,
+          -852.1
+        ],
+        "exclusion_d_m": [
+          260,
+          460
+        ],
+        "note": "County Government courtyard/lawn/trees set back ~83m east; exclude east side d 260–460."
+      },
+      {
+        "id": "yutai_civic_center",
+        "name": "鱼台市民中心",
+        "category": "cultural_center",
+        "position_local": [
+          30.49,
+          -1155.04
+        ],
+        "d_m": 89,
+        "side": "E",
+        "carve_radius_m": 34,
+        "min_dist_to_road_m": 105.7,
+        "footprint_bounds_local": [
+          6.0,
+          -1179.5,
+          55.0,
+          -1130.6
+        ],
+        "exclusion_d_m": [
+          0,
+          190
+        ],
+        "note": "Civic center plaza/lawn set back ~106m east; exclude east side d 0–190."
+      },
+      {
+        "id": "huling2_xizhi_bridge",
+        "name": "湖陵二路西支河主桥",
+        "category": "bridge",
+        "position_local": [
+          14.61,
+          197.47
+        ],
+        "d_m": 1437,
+        "side": "E",
+        "carve_radius_m": 20,
+        "footprint_d_m": [
+          1423,
+          1451
+        ],
+        "exclusion_d_m": [
+          1387,
+          1500
+        ],
+        "note": "Bridge deck/approach + river crossing."
+      },
+      {
+        "id": "renmin_plaza_feiyue_era",
+        "name": "人民商场 / 飞跃时代广场商圈",
+        "category": "commercial",
+        "position_local": [
+          480.18,
+          741.07
+        ],
+        "d_m": 2013,
+        "side": "E",
+        "carve_radius_m": 44,
+        "min_dist_to_road_m": 399.5,
+        "note": "Landmark itself is far east; adjacent mall footprint bld_01715 (15,154 m², 3F) fronts east side d 1982–2053 and ends exactly at candidate E2 start d=2054."
+      }
+    ],
+    "water": [
+      {
+        "id": "wat_00001",
+        "name": "西支河",
+        "kind": "river",
+        "width_m": 48.0,
+        "bounds_local": [
+          -807.0,
+          -1233.7,
+          700.8,
+          474.7
+        ],
+        "centerline_crossing_d_m": [
+          1417,
+          1467
+        ],
+        "note": "River/bridge exclusion both sides d 1387–1500."
+      },
+      {
+        "id": "wat_00005",
+        "kind": "pond",
+        "bounds_local": [
+          615.0,
+          -23.9,
+          754.2,
+          153.1
+        ],
+        "note": "孝贤广场/公园 pond east of corridor; no overlap with candidates."
+      },
+      {
+        "id": "wat_00006",
+        "kind": "river (centerline only)",
+        "note": "No polygon; far from corridor."
+      }
+    ],
+    "true_green_space_blocks": [
+      {
+        "id": "blk_00066",
+        "land_use": "park",
+        "area_m2": 73044,
+        "bounds_local": [
+          -5,
+          -160,
+          352,
+          123
+        ],
+        "note": "孝贤广场 + lakeside park east side d~1120–1350"
+      },
+      {
+        "id": "blk_00073",
+        "land_use": "park",
+        "area_m2": 10398,
+        "bounds_local": [
+          24,
+          93,
+          265,
+          174
+        ],
+        "note": "plaza south / riverside park"
+      },
+      {
+        "id": "blk_00075",
+        "land_use": "residential",
+        "building_ids": 0,
+        "area_m2": 19949,
+        "bounds_local": [
+          -470,
+          134,
+          -5,
+          289
+        ],
+        "note": "west/southwest residential compound with 0 buildings (green/walled)"
+      },
+      {
+        "id": "blk_00076",
+        "land_use": "residential",
+        "building_ids": 0,
+        "area_m2": 8902,
+        "bounds_local": [
+          27,
+          182,
+          271,
+          266
+        ],
+        "note": "riverside residential/green"
+      },
+      {
+        "id": "blk_00080",
+        "land_use": "residential",
+        "building_ids": 1,
+        "area_m2": 12081,
+        "bounds_local": [
+          -416,
+          231,
+          -4,
+          347
+        ],
+        "note": "west side old-town/residential, set-back"
+      },
+      {
+        "id": "blk_00008",
+        "land_use": "residential",
+        "area_m2": 123226,
+        "bounds_local": [
+          -86,
+          -1234,
+          272,
+          -739
+        ],
+        "note": "north segment east side; buildings set back"
+      },
+      {
+        "id": "blk_00014",
+        "land_use": "other",
+        "area_m2": 111744,
+        "bounds_local": [
+          -341,
+          -1234,
+          -87,
+          -719
+        ],
+        "note": "north segment west side; buildings set back"
+      },
+      {
+        "id": "blk_00033",
+        "land_use": "residential",
+        "area_m2": 145268,
+        "bounds_local": [
+          -49,
+          -724,
+          357,
+          -297
+        ],
+        "note": "central east side residential compounds behind green belt"
+      },
+      {
+        "id": "blk_00035",
+        "land_use": "residential",
+        "area_m2": 118586,
+        "bounds_local": [
+          -536,
+          -701,
+          -50,
+          -268
+        ],
+        "note": "central west side residential compounds behind green belt"
+      }
+    ]
+  },
+  "osm_building_coverage": {
+    "method": "1m sampling along rd_0003 centerline, checking building polygons at lateral offsets 10–35m on each side; setback stats from centroid/distance for 87 buildings within 45m; all 87 source=overture (OSM-derived road graph + Overture footprints).",
+    "buildings_within_45m": {
+      "total": 87,
+      "east": 27,
+      "west": 60,
+      "within_28m": {
+        "east": 11,
+        "west": 30
+      },
+      "within_35m": {
+        "east": 17,
+        "west": 39
+      },
+      "within_22m": {
+        "east": 0,
+        "west": 22
+      }
+    },
+    "setback_stats_m": {
+      "east": {
+        "min": 22.3,
+        "median": 30.5,
+        "p25": 24.9,
+        "p75": 38.4,
+        "max": 42.0
+      },
+      "west": {
+        "min": 18.6,
+        "median": 28.2,
+        "p25": 18.6,
+        "p75": 40.8,
+        "max": 44.7
+      }
+    },
+    "archetype_counts": {
+      "old_town_house": 34,
+      "street_shophouse": 31,
+      "highrise_residential": 9,
+      "commercial_mall": 5,
+      "industrial_warehouse": 5,
+      "civic_compound": 3
+    },
+    "floor_counts": {
+      "1": 7,
+      "2": 11,
+      "3": 15,
+      "4": 15,
+      "5": 22,
+      "6": 8,
+      "18": 9
+    },
+    "facade_material_counts": {
+      "painted_plaster": 34,
+      "ceramic_tile": 31,
+      "real_stone_paint": 9,
+      "glass_curtain_wall": 5,
+      "corrugated_steel": 5,
+      "granite_stone": 3
+    },
+    "sampled_frontage_coverage_35m": {
+      "whole_corridor": {
+        "east_pct": 21.1,
+        "west_pct": 43.0
+      },
+      "N_北段_d0_515": {
+        "east_pct": 0.0,
+        "west_pct": 3.3
+      },
+      "C_孝贤广场/孝贤大道_d515_1367": {
+        "east_pct": 0.0,
+        "west_pct": 60.6
+      },
+      "B_西支河桥_d1367_1512": {
+        "east_pct": 0.0,
+        "west_pct": 0.0
+      },
+      "S_南段_d1512_2338": {
+        "east_pct": 59.7,
+        "west_pct": 57.0
+      }
+    },
+    "real_world_street_wall_assessment": "South segment: 2016 streetview shows near-continuous 2–6F street wall on both sides (>90% of non-intersection frontage), so OSM/Overture misses roughly 30–40% of frontage there, concentrated in 5 intervals (193m total). North/central/bridge: the 0–0% east and 0–3% north/west coverage matches reality — these gaps are genuine green/civic/park/river space, not missing street wall.",
+    "candidate_infill_total_length_m": 193.0,
+    "candidate_count": 5
+  },
+  "street_wall_infill_candidates": [
+    {
+      "id": "huling2_swi_01_e1836_1873",
+      "title": "湖陵二路南段东侧 · 鱼新一路北侧街墙缺口 (z≈595–632)",
+      "side": "E",
+      "side_label": "east side (+x; left side when riding south)",
+      "capture_epoch": "2016-03-29 (2016-03 sole available capture; no 2021-07 exists in 湖陵二路南段)",
+      "geometry": {
+        "d_start_m": 1836,
+        "d_end_m": 1873,
+        "length_m": 37,
+        "z_start_m": 594.8,
+        "z_end_m": 631.68,
+        "start_centerline_local": [
+          37.03,
+          594.8
+        ],
+        "end_centerline_local": [
+          40.06,
+          631.68
+        ],
+        "start_centerline_wgs84": [
+          116.6452456,
+          35.0003186
+        ],
+        "end_centerline_wgs84": [
+          116.6452789,
+          34.9999862
+        ],
+        "road_centerline_setback_m": 22.0,
+        "recommended_building_depth_m": 12.0,
+        "facade_start_local": [
+          58.95,
+          593.0
+        ],
+        "facade_end_local": [
+          61.99,
+          629.87
+        ],
+        "facade_start_wgs84": [
+          116.6454858,
+          35.0003348
+        ],
+        "facade_end_wgs84": [
+          116.6455191,
+          35.0000025
+        ],
+        "back_start_local": [
+          70.91,
+          592.01
+        ],
+        "back_end_local": [
+          73.95,
+          628.89
+        ],
+        "suggested_footprint_envelope_local": [
+          [
+            58.95,
+            593.0
+          ],
+          [
+            61.99,
+            629.87
+          ],
+          [
+            73.95,
+            628.89
+          ],
+          [
+            70.91,
+            592.01
+          ]
+        ]
+      },
+      "stories_range": [
+        4,
+        6
+      ],
+      "primary_stories": 5,
+      "estimated_height_m": [
+        15.0,
+        18.5
+      ],
+      "facade_materials": [
+        "90s white/grey strip tile (白色/灰白色条砖)",
+        "painted grey-white plaster infill",
+        "dark aluminium shopfront glazing"
+      ],
+      "facade_colors": [
+        "off-white",
+        "light grey",
+        "dark blue-grey glazing",
+        "red/blue shop fascia accents"
+      ],
+      "roof_type": "flat roof with parapet; 少量 color-steel canopy at shopfront",
+      "observed_real_world": "2016-03-29 streetview: 5-storey grey-white strip-tile commercial/office block (signage 曼拉米茶 / 手机配件; vertical shop signs), blue corrugated construction hoarding at street edge; continuous street wall with adjacent 5–6F red/white brick shophouses to north/west.",
+      "observed_signage": [
+        "曼拉米茶",
+        "手机配件",
+        "40元126套餐 (adjacent west block)"
+      ],
+      "streetview_evidence": [
+        {
+          "sid": "09016300011603291119084905H",
+          "capture_date": "20160329",
+          "station_d_m": 1846,
+          "heading_deg": 174.93,
+          "note": "center (east) side shows grey-white 5F strip-tile block + blue hoarding; 鱼新一路 intersection ~50m south"
+        }
+      ],
+      "near_existing_buildings": [
+        {
+          "fid": "bld_01550",
+          "distance_m": 2.6,
+          "note": "6F street_shophouse north end (d-span 1810.9–1833.4)"
+        }
+      ],
+      "confidence": "high",
+      "exclusion_checks": {
+        "intersections_within_22m": false,
+        "plaza_or_park_buffer": false,
+        "county_government_courtyard": false,
+        "civic_center_lawn": false,
+        "river_or_bridge": false,
+        "landmark_carve_circle": false,
+        "existing_footprint_overlap": false
+      }
+    },
+    {
+      "id": "huling2_swi_02_e2054_2116",
+      "title": "湖陵二路南段东侧 · 鱼新二路北侧街墙缺口 (z≈812–874)",
+      "side": "E",
+      "side_label": "east side (+x; left side when riding south)",
+      "capture_epoch": "2016-03-29 (2016-03 sole available capture; no 2021-07 exists in 湖陵二路南段)",
+      "geometry": {
+        "d_start_m": 2054,
+        "d_end_m": 2116,
+        "length_m": 62,
+        "z_start_m": 812.21,
+        "z_end_m": 874.06,
+        "start_centerline_local": [
+          52.96,
+          812.21
+        ],
+        "end_centerline_local": [
+          57.28,
+          874.06
+        ],
+        "start_centerline_wgs84": [
+          116.6454201,
+          34.9983588
+        ],
+        "end_centerline_wgs84": [
+          116.6454675,
+          34.9978013
+        ],
+        "road_centerline_setback_m": 22.0,
+        "recommended_building_depth_m": 12.0,
+        "facade_start_local": [
+          74.91,
+          810.67
+        ],
+        "facade_end_local": [
+          79.23,
+          872.52
+        ],
+        "facade_start_wgs84": [
+          116.6456606,
+          34.9983728
+        ],
+        "facade_end_wgs84": [
+          116.6457079,
+          34.9978152
+        ],
+        "back_start_local": [
+          86.88,
+          809.83
+        ],
+        "back_end_local": [
+          91.2,
+          871.68
+        ],
+        "suggested_footprint_envelope_local": [
+          [
+            74.91,
+            810.67
+          ],
+          [
+            79.23,
+            872.52
+          ],
+          [
+            91.2,
+            871.68
+          ],
+          [
+            86.88,
+            809.83
+          ]
+        ]
+      },
+      "stories_range": [
+        4,
+        6
+      ],
+      "primary_stories": 5,
+      "estimated_height_m": [
+        15.0,
+        18.5
+      ],
+      "facade_materials": [
+        "90s white strip tile (白色条砖)",
+        "green-grey ceramic tile band",
+        "blue-tinted glass curtain/ribbon windows"
+      ],
+      "facade_colors": [
+        "off-white",
+        "pale green-grey",
+        "blue-tinted glazing",
+        "red shop fascia accents"
+      ],
+      "roof_type": "flat roof; 2016 capture shows upper-floor facade renovation/partial demolition with exposed frame",
+      "observed_real_world": "2016-03-29 streetview: 5-storey white/green-grey tile commercial building under upper-floor renovation (exposed structure/scaffold, blue construction hoarding at street edge), immediately south of 人民商场/飞跃时代广场 mall block (bld_01715); continuous commercial street wall on east side.",
+      "observed_signage": [
+        "商业裙楼招牌 (细部模糊)",
+        "blue construction hoarding"
+      ],
+      "streetview_evidence": [
+        {
+          "sid": "09016300011603291119396665H",
+          "capture_date": "20160329",
+          "station_d_m": 2051,
+          "heading_deg": 175.7,
+          "note": "center (east) side 5F white/green tile building under renovation; 鱼新二路 junction 24m further south"
+        }
+      ],
+      "near_existing_buildings": [
+        {
+          "fid": "bld_01715",
+          "distance_m": 4.7,
+          "note": "3F commercial_mall (人民商场/飞跃时代广场, 15,154 m²) ends at d=2053/z=805.8"
+        }
+      ],
+      "confidence": "high",
+      "exclusion_checks": {
+        "intersections_within_22m": false,
+        "plaza_or_park_buffer": false,
+        "county_government_courtyard": false,
+        "civic_center_lawn": false,
+        "river_or_bridge": false,
+        "landmark_carve_circle": false,
+        "existing_footprint_overlap": false
+      }
+    },
+    {
+      "id": "huling2_swi_03_w2034_2056",
+      "title": "湖陵二路南段西侧 · 鱼新二路北侧街墙缺口 A (z≈792–814)",
+      "side": "W",
+      "side_label": "west side (-x; right side when riding south)",
+      "capture_epoch": "2016-03-29 (2016-03 sole available capture; no 2021-07 exists in 湖陵二路南段)",
+      "geometry": {
+        "d_start_m": 2034,
+        "d_end_m": 2056,
+        "length_m": 22,
+        "z_start_m": 792.26,
+        "z_end_m": 814.21,
+        "start_centerline_local": [
+          51.57,
+          792.26
+        ],
+        "end_centerline_local": [
+          53.1,
+          814.21
+        ],
+        "start_centerline_wgs84": [
+          116.6454049,
+          34.9985387
+        ],
+        "end_centerline_wgs84": [
+          116.6454217,
+          34.9983408
+        ],
+        "road_centerline_setback_m": 18.5,
+        "recommended_building_depth_m": 13.0,
+        "facade_start_local": [
+          33.12,
+          793.56
+        ],
+        "facade_end_local": [
+          34.65,
+          815.5
+        ],
+        "facade_start_wgs84": [
+          116.6452028,
+          34.998527
+        ],
+        "facade_end_wgs84": [
+          116.6452196,
+          34.9983292
+        ],
+        "back_start_local": [
+          20.15,
+          794.47
+        ],
+        "back_end_local": [
+          21.68,
+          816.41
+        ],
+        "suggested_footprint_envelope_local": [
+          [
+            33.12,
+            793.56
+          ],
+          [
+            34.65,
+            815.5
+          ],
+          [
+            21.68,
+            816.41
+          ],
+          [
+            20.15,
+            794.47
+          ]
+        ]
+      },
+      "stories_range": [
+        4,
+        5
+      ],
+      "primary_stories": 5,
+      "estimated_height_m": [
+        14.7,
+        16.5
+      ],
+      "facade_materials": [
+        "90s white strip tile (白色条砖)",
+        "red-brown ceramic tile accent band",
+        "dark glass shopfronts"
+      ],
+      "facade_colors": [
+        "off-white",
+        "red-brown accent",
+        "dark grey glazing",
+        "yellow/red shop fascias"
+      ],
+      "roof_type": "flat roof with parapet; arc-corner white/red shophouse",
+      "observed_real_world": "2016-03-29 streetview: 5-storey white/red-brown arc-corner shophouse row (上海老… / 黄焖鸡米饭 signage) forming continuous street wall; ground floor roller shutters and shopfronts; concrete apron/parking.",
+      "observed_signage": [
+        "上海老...",
+        "黄焖鸡米饭"
+      ],
+      "streetview_evidence": [
+        {
+          "sid": "09016300011603291119396665H",
+          "capture_date": "20160329",
+          "station_d_m": 2051,
+          "heading_deg": 175.7,
+          "note": "west side (image left-edge wrap) 5F white/red arc shophouse row"
+        }
+      ],
+      "near_existing_buildings": [
+        {
+          "fid": "bld_01740",
+          "distance_m": 1.6,
+          "note": "5F old_town_house d-span 2021.0–2032.5"
+        },
+        {
+          "fid": "bld_01775",
+          "distance_m": 1.6,
+          "note": "5F old_town_house d-span 2056.6–2068.3"
+        }
+      ],
+      "confidence": "high",
+      "exclusion_checks": {
+        "intersections_within_22m": false,
+        "plaza_or_park_buffer": false,
+        "county_government_courtyard": false,
+        "civic_center_lawn": false,
+        "river_or_bridge": false,
+        "landmark_carve_circle": false,
+        "existing_footprint_overlap": false
+      }
+    },
+    {
+      "id": "huling2_swi_04_w2070_2116",
+      "title": "湖陵二路南段西侧 · 鱼新二路北侧街墙缺口 B (z≈828–874)",
+      "side": "W",
+      "side_label": "west side (-x; right side when riding south)",
+      "capture_epoch": "2016-03-29 (2016-03 sole available capture; no 2021-07 exists in 湖陵二路南段)",
+      "geometry": {
+        "d_start_m": 2070,
+        "d_end_m": 2116,
+        "length_m": 46,
+        "z_start_m": 828.18,
+        "z_end_m": 874.06,
+        "start_centerline_local": [
+          54.07,
+          828.18
+        ],
+        "end_centerline_local": [
+          57.28,
+          874.06
+        ],
+        "start_centerline_wgs84": [
+          116.6454323,
+          34.998215
+        ],
+        "end_centerline_wgs84": [
+          116.6454675,
+          34.9978013
+        ],
+        "road_centerline_setback_m": 18.5,
+        "recommended_building_depth_m": 13.0,
+        "facade_start_local": [
+          35.62,
+          829.47
+        ],
+        "facade_end_local": [
+          38.83,
+          875.36
+        ],
+        "facade_start_wgs84": [
+          116.6452302,
+          34.9982033
+        ],
+        "facade_end_wgs84": [
+          116.6452653,
+          34.9977897
+        ],
+        "back_start_local": [
+          22.65,
+          830.38
+        ],
+        "back_end_local": [
+          25.86,
+          876.27
+        ],
+        "suggested_footprint_envelope_local": [
+          [
+            35.62,
+            829.47
+          ],
+          [
+            38.83,
+            875.36
+          ],
+          [
+            25.86,
+            876.27
+          ],
+          [
+            22.65,
+            830.38
+          ]
+        ]
+      },
+      "stories_range": [
+        4,
+        6
+      ],
+      "primary_stories": 5,
+      "estimated_height_m": [
+        15.0,
+        18.5
+      ],
+      "facade_materials": [
+        "90s white strip tile (白色条砖)",
+        "cream-tan stone paint / tile",
+        "blue-tinted ribbon glazing on 2010s corner infill"
+      ],
+      "facade_colors": [
+        "off-white",
+        "cream-tan",
+        "blue-grey glazing",
+        "red shop signs"
+      ],
+      "roof_type": "flat roof with parapet; arc-corner white-tile shophouse + 2010s cream infill",
+      "observed_real_world": "2016-03-29 streetview: continuous 5-storey white strip-tile arc shophouse row (精益眼镜 / 保罗男装 signage), 4–5F cream-tile banks/commerce; deep existing old-town house bld_01812 sits at 34.5m behind the street line (not frontage).",
+      "observed_signage": [
+        "精益眼镜",
+        "保罗男装",
+        "百货/文具/体育用品 signs"
+      ],
+      "streetview_evidence": [
+        {
+          "sid": "09016300011603291119396665H",
+          "capture_date": "20160329",
+          "station_d_m": 2051,
+          "heading_deg": 175.7,
+          "note": "west side south half (image right-edge wrap) 5F white-tile arc shophouse; 精益眼镜/保罗男装"
+        }
+      ],
+      "near_existing_buildings": [
+        {
+          "fid": "bld_01775",
+          "distance_m": 1.8,
+          "note": "5F old_town_house d-span 2056.6–2068.3"
+        },
+        {
+          "fid": "bld_01812",
+          "distance_m": 3.0,
+          "note": "5F old_town_house set back 34.5m from centerline (rear-of-street, not frontage)"
+        }
+      ],
+      "confidence": "high",
+      "exclusion_checks": {
+        "intersections_within_22m": false,
+        "plaza_or_park_buffer": false,
+        "county_government_courtyard": false,
+        "civic_center_lawn": false,
+        "river_or_bridge": false,
+        "landmark_carve_circle": false,
+        "existing_footprint_overlap": false
+      }
+    },
+    {
+      "id": "huling2_swi_05_w2176_2202",
+      "title": "湖陵二路南段西侧 · 鱼新二路南侧街墙缺口 (z≈934–960)",
+      "side": "W",
+      "side_label": "west side (-x; right side when riding south)",
+      "capture_epoch": "2016-03-29 (2016-03 sole available capture; no 2021-07 exists in 湖陵二路南段)",
+      "geometry": {
+        "d_start_m": 2176,
+        "d_end_m": 2202,
+        "length_m": 26,
+        "z_start_m": 933.92,
+        "z_end_m": 959.86,
+        "start_centerline_local": [
+          61.46,
+          933.92
+        ],
+        "end_centerline_local": [
+          63.27,
+          959.86
+        ],
+        "start_centerline_wgs84": [
+          116.6455132,
+          34.9972618
+        ],
+        "end_centerline_wgs84": [
+          116.645533,
+          34.997028
+        ],
+        "road_centerline_setback_m": 18.5,
+        "recommended_building_depth_m": 12.0,
+        "facade_start_local": [
+          43.0,
+          935.22
+        ],
+        "facade_end_local": [
+          44.81,
+          961.15
+        ],
+        "facade_start_wgs84": [
+          116.645311,
+          34.9972501
+        ],
+        "facade_end_wgs84": [
+          116.6453308,
+          34.9970164
+        ],
+        "back_start_local": [
+          31.03,
+          936.06
+        ],
+        "back_end_local": [
+          32.84,
+          961.99
+        ],
+        "suggested_footprint_envelope_local": [
+          [
+            43.0,
+            935.22
+          ],
+          [
+            44.81,
+            961.15
+          ],
+          [
+            32.84,
+            961.99
+          ],
+          [
+            31.03,
+            936.06
+          ]
+        ]
+      },
+      "stories_range": [
+        3,
+        5
+      ],
+      "primary_stories": 4,
+      "estimated_height_m": [
+        12.0,
+        15.2
+      ],
+      "facade_materials": [
+        "cream-tan stone paint / tile (米黄/浅灰涂料或面砖)",
+        "90s white strip tile",
+        "blue glass curtain wall on bank facades"
+      ],
+      "facade_colors": [
+        "cream-tan",
+        "off-white",
+        "blue-tinted glass",
+        "red/yellow bank signage"
+      ],
+      "roof_type": "flat roof with parapet",
+      "observed_real_world": "2016-03-29 streetview: 4-storey cream-tile bank/commercial row (中国邮政储蓄银行 / 新华日用百货 / 济宁银行 signage nearby), continuous street wall west of 湖陵二路; concrete-grid parking apron in front of banks.",
+      "observed_signage": [
+        "中国邮政储蓄银行",
+        "济宁银行",
+        "新华日用百货",
+        "中国银行 (nearby)"
+      ],
+      "streetview_evidence": [
+        {
+          "sid": "09016300011603291259032385H",
+          "capture_date": "20160329",
+          "station_d_m": 2206,
+          "heading_deg": 359.08,
+          "note": "center/left/right (west side) 3–5F bank/commercial row at 鱼新二路 south corner"
+        }
+      ],
+      "near_existing_buildings": [
+        {
+          "fid": "bld_01865",
+          "distance_m": 1.9,
+          "note": "5F street_shophouse d-span 2167.9–2174.1"
+        },
+        {
+          "fid": "bld_01901",
+          "distance_m": 3.9,
+          "note": "4F street_shophouse d-span 2205.8–2237.6"
+        }
+      ],
+      "confidence": "high",
+      "exclusion_checks": {
+        "intersections_within_22m": false,
+        "plaza_or_park_buffer": false,
+        "county_government_courtyard": false,
+        "civic_center_lawn": false,
+        "river_or_bridge": false,
+        "landmark_carve_circle": false,
+        "existing_footprint_overlap": false
+      }
+    }
+  ],
+  "excluded_gap_intervals": [
+    {
+      "id": "ex_N_E_0_190",
+      "side": "E",
+      "d_range_m": [
+        0,
+        190
+      ],
+      "z_range_m": [
+        -1233.74,
+        -1053.4
+      ],
+      "length_m": 190,
+      "reason": "true green/civic",
+      "detail": "市民中心 front lawn/plaza/tree belt (landmark civic center d=89, set back 105.7m; blk_00008); 2021-07 panos show trees/hedges only",
+      "evidence_sids": [
+        "0901630012210706175651553HM",
+        "0901630012210706175649928HM",
+        "0901630012210706175134626HM"
+      ]
+    },
+    {
+      "id": "ex_N_E_190_260",
+      "side": "E",
+      "d_range_m": [
+        190,
+        260
+      ],
+      "z_range_m": [
+        -1053.4,
+        -980.0
+      ],
+      "length_m": 70,
+      "reason": "true green belt",
+      "detail": "Tree rows/hedges both sides, no street wall (2021-07 pano 5640289HM)",
+      "evidence_sids": [
+        "0901630012210706175640289HM"
+      ]
+    },
+    {
+      "id": "ex_N_E_260_460",
+      "side": "E",
+      "d_range_m": [
+        260,
+        460
+      ],
+      "z_range_m": [
+        -980.0,
+        -776.5
+      ],
+      "length_m": 200,
+      "reason": "county government courtyard",
+      "detail": "鱼台县人民政府 footprint d~340–390 east, set back 82.7m; front lawn/trees/flag/courtyard; excluded per brief",
+      "evidence_sids": [
+        "0901630012210706175633541HM",
+        "0901630012210706175157822HM"
+      ]
+    },
+    {
+      "id": "ex_N_E_460_487",
+      "side": "E",
+      "d_range_m": [
+        460,
+        487
+      ],
+      "z_range_m": [
+        -776.5,
+        -748.8
+      ],
+      "length_m": 27,
+      "reason": "true green belt",
+      "detail": "Tree belt approaching 北环路; no street wall",
+      "evidence_sids": [
+        "0901630012210705181207943HM"
+      ]
+    },
+    {
+      "id": "ex_int0026_E",
+      "side": "E",
+      "d_range_m": [
+        487,
+        543
+      ],
+      "z_range_m": [
+        -748.8,
+        -692.4
+      ],
+      "length_m": 56,
+      "reason": "intersection",
+      "detail": "北环路 × 湖陵二路 (int_0026, 15m cross road)"
+    },
+    {
+      "id": "ex_C_E_543_924",
+      "side": "E",
+      "d_range_m": [
+        543,
+        924
+      ],
+      "z_range_m": [
+        -692.4,
+        -312.2
+      ],
+      "length_m": 381,
+      "reason": "true green belt + set-back compounds / construction",
+      "detail": "Deep tree/hedge belt, residential compounds set back, construction hoarding; east side real frontage is 40–60m set-back commercial/towers, no 14–22m street wall (2021-07 panos 5258461HM/5520126HM/5512709HM/5318716HM)",
+      "evidence_sids": [
+        "0901630012210706175252476HM",
+        "0901630012210706175258461HM",
+        "0901630012210706175520126HM",
+        "0901630012210706175512709HM",
+        "0901630012210706175318716HM"
+      ]
+    },
+    {
+      "id": "ex_rd0028_E",
+      "side": "E",
+      "d_range_m": [
+        924,
+        972
+      ],
+      "z_range_m": [
+        -312.2,
+        -265.1
+      ],
+      "length_m": 48,
+      "reason": "intersection",
+      "detail": "建设路/rd_0028 × 湖陵二路 crossing at d=948 (unnamed secondary 7m in IR; POIs label 建设路)"
+    },
+    {
+      "id": "ex_C_E_972_1048",
+      "side": "E",
+      "d_range_m": [
+        972,
+        1048
+      ],
+      "z_range_m": [
+        -264.9,
+        -189.3
+      ],
+      "length_m": 76,
+      "reason": "deep-setback commercial forecourt / concrete-grid parking",
+      "detail": "佳客多购物广场 / 九龙家电 east-side POIs sit ~55m from centerline with concrete-grid parking apron; not a 14–22m street wall",
+      "evidence_sids": [
+        "0901630012210705180830334HM"
+      ]
+    },
+    {
+      "id": "ex_int0060_E",
+      "side": "E",
+      "d_range_m": [
+        1048,
+        1096
+      ],
+      "z_range_m": [
+        -189.3,
+        -141.8
+      ],
+      "length_m": 48,
+      "reason": "intersection",
+      "detail": "双拥路 × 湖陵二路 (int_0060)"
+    },
+    {
+      "id": "ex_C_E_1096_1120",
+      "side": "E",
+      "d_range_m": [
+        1096,
+        1120
+      ],
+      "z_range_m": [
+        -141.8,
+        -118.1
+      ],
+      "length_m": 24,
+      "reason": "plaza/park edge",
+      "detail": "孝贤广场 north park edge hedge/trees",
+      "evidence_sids": [
+        "0901630012210706175427527HM"
+      ]
+    },
+    {
+      "id": "ex_C_E_1120_1350",
+      "side": "E",
+      "d_range_m": [
+        1120,
+        1350
+      ],
+      "z_range_m": [
+        -118.1,
+        111.0
+      ],
+      "length_m": 230,
+      "reason": "孝贤广场 park/plaza",
+      "detail": "孝贤广场 landmark carve 42m (d 1198–1278), blk_00066 park 73,044 m², pond 孝贤湖, bus shelters/hedges/trees; excluded per brief",
+      "evidence_sids": [
+        "0901630012210706175427527HM",
+        "0901630012210706175347476HM",
+        "0901630012210706175419525HM",
+        "0901630012210706175353774HM"
+      ]
+    },
+    {
+      "id": "ex_int0089_E",
+      "side": "E",
+      "d_range_m": [
+        1350,
+        1387
+      ],
+      "z_range_m": [
+        111.0,
+        148.2
+      ],
+      "length_m": 37,
+      "reason": "intersection + bridge approach",
+      "detail": "西支河北路 junction (int_0089)"
+    },
+    {
+      "id": "ex_river_E",
+      "side": "E",
+      "d_range_m": [
+        1387,
+        1500
+      ],
+      "z_range_m": [
+        148.2,
+        260.3
+      ],
+      "length_m": 113,
+      "reason": "river/bridge/park",
+      "detail": "西支河 water polygon d 1417–1467, bridge landmark d 1437 (carve 20m), riverside park; 2016 blue construction hoarding on approach",
+      "evidence_sids": [
+        "09016300011603291118029895H"
+      ]
+    },
+    {
+      "id": "ex_int0094_E",
+      "side": "E",
+      "d_range_m": [
+        1500,
+        1513
+      ],
+      "z_range_m": [
+        260.3,
+        273.1
+      ],
+      "length_m": 13,
+      "reason": "intersection",
+      "detail": "西支河南路 junction (int_0094)"
+    },
+    {
+      "id": "ex_S_E_1552_1576",
+      "side": "E",
+      "d_range_m": [
+        1552,
+        1576
+      ],
+      "z_range_m": [
+        311.9,
+        336.0
+      ],
+      "length_m": 24,
+      "reason": "intersection",
+      "detail": "古亭老街 × 湖陵二路 (int_0098, d=1560); old-town low corner buildings",
+      "evidence_sids": [
+        "09016300011604121303577355H"
+      ]
+    },
+    {
+      "id": "ex_S_E_1669_1694",
+      "side": "E",
+      "d_range_m": [
+        1669,
+        1694
+      ],
+      "z_range_m": [
+        428.6,
+        453.7
+      ],
+      "length_m": 25,
+      "reason": "intersection",
+      "detail": "古亭老街 × 湖陵二路 (int_0105, d=1679)"
+    },
+    {
+      "id": "ex_S_E_1873_1911",
+      "side": "E",
+      "d_range_m": [
+        1873,
+        1911
+      ],
+      "z_range_m": [
+        631.7,
+        669.6
+      ],
+      "length_m": 38,
+      "reason": "intersection",
+      "detail": "鱼新一路 × 湖陵二路 (int_0115, d=1897)"
+    },
+    {
+      "id": "ex_S_E_2116_2163",
+      "side": "E",
+      "d_range_m": [
+        2116,
+        2163
+      ],
+      "z_range_m": [
+        874.1,
+        920.5
+      ],
+      "length_m": 47,
+      "reason": "intersection",
+      "detail": "鱼新二路 × 湖陵二路 (int_0125, d=2140)"
+    },
+    {
+      "id": "ex_N_W_0_409",
+      "side": "W",
+      "d_range_m": [
+        0,
+        409
+      ],
+      "z_range_m": [
+        -1233.7,
+        -830.3
+      ],
+      "length_m": 409,
+      "reason": "true green belt/low-density",
+      "detail": "North segment west side: tree belts, residential compounds set back 35–70m; no street wall",
+      "evidence_sids": [
+        "0901630012210706175651553HM",
+        "0901630012210706175640289HM",
+        "0901630012210706175633541HM"
+      ]
+    },
+    {
+      "id": "ex_N_W_426_597",
+      "side": "W",
+      "d_range_m": [
+        426,
+        597
+      ],
+      "z_range_m": [
+        -813.7,
+        -641.3
+      ],
+      "length_m": 171,
+      "reason": "green belt + intersection + forecourt",
+      "detail": "Tree belt, 北环路 intersection (487–543), junction forecourt; no street wall (2021-07 pano 5252476HM)",
+      "evidence_sids": [
+        "0901630012210706175252476HM"
+      ]
+    },
+    {
+      "id": "ex_rd0028_W",
+      "side": "W",
+      "d_range_m": [
+        910,
+        982
+      ],
+      "z_range_m": [
+        -326.6,
+        -255.2
+      ],
+      "length_m": 72,
+      "reason": "intersection",
+      "detail": "建设路/rd_0028 crossing at d=948 (edges 910–924/972–982 are corner forecourt)"
+    },
+    {
+      "id": "ex_C_W_1131_1215",
+      "side": "W",
+      "d_range_m": [
+        1131,
+        1215
+      ],
+      "z_range_m": [
+        -106.8,
+        -31.6
+      ],
+      "length_m": 84,
+      "reason": "plaza/park edge + residential compound",
+      "detail": "West side of 孝贤广场: park/hedge/guard kiosk/trees and compound wall; no street wall (panos 5427527HM/5347476HM); small shops north of d~1130 are covered by OSM bld_00688/00740/00758",
+      "evidence_sids": [
+        "0901630012210706175427527HM",
+        "0901630012210706175347476HM"
+      ]
+    },
+    {
+      "id": "ex_C_W_1258_1291",
+      "side": "W",
+      "d_range_m": [
+        1258,
+        1291
+      ],
+      "z_range_m": [
+        20.2,
+        52.4
+      ],
+      "length_m": 33,
+      "reason": "plaza/park edge + compound wall/gatehouse",
+      "detail": "孝贤广场 south-west edge: hedge/trees, streetlight, compound wall; no street wall (panos 5419525HM/5353774HM)",
+      "evidence_sids": [
+        "0901630012210706175419525HM",
+        "0901630012210706175353774HM"
+      ]
+    },
+    {
+      "id": "ex_B_W_1337_1553",
+      "side": "W",
+      "d_range_m": [
+        1337,
+        1553
+      ],
+      "z_range_m": [
+        98.2,
+        312.9
+      ],
+      "length_m": 216,
+      "reason": "intersection + river/bridge + 2016 construction",
+      "detail": "西支河北路 int (1367), river/bridge (1417–1467), 西支河南路 int (1512), 2016 blue construction hoarding/dirt lots across approach (2016 panos 1402/1506)",
+      "evidence_sids": [
+        "09016300011603291118029895H",
+        "09016300011603291118210805H"
+      ]
+    },
+    {
+      "id": "ex_S_W_1566_1585",
+      "side": "W",
+      "d_range_m": [
+        1566,
+        1585
+      ],
+      "z_range_m": [
+        325.5,
+        344.8
+      ],
+      "length_m": 19,
+      "reason": "intersection",
+      "detail": "古亭老街 junction (int_0098 d=1560) edge; 1–2F old-town corner"
+    },
+    {
+      "id": "ex_S_W_1856_1921",
+      "side": "W",
+      "d_range_m": [
+        1856,
+        1921
+      ],
+      "z_range_m": [
+        614.7,
+        678.5
+      ],
+      "length_m": 65,
+      "reason": "intersection-adjacent + intersection",
+      "detail": "鱼新一路 × 湖陵二路 (int_0115 d=1897); 1856–1873 is only 17m corner bay, rejected to keep strict intersection exclusion"
+    },
+    {
+      "id": "ex_S_W_2116_2157",
+      "side": "W",
+      "d_range_m": [
+        2116,
+        2157
+      ],
+      "z_range_m": [
+        874.1,
+        914.9
+      ],
+      "length_m": 41,
+      "reason": "intersection",
+      "detail": "鱼新二路 × 湖陵二路 (int_0125 d=2140)"
+    }
+  ],
+  "small_gaps_not_candidates": [
+    {
+      "side": "E",
+      "d_range_m": [
+        1776,
+        1790
+      ],
+      "length_m": 14,
+      "note": "narrow side lane/alley between shophouses; real wall continuous"
+    },
+    {
+      "side": "E",
+      "d_range_m": [
+        1801,
+        1811
+      ],
+      "length_m": 10,
+      "note": "narrow lane"
+    },
+    {
+      "side": "E",
+      "d_range_m": [
+        2242,
+        2252
+      ],
+      "length_m": 10,
+      "note": "narrow lane"
+    },
+    {
+      "side": "E",
+      "d_range_m": [
+        2289,
+        2301
+      ],
+      "length_m": 12,
+      "note": "narrow lane"
+    },
+    {
+      "side": "E",
+      "d_range_m": [
+        2312,
+        2332
+      ],
+      "length_m": 20,
+      "note": "small one-bay gap near south end (老年大学/建行 block); bld_02056 starts d 2328.6, safe envelope only ~16m — optional low-priority, not in main 5"
+    },
+    {
+      "side": "W",
+      "d_range_m": [
+        695,
+        706
+      ],
+      "length_m": 11,
+      "note": "narrow lane"
+    },
+    {
+      "side": "W",
+      "d_range_m": [
+        1307,
+        1320
+      ],
+      "length_m": 13,
+      "note": "plaza hedge/compound edge"
+    },
+    {
+      "side": "W",
+      "d_range_m": [
+        1776,
+        1790
+      ],
+      "length_m": 14,
+      "note": "narrow lane"
+    },
+    {
+      "side": "W",
+      "d_range_m": [
+        1817,
+        1832
+      ],
+      "length_m": 15,
+      "note": "behind existing deep building bld_01547 (28.8m from centerline); facade row is covered by adjacent footprints"
+    },
+    {
+      "side": "W",
+      "d_range_m": [
+        1856,
+        1873
+      ],
+      "length_m": 17,
+      "note": "corner bay north of 鱼新一路; rejected as intersection-adjacent"
+    },
+    {
+      "side": "W",
+      "d_range_m": [
+        2238,
+        2248
+      ],
+      "length_m": 10,
+      "note": "narrow lane"
+    },
+    {
+      "side": "W",
+      "d_range_m": [
+        2292,
+        2303
+      ],
+      "length_m": 11,
+      "note": "narrow lane"
+    }
+  ],
+  "forecourt_and_green_space": {
+    "by_segment": [
+      {
+        "segment": "N_北段 (d0–515, z -1233.7..-720.0)",
+        "east_side": {
+          "paving": "grey concrete/stone sidewalk along curb; 市民中心 front plaza gray granite/concrete pavers; red-grey permeable Dutch brick border strips at plaza/driveway edges; dirt/hoarding around d~430–470",
+          "green": "true green belt — mature broadleaf rows with whitewashed trunk bases (~1.2m), 1–2m trimmed hedge strips, lawn; NO street-wall infill"
+        },
+        "west_side": {
+          "paving": "grey concrete/stone sidewalk; blue corrugated construction hoarding + dirt apron around d~430–470; compound entrances concrete",
+          "green": "true green belt/tree rows + set-back residential compounds; NO street-wall infill"
+        }
+      },
+      {
+        "segment": "C_孝贤广场/孝贤大道段 (d515–1367, z -720.0..+128.3)",
+        "east_side": {
+          "paving": "孝贤广场 park/plaza: granite/stone plaza paving, park paths, pond edge, bus-shelter concrete aprons; red-grey permeable Dutch brick sidewalk strip along curb edge",
+          "green": "true green space — 孝贤广场 + lakeside park (blk_00066 73,044 m²; blk_00073 10,398 m²; pond wat_00005); d 543–1048 tree/hedge belt + set-back towers/mall forecourt; NO street-wall infill"
+        },
+        "west_side": {
+          "paving": "concrete-grid parking / hardened grey concrete apron in front of commercial blocks (佳客多/九龙家电 forecourt d~972–1159; POIs at +~55m); red-grey permeable Dutch brick sidewalk strips; concrete-grid parking in front of shops; residential compound walls & gatehouses along tree belt d 543–924",
+          "green": "true green belt/tree rows (blk_00035) + plaza edge hedge/park d 1131–1350; compound walls/gatehouses (卧龙小区 etc.); NO street-wall infill"
+        }
+      },
+      {
+        "segment": "B_西支河桥段 (d1367–1512, z +128.3..+271.9)",
+        "east_side": {
+          "paving": "plain cracked concrete/asphalt bridge deck; 2016 blue corrugated construction hoarding with white slogan panels at road edge; no sidewalk pavers; riverside park promenade yellow/green patterned paving on bank",
+          "green": "true green/water — 西支河 river + riverside park (blk_00073/00076); NO infill"
+        },
+        "west_side": {
+          "paving": "same bridge deck + 2016 construction dirt/blue hoarding; bridge fence plain concrete post-and-two-rail; park promenade",
+          "green": "true green/water — river bank/park; NO infill"
+        }
+      },
+      {
+        "segment": "S_南段 (d1512–2338.5, z +271.9..+1096.1)",
+        "east_side": {
+          "paving": "S1 d1512–1600 (z272–360): construction dirt/gravel shoulders + blue corrugated hoarding, old 1–2F frontage; S2 d1600–2140: hardened grey concrete shop aprons (门前硬化水泥坪) + concrete-grid informal parking in front of banks/malls + red-grey permeable Dutch brick rebuilt sidewalk strips; S3 d2140–2338: concrete-grid parking in front of banks/老年大学, grey concrete aprons",
+          "green": "no true green space (only street-tree pits/small planters); dense 2–6F street wall"
+        },
+        "west_side": {
+          "paving": "S1 d1512–1600: construction dirt/hoarding + old low houses; S2 d1600–2140: hardened grey concrete aprons + concrete-grid parking; red-grey permeable Dutch brick sidewalk strips at rebuilt junctions; S3 d2140–2338: concrete-grid parking (建行/农行/邮储) + residential compound walls & gatehouses at side alleys (天润家苑/老佳客多/广电小区)",
+          "green": "no true green space; dense 2–6F street wall + walled residential compounds behind"
+        }
+      }
+    ],
+    "true_green_spaces": [
+      {
+        "name": "孝贤广场",
+        "type": "civic park/plaza",
+        "side": "E",
+        "d_range_m": [
+          1120,
+          1350
+        ],
+        "blocks": [
+          "blk_00066",
+          "blk_00073"
+        ],
+        "landmark": "xiaoxian_square (carve 42m)",
+        "note": "granite plaza + park paths + lake/pond + hedges/trees; 3-bay red bus shelters with gray concrete aprons; no shophouse infill"
+      },
+      {
+        "name": "鱼台县人民政府大院",
+        "type": "government courtyard/lawn",
+        "side": "E",
+        "d_range_m": [
+          260,
+          460
+        ],
+        "landmark": "yutai_county_government (carve 34m, set back 82.7m)",
+        "note": "lawn, trees, flag, courtyard parking; no street-wall infill"
+      },
+      {
+        "name": "鱼台市民中心前绿地",
+        "type": "civic plaza/lawn",
+        "side": "E",
+        "d_range_m": [
+          0,
+          190
+        ],
+        "landmark": "yutai_civic_center (carve 34m, set back 105.7m)",
+        "note": "civic plaza, lawn, tree belt; no infill"
+      },
+      {
+        "name": "湖陵二路北段林带",
+        "type": "roadside green belt",
+        "side": "both",
+        "d_range_m": [
+          0,
+          515
+        ],
+        "blocks": [
+          "blk_00008",
+          "blk_00014"
+        ],
+        "note": "mature street tree rows + hedges, whitewashed trunks; true green space"
+      },
+      {
+        "name": "孝贤大道林带",
+        "type": "roadside green belt",
+        "side": "both",
+        "d_range_m": [
+          543,
+          924
+        ],
+        "blocks": [
+          "blk_00033",
+          "blk_00035"
+        ],
+        "note": "deep tree/hedge belt in front of set-back compounds; true green space"
+      },
+      {
+        "name": "西支河滨河绿地",
+        "type": "river park/water",
+        "side": "both",
+        "d_range_m": [
+          1387,
+          1500
+        ],
+        "water": "wat_00001",
+        "note": "river corridor, willow rows, park promenade; true green/water"
+      }
+    ]
+  },
+  "validation": {
+    "json_written_to": "/tmp/div4-streetview-corridor-spec-huling2.json",
+    "candidate_envelope_checks": "All 5 candidate footprint envelopes verified against 2,074 IR building footprints, 5 water polygons, 9 intersection exclusion zones and 5 landmark carve circles: 0 building intersections, 0 water intersections, 0 intersections <22m, 0 landmark carve overlaps.",
+    "timeline_violations": 0,
+    "streetview_freshness_rule": "sdata.TimeLine max inspected; north/central use 2021-07-05/06; south uses 2016-03-29/2016-04-12 sole capture (no newer epoch exists).",
+    "candidate_summary": {
+      "count": 5,
+      "by_side": {
+        "E": 2,
+        "W": 3
+      },
+      "total_length_m": 193.0,
+      "intervals_m": [
+        37.0,
+        62.0,
+        22.0,
+        46.0,
+        26.0
+      ],
+      "excluded_gap_intervals": 27,
+      "small_gaps_not_candidates": 12
+    }
+  }
+}

@@ -1,0 +1,2614 @@
+{
+  "schema_version": "1.0.0",
+  "title": "鱼台县城核心地标规格与实测坐标锚点",
+  "coordinate_system": "WGS-84 (EPSG:4326)",
+  "status": "calibrated_wave1",
+  "source_notes": "Wave-1 实测校准完成（2026-12-23）：坐标锚点经 config/region.toml AEQD 投影与 public/data/yutai-ir.json.gz landmarks[] 逐点核验；尺寸/立面/高程来自 OSM way 轮廓、Overture/IR 建筑记录与 src/landmarks/*.ts 3D 模块实测；街景核验严格遵循 AGENTS.md §2 最新的 Baidu Panorama 采集（2021-07-05/06 优先；仅西支河以南/鱼新一路商圈无 2021 补采处使用 2016-03/04）。",
+  "landmarks": [
+    {
+      "id": "xiaoxian_square",
+      "name": "孝贤广场",
+      "name_en": "Xiaoxian Square",
+      "category": "civic_square",
+      "geometry_module": "landmark.xiaoxian_square",
+      "priority": 1,
+      "anchor_wgs84": {
+        "lon": 116.64484,
+        "lat": 35.00568
+      },
+      "anchor_source": "config/region.toml [origin_wgs84] 孝贤广场中心（局部坐标原点）；与 1.14km 切片起点 (116.6448, 35.0059) 相距约 25m。",
+      "slice_waypoint_wgs84": {
+        "lon": 116.6448,
+        "lat": 35.0059
+      },
+      "osm_refs": [
+        "node/11135502093 (公交站 孝贤广场)",
+        "node/11135502082 (公交站 孝贤广场)"
+      ],
+      "suggested_height_m": 2.5,
+      "vertical_elements": [
+        {
+          "kind": "flagpole",
+          "height_m": 18.0
+        },
+        {
+          "kind": "sculpture",
+          "height_m": 4.5
+        }
+      ],
+      "tags": [
+        "open_plaza",
+        "civic",
+        "slice_start",
+        "origin"
+      ],
+      "model_notes": "开放硬质铺装广场 + 主题雕塑/旗杆 + 周边矮墙花坛；作为骑行起点与局部坐标原点，务必对齐 OSM 孝贤广场公交站与湖陵二路西侧边界。",
+      "local_planar_m": {
+        "x_east": 0.0,
+        "z_south": 0.0
+      },
+      "ir_record_match": {
+        "id": "xiaoxian_square",
+        "ir_position_local": [
+          0.0,
+          -0.0
+        ],
+        "owner_cell_id": "gc_c09_r09",
+        "cell_ids": [
+          "gc_c08_r09",
+          "gc_c09_r09",
+          "gc_c09_r10"
+        ],
+        "yaw_rad": 0.0,
+        "carve_radius_m": 42.0,
+        "height_m": 2.5,
+        "nearby_roads": [
+          {
+            "road_id": "rd_0003",
+            "name": "湖陵二路",
+            "road_class": "primary",
+            "profile_id": "arterial_4lane",
+            "width_m": 15.0,
+            "lanes": 4,
+            "bridge": false,
+            "distance_m": 11.7
+          },
+          {
+            "road_id": "rd_0077",
+            "name": null,
+            "road_class": "footway",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 113.5
+          },
+          {
+            "road_id": "rd_0078",
+            "name": null,
+            "road_class": "footway",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 122.3
+          },
+          {
+            "road_id": "rd_0080",
+            "name": null,
+            "road_class": "footway",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 122.3
+          },
+          {
+            "road_id": "rd_0054",
+            "name": "西支河北路",
+            "road_class": "tertiary",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 127.0
+          },
+          {
+            "road_id": "rd_0076",
+            "name": null,
+            "road_class": "footway",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 131.2
+          }
+        ]
+      },
+      "elevation_datum_m": {
+        "ground_m": 0.0,
+        "curb_m": 0.15,
+        "water_surface_m": -1.8,
+        "riverbed_m": -3.2,
+        "plaza_terrace_top_m": 0.36,
+        "plaza_terrace_layers_m": [
+          0.12,
+          0.24,
+          0.36
+        ],
+        "pavilion_octagonal_base_top_m": 2.0,
+        "pavilion_finial_top_m": 17.93,
+        "sculpture_top_m": 7.56,
+        "culture_wall_roof_ridge_m": 5.92,
+        "magnolia_lamp_top_m": 10.24,
+        "stone_marker_pillar_top_m": 4.75
+      },
+      "measured_dimensions": {
+        "footprint_width_m": 116.0,
+        "footprint_depth_m": 106.0,
+        "module_terrace_layers_m": [
+          [
+            116.0,
+            106.0
+          ],
+          [
+            112.0,
+            102.0
+          ],
+          [
+            108.0,
+            98.0
+          ]
+        ],
+        "module_world_bounds_local_m": {
+          "x_east": [
+            7.0,
+            113.0
+          ],
+          "z_south": [
+            -58.0,
+            58.0
+          ]
+        },
+        "module_offset_note": "content 容器东移 +60 m 并绕 Y 轴旋转 -90°；116 m（南北）× 106 m（东西）台地；world x 6.2–113.8 m（含台阶/入口）、z -58–+58 m",
+        "setback_from_road_centerline_m": 11.7,
+        "module_west_edge_to_road_centerline_m": 13.7,
+        "floor_count": 3,
+        "floor_count_note": "OSM way/1246109112 building:levels=3；3D 孝贤阁为重檐八角（2 层明檐）",
+        "podium_height_m": 0.36,
+        "total_architectural_height_m": 17.93,
+        "key_vertical_elements_m": {
+          "xiaoxian_pavilion_top": 17.93,
+          "xiaoxian_pavilion_above_plaza_top": 17.57,
+          "minziqian_bronze_statue_top": 7.56,
+          "magnolia_lamp_top": 10.24,
+          "culture_wall_corridor_top": 6.22,
+          "stone_marker_pillars_top": 4.75,
+          "pavilion_octagonal_radius": 11.35,
+          "pavilion_lower_eave_radius": 11.4,
+          "pavilion_upper_eave_radius": 7.4
+        },
+        "real_osm_references": {
+          "xiaoxian_pavilion_way": {
+            "osm_ref": "way/1246109112",
+            "name": "孝贤阁",
+            "building_levels": 3,
+            "area_m2": 1107.13,
+            "width_m": 34.53,
+            "depth_m": 33.37,
+            "centroid_local_m": {
+              "x_east": 375.28,
+              "z_south": -35.56
+            },
+            "centroid_wgs84": {
+              "lon": 116.6489513,
+              "lat": 35.0060004
+            },
+            "distance_from_anchor_m": 376.96,
+            "ir_building_match": {
+              "fid": "bld_00723",
+              "height_m": 11.7,
+              "floors": 4,
+              "area_m2": 1054.45,
+              "archetype": "old_town_house",
+              "facade_color": "#a9a297",
+              "roof_color": "#727163",
+              "facade_material": "painted_plaster",
+              "roof_type": "flat"
+            },
+            "note": "OSM/Overture 实测孝贤阁位于孝贤文化主题公园内（锚点以东约 377 m）；3D 模块将其学院化落位于广场东侧 world (68, 0)，属视觉主地标风格化处理。"
+          },
+          "xiaoxian_culture_park_way": {
+            "osm_ref": "way/760893714",
+            "name": "孝贤文化主题公园",
+            "area_m2": 140734.97,
+            "width_m": 551.3,
+            "depth_m": 330.25,
+            "centroid_local_m": {
+              "x_east": 247.08,
+              "z_south": -32.59
+            },
+            "centroid_wgs84": {
+              "lon": 116.6475468,
+              "lat": 35.0059737
+            }
+          },
+          "bus_stops_local_m": [
+            {
+              "osm_ref": "node/11135502093",
+              "name": "孝贤广场",
+              "x_east": -17.58,
+              "z_south": -25.26
+            },
+            {
+              "osm_ref": "node/11135502082",
+              "name": "孝贤广场",
+              "x_east": 17.56,
+              "z_south": 25.15
+            }
+          ]
+        },
+        "notes": "开放硬质铺装广场 116×106 m（三级台地抬升 0.36 m）；孝贤阁 world (68,0) 重檐八角攒尖，宝顶总高约 17.93 m；闵子骞青铜立像 world (38,0) 高约 7.56 m；文化景墙柱廊沿 z=±40 布置，高约 6.22 m；玉兰灯 12 盏高约 10.24 m。",
+        "key_object_positions_local_m": {
+          "minziqian_statue": {
+            "x_east": 38.0,
+            "z_south": 0.0
+          },
+          "xiaoxian_pavilion": {
+            "x_east": 68.0,
+            "z_south": 0.0
+          }
+        }
+      },
+      "facade_and_material_calibration": {
+        "primary_wall_material": "风化花岗岩条石/铺装 + 孝贤阁朱红木柱/青绿彩画 + 深炭灰琉璃瓦；周边黄杨绿篱与松柏",
+        "albedo_colors_hex": [
+          "#b6b0a0",
+          "#aca595",
+          "#bdb6a5",
+          "#b8ab93",
+          "#cfc9ba",
+          "#93352e",
+          "#6f2723",
+          "#c2a055",
+          "#2c3238",
+          "#2b3137",
+          "#d8b96a"
+        ],
+        "primary_facade_colors_hex": [
+          "#b6b0a0",
+          "#bdb6a5",
+          "#b8ab93"
+        ],
+        "roof_type": "重檐八角攒尖琉璃瓦（double-eave octagonal pyramidal glazed tile）",
+        "roof_color_hex": "#2c3238",
+        "roof_accent_hex": "#3a4148",
+        "observed_signage": [
+          "孝贤阁（黑漆金字匾额 #f4d47c）",
+          "孝行天下传千古 / 贤润湖陵泽万家（朱柱楹联）",
+          "闵子骞（青铜立像须弥座铭牌）",
+          "孝（背屏铜镜阴刻）",
+          "孝贤文化 / 芦衣顺母 / 孝感动天 / 孝德载物（文化景墙题字）"
+        ],
+        "source": "src/landmarks/xiaoxianPlaza.ts + OSM way/1246109112 (building:levels=3)"
+      },
+      "streetview_verification": {
+        "station_id": "0901630012210706175350648HM",
+        "capture_date": "20210706",
+        "capture_month": "202107",
+        "road_name": "孝贤大道",
+        "distance_m": 1.6,
+        "bearing_deg": 255.2,
+        "position_local": [
+          -1.59,
+          0.42
+        ],
+        "heading_deg": 175.78,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "stations": [
+          {
+            "station_id": "0901630012210706175350648HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "孝贤大道",
+            "distance_m": 1.6,
+            "bearing_deg": 255.2,
+            "position_local": [
+              -1.59,
+              0.42
+            ],
+            "heading_deg": 175.78,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603",
+              "202107"
+            ]
+          },
+          {
+            "station_id": "0901630012210706175419525HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "孝贤大道",
+            "distance_m": 8.2,
+            "bearing_deg": 36.0,
+            "position_local": [
+              4.85,
+              -6.67
+            ],
+            "heading_deg": 355.22,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603",
+              "202107"
+            ]
+          },
+          {
+            "station_id": "0901630012210706175417210HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "孝贤大道",
+            "distance_m": 20.3,
+            "bearing_deg": 160.4,
+            "position_local": [
+              6.8,
+              19.14
+            ],
+            "heading_deg": 355.45,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603",
+              "202107"
+            ]
+          }
+        ],
+        "freshness_note": "孝贤广场位于 2021-07-06 孝贤大道（孝贤大道南段/湖陵二路）街景覆盖内；最近站距锚点 1.6 m（capture_date=20210706）。按 AGENTS.md §2 使用 2021-07-06 最新采集，不采用 2016-04-12 旧数据。"
+      }
+    },
+    {
+      "id": "huling2_xizhi_bridge",
+      "name": "湖陵二路西支河主桥",
+      "name_en": "Huling 2nd Rd Xizhi River Bridge",
+      "category": "bridge",
+      "geometry_module": "landmark.huling2_xizhi_bridge",
+      "priority": 1,
+      "anchor_wgs84": {
+        "lon": 116.645,
+        "lat": 35.0039
+      },
+      "anchor_source": "任务给定实测点；OSM way/318121442（湖陵二路, highway=primary, bridge=yes）桥面范围 lat 35.003524–35.004271, lon ≈116.64498。",
+      "osm_refs": [
+        "way/318121442",
+        "way/1200050270",
+        "way/1200050271",
+        "way/1443214412",
+        "way/1443214413"
+      ],
+      "suggested_height_m": 0.0,
+      "span_m_approx": 84.0,
+      "bridge_deck_width_m": 15.0,
+      "tags": [
+        "bridge",
+        "xizhi_river",
+        "slice_midpoint",
+        "dual_carriageway"
+      ],
+      "model_notes": "湖陵二路双向桥面（含中央双黄线/护栏）+ 两侧人行道护栏 + 桥头路灯；桥下净空对应水面 -1.80m 与河床 -3.20m。",
+      "local_planar_m": {
+        "x_east": 14.61,
+        "z_south": 197.47
+      },
+      "ir_record_match": {
+        "id": "huling2_xizhi_bridge",
+        "ir_position_local": [
+          14.61,
+          197.47
+        ],
+        "owner_cell_id": "gc_c09_r10",
+        "cell_ids": [
+          "gc_c09_r10"
+        ],
+        "yaw_rad": 0.0249,
+        "carve_radius_m": 20.0,
+        "height_m": 1.5,
+        "nearby_roads": [
+          {
+            "road_id": "rd_0003",
+            "name": "湖陵二路",
+            "road_class": "primary",
+            "profile_id": "arterial_4lane",
+            "width_m": 15.0,
+            "lanes": 4,
+            "bridge": false,
+            "distance_m": 1.5
+          },
+          {
+            "road_id": "rd_0054",
+            "name": "西支河北路",
+            "road_class": "tertiary",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 69.5
+          },
+          {
+            "road_id": "rd_0055",
+            "name": "西支河南路",
+            "road_class": "unclassified",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 72.1
+          },
+          {
+            "road_id": "rd_0006",
+            "name": "古亭老街",
+            "road_class": "tertiary",
+            "profile_id": "old_town_commercial",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 121.9
+          },
+          {
+            "road_id": "rd_0007",
+            "name": "古亭老街",
+            "road_class": "tertiary",
+            "profile_id": "old_town_commercial",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 241.1
+          },
+          {
+            "road_id": "rd_0084",
+            "name": null,
+            "road_class": "footway",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": true,
+            "distance_m": 257.6
+          }
+        ]
+      },
+      "elevation_datum_m": {
+        "ground_m": 0.0,
+        "curb_m": 0.15,
+        "water_surface_m": -1.8,
+        "riverbed_m": -3.2,
+        "deck_peak_m": 1.5,
+        "deck_flat_peak_span_z_m": [
+          -21.6,
+          32.0
+        ],
+        "deck_rise_ramp_z_m": [
+          -52.0,
+          -21.6
+        ],
+        "deck_fall_ramp_z_m": [
+          32.0,
+          52.0
+        ],
+        "structural_deck_top_below_road_m": 0.06,
+        "sidewalk_top_above_road_m": 0.2,
+        "curb_top_above_road_m": 0.24,
+        "girder_depth_m": 1.0,
+        "girder_soffit_below_peak_road_m": 1.18,
+        "pier_cap_top_at_peak_m": 0.5,
+        "pier_column_bottom_m": -3.8,
+        "submerged_footing_bottom_m": -4.15,
+        "bridgehead_pylon_top_m": 8.24,
+        "bridge_lamp_top_above_deck_m": 7.62,
+        "river_width_at_bridge_m": 50.31,
+        "configured_river_width_m": 48.0,
+        "configured_bank_width_m": 4.0
+      },
+      "measured_dimensions": {
+        "footprint_width_m": 25.0,
+        "footprint_depth_m": 104.0,
+        "module_deck_total_width_m": 25.0,
+        "module_carriageway_width_m": 15.0,
+        "module_sidewalk_width_each_m": 4.86,
+        "module_balustrade_offset_m": 12.06,
+        "module_lamp_offset_m": 11.35,
+        "module_pylon_offset_m": 15.4,
+        "module_structural_length_m": 104.0,
+        "module_peak_flat_length_m": 53.6,
+        "osm_bridge_way_length_m": 82.9,
+        "osm_sidewalk_way_lengths_m": {
+          "way/1200050270": 125.1,
+          "way/1200050271": 127.6
+        },
+        "osm_approach_link_lengths_m": {
+          "way/1443214412": 17.4,
+          "way/1443214413": 20.6
+        },
+        "ir_river_crossing_span_at_x14_61_m": 50.31,
+        "setback_from_road_centerline_m": 1.51,
+        "module_x_shift_from_road_centerline_m": -1.51,
+        "floor_count": 0,
+        "podium_height_m": 0.0,
+        "total_architectural_height_m": 8.24,
+        "key_vertical_elements_m": {
+          "deck_peak": 1.5,
+          "bridgehead_pylon_top": 8.24,
+          "bridge_lamp_top_above_deck": 7.62,
+          "pier_cap_top_at_peak": 0.5,
+          "riverbed": -3.2,
+          "submerged_footing_bottom": -4.15
+        },
+        "structure": {
+          "piers_z_local_m": [
+            -13.0,
+            4.8,
+            22.0
+          ],
+          "pier_columns_total": 24,
+          "pier_column_radius_m": [
+            0.72,
+            0.78
+          ],
+          "pier_cap_size_m": [
+            24.6,
+            0.95,
+            5.0
+          ],
+          "bridgehead_pylons": {
+            "count": 4,
+            "x_offsets_m": [
+              -15.4,
+              15.4
+            ],
+            "z_local_m": [
+              -46.4,
+              46.4
+            ]
+          },
+          "boat_dock": {
+            "x_west_of_road_centerline_m": 26.5,
+            "z_local_m": -4.9,
+            "dock_length_m": 21.5,
+            "canopy_eave_height_above_water_m": 2.87,
+            "sightseeing_boats": 7
+          }
+        },
+        "osm_footprint_m": {
+          "bridge_way": "way/318121442",
+          "bridge_length_m": 82.9,
+          "bridge_lat_span": [
+            35.0035235,
+            35.0042706
+          ],
+          "sidewalk_ways": [
+            "way/1200050270",
+            "way/1200050271"
+          ],
+          "approach_ways": [
+            "way/1443214412",
+            "way/1443214413"
+          ],
+          "note": "OSM way/318121442 bridge=yes 为湖陵二路主桥面 82.9 m；模块覆盖 IR rd_0003 桥涵结构范围 z∈[-52,+52]（104 m，含两侧引坡与桥头）。"
+        },
+        "notes": "湖陵二路（arterial_4lane，车行道 15 m + 两侧 5 m 人行道）双向桥面；峰值 +1.50 m，跨河平坡段约 53.6 m，两侧各约 30 m 升余弦引坡。IR wat_00001 西支河在 x=14.61 处河面 z=177.02–227.34（50.31 m 宽），水面 -1.80 m、河床 -3.20 m。"
+      },
+      "facade_and_material_calibration": {
+        "primary_wall_material": "风化混凝土箱梁（#b8b6ae）+ 山东暖砂岩条石栏板/望柱/桥头石柱（#c6bda9/#c2bbac）+ 风化花岗岩路缘石（#9a9589）",
+        "albedo_colors_hex": [
+          "#c2bbac",
+          "#c6bda9",
+          "#9a9589",
+          "#b8b6ae",
+          "#b0ada4",
+          "#a19e95",
+          "#4a4c4f",
+          "#2f3438",
+          "#93352e"
+        ],
+        "primary_facade_colors_hex": [
+          "#c6bda9",
+          "#b8b6ae",
+          "#b0ada4"
+        ],
+        "roof_type": "flat bridge deck（沥青车行道 #4a4c4f + 石材人行道 + 石望柱栏板）",
+        "roof_color_hex": "#4a4c4f",
+        "observed_signage": [
+          "西支河大桥（桥头四座石柱牌匾 + 跨中箱梁侧壁桥名牌）",
+          "XIZHI RIVER BRIDGE（跨中桥名牌英文副标题）",
+          "西支河游船码头（桥西栈桥双坡膜顶棚双面门楣）",
+          "游船码头（售票亭小牌）"
+        ],
+        "source": "src/landmarks/xizhiRiverBridge.ts + IR wat_00001 (width_m=48.0, water_level_m=-1.8, riverbed_m=-3.2)"
+      },
+      "streetview_verification": {
+        "station_id": "09016300011603291301027595H",
+        "capture_date": "20160329",
+        "capture_month": "201603",
+        "road_name": "孝贤大道",
+        "distance_m": 2.4,
+        "bearing_deg": 69.7,
+        "position_local": [
+          16.88,
+          196.63
+        ],
+        "heading_deg": 354.13,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603"
+        ],
+        "stations": [
+          {
+            "station_id": "09016300011603291301027595H",
+            "capture_date": "20160329",
+            "capture_month": "201603",
+            "road_name": "孝贤大道",
+            "distance_m": 2.4,
+            "bearing_deg": 69.7,
+            "position_local": [
+              16.88,
+              196.63
+            ],
+            "heading_deg": 354.13,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603"
+            ]
+          },
+          {
+            "station_id": "09016300011603291118075995H",
+            "capture_date": "20160329",
+            "capture_month": "201603",
+            "road_name": "孝贤大道",
+            "distance_m": 2.6,
+            "bearing_deg": 331.5,
+            "position_local": [
+              13.39,
+              195.22
+            ],
+            "heading_deg": 175.35,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603"
+            ]
+          },
+          {
+            "station_id": "09016300011603291118090395H",
+            "capture_date": "20160329",
+            "capture_month": "201603",
+            "road_name": "孝贤大道",
+            "distance_m": 6.6,
+            "bearing_deg": 184.6,
+            "position_local": [
+              14.08,
+              204.03
+            ],
+            "heading_deg": 175.67,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603"
+            ]
+          }
+        ],
+        "northern_approach_2021": {
+          "station_id": "0901630012210706175359774HM",
+          "capture_date": "20210706",
+          "capture_month": "202107",
+          "road_name": "孝贤大道",
+          "distance_m": 95.7,
+          "bearing_deg": 355.0,
+          "position_local": [
+            6.23,
+            102.15
+          ],
+          "heading_deg": 174.91,
+          "mode": "day",
+          "provider": 9,
+          "all_timeline_dates": [
+            "201603",
+            "202107"
+          ]
+        },
+        "freshness_note": "桥址位于西支河河道上，2021-07 孝贤大道采集止于桥北约 95.7 m（z≈102.15，capture_date=20210706）；桥面最近可用街景为 2016-03-29（2.4 m，road_name=孝贤大道）。按 AGENTS.md §2，桥面采用 2016-03-29，并记录北侧引桥 2021-07-06 站用于新建段外立面/护栏校验。"
+      }
+    },
+    {
+      "id": "yutai_county_government",
+      "name": "鱼台县人民政府",
+      "name_en": "Yutai County People's Government",
+      "category": "government",
+      "geometry_module": "landmark.yutai_county_government",
+      "priority": 2,
+      "anchor_wgs84": {
+        "lon": 116.6451536,
+        "lat": 35.0135818
+      },
+      "anchor_source": "OSM way/1422876030 建筑中心（building=yes, name=鱼台县政府, office=government）；邻近 node/10976020784（鱼台县人民政府）35.0136047,116.6449902。",
+      "osm_refs": [
+        "way/1422876030",
+        "node/10976020784",
+        "node/11132279996",
+        "node/11133123227"
+      ],
+      "suggested_height_m": 18.0,
+      "tags": [
+        "government",
+        "civic_compound",
+        "lake_north"
+      ],
+      "model_notes": "对称公建主楼 + 围墙大院 + 门前广场；位于核心框北缘湖陵二路西侧，适合做 civic_compound 原型精修。",
+      "local_planar_m": {
+        "x_east": 28.62,
+        "z_south": -876.63
+      },
+      "ir_record_match": {
+        "id": "yutai_county_government",
+        "ir_position_local": [
+          28.62,
+          -876.63
+        ],
+        "owner_cell_id": "gc_c09_r06",
+        "cell_ids": [
+          "gc_c09_r06"
+        ],
+        "yaw_rad": 0.0,
+        "carve_radius_m": 34.0,
+        "height_m": 18.0,
+        "nearby_roads": [
+          {
+            "road_id": "rd_0031",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 29.1
+          },
+          {
+            "road_id": "rd_0034",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 92.6
+          },
+          {
+            "road_id": "rd_0033",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 99.7
+          },
+          {
+            "road_id": "rd_0035",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 99.7
+          },
+          {
+            "road_id": "rd_0032",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 4,
+            "bridge": false,
+            "distance_m": 100.7
+          },
+          {
+            "road_id": "rd_0003",
+            "name": "湖陵二路",
+            "road_class": "primary",
+            "profile_id": "arterial_4lane",
+            "width_m": 15.0,
+            "lanes": 4,
+            "bridge": false,
+            "distance_m": 107.2
+          }
+        ]
+      },
+      "elevation_datum_m": {
+        "ground_m": 0.0,
+        "curb_m": 0.15,
+        "water_surface_m": -1.8,
+        "riverbed_m": -3.2,
+        "compound_ground_slab_m": 0.12,
+        "podium_top_m": 9.12,
+        "main_eave_height_m": 23.62,
+        "main_parapet_top_m": 24.72,
+        "roof_equipment_top_m": 26.56,
+        "roof_red_sign_top_m": 28.3,
+        "wing_eave_top_m": 20.32,
+        "wing_parapet_top_m": 21.32,
+        "flagpole_pole_top_m": 24.29,
+        "flagpole_finial_top_m": 24.6,
+        "gate_pillar_globe_lamp_top_m": 7.08
+      },
+      "measured_dimensions": {
+        "footprint_width_m": 76.4,
+        "footprint_depth_m": 16.47,
+        "osm_footprint_m": {
+          "osm_ref": "way/1422876030",
+          "name": "鱼台县政府",
+          "name_en": "Yu-tai County Government",
+          "area_m2": 1240.15,
+          "oriented_width_m": 76.4,
+          "oriented_depth_m": 16.47,
+          "angle_deg": -2.9,
+          "bbox_width_m": 77.04,
+          "bbox_depth_m": 20.37,
+          "centroid_local_m": {
+            "x_east": 28.74,
+            "z_south": -876.53
+          },
+          "centroid_wgs84": {
+            "lon": 116.6451549,
+            "lat": 35.0135809
+          }
+        },
+        "module_main_building_m": {
+          "width_m": 88.0,
+          "depth_m": 22.0,
+          "note": "3D 主楼 88×22 m 较 OSM 实测 76.4×16.47 m 放大约 15%，以匹配地标视觉体量"
+        },
+        "module_compound_m": {
+          "fence_width_m": 132.0,
+          "fence_depth_m": 104.0,
+          "ground_slab_m": [
+            134.0,
+            106.0
+          ],
+          "south_gate_z_local_m": -822.63,
+          "main_building_z_local_m": -906.63
+        },
+        "setback_from_road_centerline_m": 29.1,
+        "osm_footprint_to_rd_0031_centerline_m": 16.6,
+        "setback_from_huling2_road_centerline_m": 107.2,
+        "floor_count": 6,
+        "floor_breakdown": {
+          "podium_floors": 2,
+          "upper_floors": 4,
+          "wings_floors": 5
+        },
+        "podium_height_m": 9.0,
+        "total_architectural_height_m": 28.3,
+        "eave_height_m": 23.62,
+        "key_vertical_elements_m": {
+          "main_eave": 23.62,
+          "main_parapet": 24.72,
+          "roof_equipment": 26.56,
+          "roof_red_sign_top": 28.3,
+          "wing_parapet": 21.32,
+          "flagpole_pole": 24.29,
+          "flagpole_finial": 24.6,
+          "gate_globe_lamp": 7.08
+        },
+        "notes": "OSM way/1422876030 实测主楼 76.4×16.47 m、面积 1240.15 m²，中心 (28.74,-876.53) 与地标锚点 (28.62,-876.63) 偏差仅 0.16 m；3D 模块主楼 88×22 m、6 层（裙楼 2 层 9.0 m + 上部 4 层 14.5 m），檐口 23.62 m、屋顶红色大字灯架顶约 28.3 m（源码注释约 26.8 m 为视觉总高近似）；两翼 21×27 m 5 层；院落围墙 132×104 m。"
+      },
+      "facade_and_material_calibration": {
+        "primary_wall_material": "暖灰花岗岩干挂石材（基座 #9c9381、上部 #aca28e、线脚 #c0b7a3/#908775、深灰花岗岩勒脚 #464b51）+ 深色玻璃窗格",
+        "albedo_colors_hex": [
+          "#e0ddd4",
+          "#9c9381",
+          "#aca28e",
+          "#c0b7a3",
+          "#908775",
+          "#b3a78f",
+          "#928a79",
+          "#5f6051",
+          "#c1271f",
+          "#a61f18"
+        ],
+        "primary_facade_colors_hex": [
+          "#9c9381",
+          "#aca28e",
+          "#e0ddd4"
+        ],
+        "roof_type": "flat roof with parapet + rooftop equipment + steel-framed red channel-letter sign",
+        "roof_color_hex": "#5f6051",
+        "observed_signage": [
+          "鱼台县人民政府（屋顶红色发光大字 #c1271f，约 30×3.35 m）",
+          "鱼台县人民政府（大门两侧石材门柱竖排名牌 #a61f18 on ivory）",
+          "值班室（门岗亭）",
+          "中华人民共和国国徽（主楼山花阁楼 + 门楼横梁中央）"
+        ],
+        "source": "src/landmarks/countyGovernment.ts + IR bld_00157 (#e0ddd4 / #5f6051, granite_stone, flat)"
+      },
+      "streetview_verification": {
+        "station_id": "0901630012210706175627603HM",
+        "capture_date": "20210706",
+        "capture_month": "202107",
+        "road_name": "湖陵二路",
+        "distance_m": 95.4,
+        "bearing_deg": 245.3,
+        "position_local": [
+          -58.06,
+          -836.75
+        ],
+        "heading_deg": 355.91,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "stations": [
+          {
+            "station_id": "0901630012210706175627603HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "湖陵二路",
+            "distance_m": 95.4,
+            "bearing_deg": 245.3,
+            "position_local": [
+              -58.06,
+              -836.75
+            ],
+            "heading_deg": 355.91,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603",
+              "202107"
+            ]
+          },
+          {
+            "station_id": "0901630012210706175633541HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "湖陵二路",
+            "distance_m": 102.4,
+            "bearing_deg": 294.6,
+            "position_local": [
+              -64.44,
+              -919.32
+            ],
+            "heading_deg": 354.0,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603",
+              "202107"
+            ]
+          },
+          {
+            "station_id": "0901630012210706175626150HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "湖陵二路",
+            "distance_m": 103.9,
+            "bearing_deg": 235.2,
+            "position_local": [
+              -56.7,
+              -817.32
+            ],
+            "heading_deg": 355.18,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201603",
+              "202107"
+            ]
+          }
+        ],
+        "freshness_note": "县政府位于湖陵二路北段 2021-07-06 街景覆盖内（湖陵二路在 z≈-919→-838 交叉口有 81 m 站距，最近站距锚点 95.4 m，capture_date=20210706）；按 AGENTS.md §2 使用 2021-07-06，不使用 2016-03-29 旧数据。"
+      }
+    },
+    {
+      "id": "yutai_civic_center",
+      "name": "鱼台市民中心",
+      "name_en": "Yutai Civic Center",
+      "category": "cultural_center",
+      "geometry_module": "landmark.yutai_civic_center",
+      "priority": 2,
+      "anchor_wgs84": {
+        "lon": 116.6451741,
+        "lat": 35.0160913
+      },
+      "anchor_source": "OSM way/1181907043 建筑中心（building=yes, name=鱼台市民中心）；Overture 同名建筑亦在数据中。",
+      "osm_refs": [
+        "way/1181907043"
+      ],
+      "suggested_height_m": 21.0,
+      "tags": [
+        "civic",
+        "cultural_center",
+        "lake_north",
+        "core_north_edge"
+      ],
+      "model_notes": "核心框北缘（max_lat=35.0168）附近的大型公建，建议做体量精修 + 玻璃/石材立面。",
+      "local_planar_m": {
+        "x_east": 30.49,
+        "z_south": -1155.04
+      },
+      "ir_record_match": {
+        "id": "yutai_civic_center",
+        "ir_position_local": [
+          30.49,
+          -1155.04
+        ],
+        "owner_cell_id": "gc_c09_r05",
+        "cell_ids": [
+          "gc_c09_r05"
+        ],
+        "yaw_rad": 0.0,
+        "carve_radius_m": 34.0,
+        "height_m": 21.0,
+        "nearby_roads": [
+          {
+            "road_id": "rd_0003",
+            "name": "湖陵二路",
+            "road_class": "primary",
+            "profile_id": "arterial_4lane",
+            "width_m": 15.0,
+            "lanes": 4,
+            "bridge": false,
+            "distance_m": 130.1
+          },
+          {
+            "road_id": "rd_0041",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 194.7
+          },
+          {
+            "road_id": "rd_0058",
+            "name": "西支河左路",
+            "road_class": "tertiary",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 225.1
+          },
+          {
+            "road_id": "rd_0040",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 225.2
+          },
+          {
+            "road_id": "rd_0034",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 264.6
+          },
+          {
+            "road_id": "rd_0038",
+            "name": null,
+            "road_class": "tertiary",
+            "profile_id": "secondary_branch",
+            "width_m": 7.0,
+            "lanes": 2,
+            "bridge": false,
+            "distance_m": 294.0
+          }
+        ]
+      },
+      "elevation_datum_m": {
+        "ground_m": 0.0,
+        "curb_m": 0.15,
+        "water_surface_m": -1.8,
+        "riverbed_m": -3.2,
+        "forecourt_slab_m": 0.12,
+        "plinth_top_m": 1.62,
+        "central_hall_eave_m": 20.62,
+        "central_roof_overhang_top_m": 21.82,
+        "skylight_cap_top_m": 24.31,
+        "main_sign_board_top_m": 24.64,
+        "wing_top_m": 15.12,
+        "wing_roof_overhang_top_m": 15.81,
+        "link_top_m": 10.82,
+        "forecourt_sculpture_top_m": 5.76
+      },
+      "measured_dimensions": {
+        "footprint_width_m": 98.0,
+        "footprint_depth_m": 40.0,
+        "module_three_part_layout_m": {
+          "west_wing_width": 26.0,
+          "link_width": 6.6,
+          "central_hall_width": 34.0,
+          "east_link_width": 6.6,
+          "east_wing_width": 26.0,
+          "central_hall_depth": 40.0,
+          "wing_depth": 34.0
+        },
+        "module_heights_m": {
+          "central_hall": 19.0,
+          "wing": 13.5,
+          "link": 9.2
+        },
+        "module_plinth_m": {
+          "width_m": 104.0,
+          "depth_m": 58.0,
+          "height_m": 1.42,
+          "top_m": 1.62
+        },
+        "module_forecourt_m": {
+          "width_m": 108.0,
+          "depth_m": 72.0
+        },
+        "module_roof_extras_m": {
+          "central_overhang_top": 21.82,
+          "skylight_cap_top": 24.31,
+          "main_sign_board_top": 24.64
+        },
+        "osm_footprint_m": {
+          "osm_ref": "way/1181907043",
+          "name": "鱼台市民中心",
+          "area_m2": 9373.52,
+          "oriented_width_m": 132.83,
+          "oriented_depth_m": 114.23,
+          "angle_deg": -4.9,
+          "bbox_width_m": 135.81,
+          "bbox_depth_m": 116.74,
+          "centroid_local_m": {
+            "x_east": 34.46,
+            "z_south": -1154.28
+          },
+          "centroid_wgs84": {
+            "lon": 116.6452176,
+            "lat": 35.0160845
+          },
+          "note": "OSM 轮廓 132.83×114.23 m（面积 9,373.52 m²）包含中央大厅、两翼、前广场及周边退界；Overture/IR bld_00018 面积 9,373.53 m²，完全一致。"
+        },
+        "ir_building_match": {
+          "fid": "bld_00018",
+          "area_m2": 9373.53,
+          "height_m": 21.0,
+          "floors": 6,
+          "archetype": "civic_compound",
+          "facade_color": "#b6ac9a",
+          "roof_color": "#b9b29c",
+          "facade_material": "granite_stone",
+          "roof_type": "flat"
+        },
+        "setback_from_road_centerline_m": 130.1,
+        "module_edge_to_huling2_centerline_m": 79.4,
+        "floor_count": 6,
+        "floor_breakdown": {
+          "central_floors": 4,
+          "wing_floors": 4,
+          "plinth_level": 1,
+          "ir_override_height_m": 21.0
+        },
+        "podium_height_m": 1.62,
+        "total_architectural_height_m": 24.64,
+        "key_vertical_elements_m": {
+          "central_eave": 20.62,
+          "central_roof_overhang": 21.82,
+          "skylight_cap": 24.31,
+          "main_sign_board_top": 24.64,
+          "wing_top": 15.12,
+          "wing_roof_overhang": 15.81,
+          "link_top": 10.82,
+          "xianxian_light_sculpture": 5.76
+        },
+        "real_osm_sub_anchors": [
+          {
+            "osm_ref": "node/10976013080",
+            "name": "鱼台县博物馆",
+            "x_east": -9.81,
+            "z_south": -1171.06,
+            "wgs84": {
+              "lon": 116.6447325,
+              "lat": 35.0162357
+            }
+          },
+          {
+            "osm_ref": "node/10976012937",
+            "name": "鱼台县图书馆",
+            "x_east": 45.71,
+            "z_south": -1194.9,
+            "wgs84": {
+              "lon": 116.6453408,
+              "lat": 35.0164506
+            }
+          }
+        ],
+        "notes": "三段式公建：总宽 98 m（26+6.6+34+6.6+26），中央大厅 34×40 m、檐口 20.62 m、天窗/标识顶约 24.3–24.6 m；两翼 26×34 m、高 15.12 m（屋面挑檐 15.81 m）；连廊 6.6×16 m、高 10.82 m；台基 104×58 m、顶 1.62 m；前广场 108×72 m。"
+      },
+      "facade_and_material_calibration": {
+        "primary_wall_material": "暖色洞石干挂板/竖向洞石肋（#a9987c/#b3a184/#c0ae90）+ 深蓝灰低反光玻璃幕墙（#3a4c57/#1d2b33/#111a21）+ 深铜竖梃/檐口（#86724f/#2b2622）",
+        "albedo_colors_hex": [
+          "#b6ac9a",
+          "#a9987c",
+          "#b3a184",
+          "#c0ae90",
+          "#938b7b",
+          "#3a4c57",
+          "#1d2b33",
+          "#111a21",
+          "#86724f",
+          "#2b2622",
+          "#35505e"
+        ],
+        "primary_facade_colors_hex": [
+          "#a9987c",
+          "#b3a184",
+          "#3a4c57"
+        ],
+        "roof_type": "flat roof with dark bronze overhang + central glass skylight",
+        "roof_color_hex": "#b9b29c",
+        "observed_signage": [
+          "鱼台市民中心（屋顶 27.2×2.6 m 主标识 + 南入口雨棚标识）",
+          "博物馆（西翼标识）",
+          "图书馆（东翼标识）",
+          "孝贤之光（前广场文化雕塑铭牌）"
+        ],
+        "source": "src/landmarks/civicCenter.ts + IR bld_00018 (#b6ac9a/#b9b29c, granite_stone, flat)"
+      },
+      "streetview_verification": {
+        "station_id": "0901630012210706175649928HM",
+        "capture_date": "20210706",
+        "capture_month": "202107",
+        "road_name": "湖陵二路",
+        "distance_m": 111.5,
+        "bearing_deg": 265.4,
+        "position_local": [
+          -80.61,
+          -1146.16
+        ],
+        "heading_deg": 355.75,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "202107"
+        ],
+        "stations": [
+          {
+            "station_id": "0901630012210706175649928HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "湖陵二路",
+            "distance_m": 111.5,
+            "bearing_deg": 265.4,
+            "position_local": [
+              -80.61,
+              -1146.16
+            ],
+            "heading_deg": 355.75,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "202107"
+            ]
+          },
+          {
+            "station_id": "0901630012210706175648600HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "湖陵二路",
+            "distance_m": 112.9,
+            "bearing_deg": 257.0,
+            "position_local": [
+              -79.53,
+              -1129.54
+            ],
+            "heading_deg": 356.21,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "202107"
+            ]
+          },
+          {
+            "station_id": "0901630012210706175651553HM",
+            "capture_date": "20210706",
+            "capture_month": "202107",
+            "road_name": "湖陵二路",
+            "distance_m": 113.3,
+            "bearing_deg": 276.1,
+            "position_local": [
+              -82.15,
+              -1167.12
+            ],
+            "heading_deg": 355.6,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "202107"
+            ]
+          }
+        ],
+        "freshness_note": "鱼台市民中心位于湖陵二路北段 2021-07-06 街景覆盖内；最近站距锚点 111.5 m（capture_date=20210706，road_name=湖陵二路）。按 AGENTS.md §2 使用 2021-07-06。"
+      }
+    },
+    {
+      "id": "renmin_plaza_feiyue_era",
+      "name": "人民商场 / 飞跃时代广场商圈",
+      "name_en": "Renmin Department Store / Feiyue Era Plaza",
+      "category": "commercial",
+      "geometry_module": "landmark.renmin_plaza_feiyue_era",
+      "priority": 1,
+      "anchor_wgs84": {
+        "lon": 116.6501,
+        "lat": 34.999
+      },
+      "anchor_source": "任务给定实测点（1.14km 切片终点 34.9990, 116.6501）；子锚点：OSM way/1181990765 飞跃时代广场建筑中心 34.9989091,116.6507582；公交站 人民商场 node/10976578836 (34.9994123,116.6483323) 与 node/11135502098 (34.9995108,116.6481514)。",
+      "slice_waypoint_wgs84": {
+        "lon": 116.6501,
+        "lat": 34.999
+      },
+      "osm_refs": [
+        "way/1181990765",
+        "node/10976578836",
+        "node/11135502098"
+      ],
+      "sub_anchors": [
+        {
+          "id": "feiyue_era_plaza_building",
+          "name": "飞跃时代广场",
+          "wgs84": {
+            "lon": 116.6507582,
+            "lat": 34.9989091
+          }
+        },
+        {
+          "id": "renmin_bus_stop_w",
+          "name": "人民商场公交站（西）",
+          "wgs84": {
+            "lon": 116.6483323,
+            "lat": 34.9994123
+          }
+        },
+        {
+          "id": "renmin_bus_stop_e",
+          "name": "人民商场公交站（东）",
+          "wgs84": {
+            "lon": 116.6481514,
+            "lat": 34.9995108
+          }
+        }
+      ],
+      "suggested_height_m": 24.0,
+      "tags": [
+        "commercial",
+        "mall",
+        "slice_end",
+        "bus_stop"
+      ],
+      "model_notes": "老城商业核心：飞跃时代广场大体量商场 + 人民商场沿街底商 + 公交站；作为 1.14km 切片终点，需与鱼新一路、湖陵一路路口对齐。",
+      "local_planar_m": {
+        "x_east": 480.18,
+        "z_south": 741.07
+      },
+      "ir_record_match": {
+        "id": "renmin_plaza_feiyue_era",
+        "ir_position_local": [
+          480.18,
+          741.07
+        ],
+        "owner_cell_id": "gc_c10_r12",
+        "cell_ids": [
+          "gc_c10_r12",
+          "gc_c11_r12"
+        ],
+        "yaw_rad": 0.0,
+        "carve_radius_m": 44.0,
+        "height_m": 24.0,
+        "nearby_roads": [
+          {
+            "road_id": "rd_0137",
+            "name": null,
+            "road_class": "pedestrian",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 63.5
+          },
+          {
+            "road_id": "rd_0108",
+            "name": null,
+            "road_class": "pedestrian",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 64.9
+          },
+          {
+            "road_id": "rd_0133",
+            "name": null,
+            "road_class": "pedestrian",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 64.9
+          },
+          {
+            "road_id": "rd_0112",
+            "name": null,
+            "road_class": "pedestrian",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 65.2
+          },
+          {
+            "road_id": "rd_0142",
+            "name": null,
+            "road_class": "pedestrian",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 65.2
+          },
+          {
+            "road_id": "rd_0167",
+            "name": null,
+            "road_class": "pedestrian",
+            "profile_id": "riverside_trail_alley",
+            "width_m": 5.0,
+            "lanes": null,
+            "bridge": false,
+            "distance_m": 118.9
+          }
+        ]
+      },
+      "elevation_datum_m": {
+        "ground_m": 0.0,
+        "curb_m": 0.15,
+        "water_surface_m": -1.8,
+        "riverbed_m": -3.2,
+        "plaza_slab_m": 0.12,
+        "ground_floor_height_m": 5.05,
+        "curtain_row_floor_height_m": 3.7,
+        "south_curtain_wall_top_m": 19.85,
+        "body_roof_top_m": 20.52,
+        "parapet_top_m": 20.97,
+        "roof_equipment_top_m": 22.92,
+        "roof_billboard_top_m": 25.9,
+        "curved_corner_led_screen_frame_top_m": 16.85,
+        "main_entrance_canopy_top_m": 3.49
+      },
+      "measured_dimensions": {
+        "footprint_width_m": 82.0,
+        "footprint_depth_m": 56.0,
+        "module_corner_radius_m": 18.0,
+        "module_body_height_m": 20.4,
+        "module_body_top_m": 20.52,
+        "module_parapet_top_m": 20.97,
+        "module_roof_equipment_top_m": 22.92,
+        "module_roof_sign_top_m": 25.9,
+        "module_plaza_slab_m": [
+          104.0,
+          74.0
+        ],
+        "module_roof_billboards_m": [
+          {
+            "text": "飞跃时代广场",
+            "width_m": 23.0,
+            "height_m": 3.25,
+            "center_y_m": 24.1
+          },
+          {
+            "text": "人民商场",
+            "width_m": 17.5,
+            "height_m": 3.25,
+            "center_y_m": 24.15
+          },
+          {
+            "text": "飞跃时代广场",
+            "width_m": 17.0,
+            "height_m": 3.15,
+            "center_y_m": 24.05
+          }
+        ],
+        "osm_footprint_m": {
+          "osm_ref": "way/1181990765",
+          "name": "飞跃时代广场",
+          "area_m2": 68967.47,
+          "bbox_width_m": 390.92,
+          "bbox_depth_m": 208.33,
+          "oriented_width_m": 180.12,
+          "oriented_depth_m": 402.22,
+          "centroid_local_m": {
+            "x_east": 540.6,
+            "z_south": 752.7
+          },
+          "centroid_wgs84": {
+            "lon": 116.6507618,
+            "lat": 34.9988951
+          },
+          "note": "OSM way/1181990765 轮廓覆盖整片商业地块/裙房外扩范围（bbox 390.9×208.3 m，面积 68,967.47 m²），显著大于 3D 模块主体。"
+        },
+        "ir_building_match": {
+          "fid": "bld_01708",
+          "overture_source_id": "overture/7d7ca7ba-daeb-430d-842c-6ef65b4e23ab",
+          "area_m2": 31260.84,
+          "centroid_local": [
+            509.29,
+            755.53
+          ],
+          "height_m": 24.0,
+          "floors": 6,
+          "archetype": "commercial_mall",
+          "usage": "commercial",
+          "roof_type": "flat",
+          "facade_material": "glass_curtain_wall",
+          "facade_color": "#d6c9b5",
+          "roof_color": "#8e8880"
+        },
+        "setback_from_road_centerline_m": 120.0,
+        "setback_from_yuxin1_road_centerline_m": 120.0,
+        "module_edge_to_nearest_pedestrian_path_m": 20.1,
+        "floor_count": 6,
+        "podium_floors": 5,
+        "floor_breakdown": "5 层商业裙房（1F 层高 5.05 m + 2–5F 每层 3.7 m，南/东幕墙 14.8 m）；6F 时代影城标识；IR bld_01708 floors=6、height=24.0 m",
+        "podium_height_m": 20.4,
+        "total_architectural_height_m": 25.9,
+        "key_vertical_elements_m": {
+          "body_top": 20.52,
+          "parapet": 20.97,
+          "roof_equipment": 22.92,
+          "roof_billboard_top": 25.9,
+          "curved_corner_led_screen_frame_top": 16.85,
+          "south_curtain_wall_top": 19.85,
+          "main_entrance_canopy_top": 3.49
+        },
+        "sub_anchors_local_m": [
+          {
+            "id": "feiyue_era_plaza_building",
+            "name": "飞跃时代广场 OSM 中心",
+            "x_east": 540.27,
+            "z_south": 751.15
+          },
+          {
+            "id": "renmin_bus_stop_w",
+            "name": "人民商场公交站（西）",
+            "x_east": 318.81,
+            "z_south": 695.34
+          },
+          {
+            "id": "renmin_bus_stop_e",
+            "name": "人民商场公交站（东）",
+            "x_east": 302.29,
+            "z_south": 684.41
+          }
+        ],
+        "notes": "老城商业核心：3D 模块主体 82×56 m（东南 R=18 m 弧形转角，朝向湖陵一路/鱼新一路路口），高 20.4 m（屋面 20.52 m、女儿墙 20.97 m），屋顶三组红底金字发光字灯架顶约 25.9 m（源码注释约 24.5 m 视觉总高）；OSM 整片商圈轮廓 68,967.47 m²，IR/Overture bld_01708 31,260.84 m²、高 24.0 m、6 层。"
+      },
+      "facade_and_material_calibration": {
+        "primary_wall_material": "铝塑板幕墙（#cfc8bb/#c1b9a8）+ 南/东通高玻璃幕墙（#9cc2da/#1c3d54）+ 香槟金层间线/竖鳍（#c9a766）+ 深红招牌底板（#981b1d/#7a1418）",
+        "albedo_colors_hex": [
+          "#d6c9b5",
+          "#cfc8bb",
+          "#c1b9a8",
+          "#8a4a34",
+          "#23292f",
+          "#c9a766",
+          "#9cc2da",
+          "#1c3d54",
+          "#981b1d",
+          "#7a1418",
+          "#c9a556"
+        ],
+        "primary_facade_colors_hex": [
+          "#cfc8bb",
+          "#c1b9a8",
+          "#d6c9b5"
+        ],
+        "roof_type": "flat roof with parapet, rooftop equipment, and 3 steel-framed roof billboards",
+        "roof_color_hex": "#8e8880",
+        "observed_signage": [
+          "飞跃时代广场 / FEIYUE TIMES PLAZA（屋顶双面发光字 + 转角雨棚 + 广场入口标识塔）",
+          "人民商场 / RENMIN DEPARTMENT STORE（屋顶发光字 + 东立面竖向巨幅灯箱）",
+          "周大福 / 瑞幸咖啡 / 肯德基 / 屈臣氏 / 时代影城 / 小米之家 / 华为体验店 / 李宁运动 / 中国黄金 / 美食广场（一层 11 间品牌灯箱门面）",
+          "非机动车停放区（东侧/南侧停车带导视）"
+        ],
+        "source": "src/landmarks/feiyueCommercialHub.ts + IR bld_01708 (#d6c9b5 / #8e8880, glass_curtain_wall, flat) + OSM way/1181990765 (shop=mall)"
+      },
+      "streetview_verification": {
+        "station_id": "09016300011604121422400485H",
+        "capture_date": "20160412",
+        "capture_month": "201604",
+        "road_name": "",
+        "distance_m": 112.8,
+        "bearing_deg": 98.8,
+        "position_local": [
+          591.64,
+          758.27
+        ],
+        "heading_deg": 193.16,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201604"
+        ],
+        "stations": [
+          {
+            "station_id": "09016300011604121422400485H",
+            "capture_date": "20160412",
+            "capture_month": "201604",
+            "road_name": "",
+            "distance_m": 112.8,
+            "bearing_deg": 98.8,
+            "position_local": [
+              591.64,
+              758.27
+            ],
+            "heading_deg": 193.16,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201604"
+            ]
+          },
+          {
+            "station_id": "09016300011604121422373665H",
+            "capture_date": "20160412",
+            "capture_month": "201604",
+            "road_name": "",
+            "distance_m": 113.0,
+            "bearing_deg": 93.8,
+            "position_local": [
+              592.88,
+              748.6
+            ],
+            "heading_deg": 177.38,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201604"
+            ]
+          },
+          {
+            "station_id": "09016300011604121422355355H",
+            "capture_date": "20160412",
+            "capture_month": "201604",
+            "road_name": "",
+            "distance_m": 113.0,
+            "bearing_deg": 88.7,
+            "position_local": [
+              593.2,
+              738.59
+            ],
+            "heading_deg": 183.82,
+            "mode": "day",
+            "provider": 9,
+            "all_timeline_dates": [
+              "201604"
+            ]
+          }
+        ],
+        "nearest_2021_station": {
+          "station_id": "0901630012210706175359774HM",
+          "capture_date": "20210706",
+          "capture_month": "202107",
+          "road_name": "孝贤大道",
+          "distance_m": 795.5,
+          "bearing_deg": 323.4,
+          "position_local": [
+            6.23,
+            102.15
+          ],
+          "heading_deg": 174.91,
+          "mode": "day",
+          "provider": 9,
+          "all_timeline_dates": [
+            "201603",
+            "202107"
+          ]
+        },
+        "freshness_note": "人民商场 / 飞跃时代广场位于西支河以南的鱼新一路商圈；该区域无 2021-07 补采，最近 2021 站位于 795.5 m 外的孝贤大道（capture_date=20210706）。按 AGENTS.md §2，该商圈使用最新可用本地采集 2016-04-12（最近站 112.8 m，位于商圈东侧，pose heading 193.16° 面向建筑西侧）。"
+      }
+    }
+  ],
+  "calibrated_at": "2026-12-23",
+  "coordinate_reference": {
+    "origin_wgs84": {
+      "lon": 116.64484,
+      "lat": 35.00568,
+      "name": "孝贤广场中心"
+    },
+    "projection": "AEQD (pyproj +proj=aeqd +lat_0=35.00568 +lon_0=116.64484 +datum=WGS84 +units=m)",
+    "axes": {
+      "x": "east (+X)",
+      "y": "up (+Y)",
+      "z": "south (+Z; north = -Z)"
+    },
+    "elevation_datum_m": {
+      "ground_m": 0.0,
+      "curb_m": 0.15,
+      "water_surface_m": -1.8,
+      "riverbed_m": -3.2
+    },
+    "grid_step_m": 250
+  },
+  "freshness_policy": {
+    "source": "Baidu Panorama mapsv0.bdimg.com qt=qsdata+sdata; latest_yutai_stations.json (2638 latest-per-spot core stations)",
+    "newest_citywide_capture": "2021-07-05 / 2021-07-06",
+    "rule": "Use 2021-07-05/06 wherever it exists (观鱼大街/建设路/孝贤大道+湖陵二路 spine/湖凌三路). Use 2016-03-29 / 2016-04-12 only south of 西支河 or on 鱼新一路/人民商场商圈 where no 2021 capture exists."
+  },
+  "calibration_source_files": [
+    "config/region.toml",
+    "public/data/yutai-ir.json.gz",
+    "data/raw/osm_horizon.json",
+    "public/assets/facades/facade-manifest.json",
+    "/tmp/yutai-sv-freshness/latest_yutai_stations.json",
+    "tools/map-compiler/yutai_compiler/landmarks.py",
+    "tools/map-compiler/yutai_compiler/buildings.py",
+    "src/landmarks/index.ts",
+    "src/landmarks/xiaoxianPlaza.ts",
+    "src/landmarks/xizhiRiverBridge.ts",
+    "src/landmarks/countyGovernment.ts",
+    "src/landmarks/civicCenter.ts",
+    "src/landmarks/feiyueCommercialHub.ts"
+  ],
+  "secondary_reference_anchors": [
+    {
+      "id": "xizhi_bridge_guanyu",
+      "name": "观鱼大街西支河桥（北环路西支河桥）",
+      "category": "bridge",
+      "wgs84": {
+        "lon": 116.6493362,
+        "lat": 35.0123062
+      },
+      "local_planar_m": {
+        "x_east": 410.39,
+        "z_south": -735.12
+      },
+      "measured_height_m": 1.18,
+      "height_source": "IR roads/rd_0004 西支河桥 centerline_y 峰值 1.18 m；相邻北环路 rd_0001 桥面峰值 1.50 m",
+      "osm_refs": [
+        "way/318121447",
+        "way/1196046690",
+        "way/1203128819"
+      ],
+      "ir_refs": [
+        "roads/rd_0004",
+        "roads/rd_0001",
+        "intersections/int_0020",
+        "intersections/int_0021",
+        "intersections/int_0023",
+        "intersections/int_0024",
+        "water/wat_00001"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210705130710050HM",
+        "capture_date": "20210705",
+        "capture_month": "202107",
+        "road_name": "观鱼大街",
+        "distance_m": 10.8,
+        "bearing_deg": 62.0,
+        "position_local": [
+          419.91,
+          -740.19
+        ],
+        "heading_deg": 88.12,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201604",
+          "202107"
+        ],
+        "freshness_note": "北环路/观鱼大街位于 2021-07-05 街景覆盖内（最近站 10.8 m，road_name=观鱼大街），按 AGENTS.md §2 使用 2021-07-05。"
+      },
+      "measured_dimensions": {
+        "osm_bridge_length_m": 131.9,
+        "osm_way": "way/318121447",
+        "ir_road_ids": [
+          "rd_0004",
+          "rd_0001"
+        ],
+        "profile_id": "arterial_4lane",
+        "width_m": 15.0,
+        "deck_peak_m": {
+          "rd_0004": 1.18,
+          "rd_0001": 1.5
+        },
+        "river_crossing": "西支河 wat_00001（水面 -1.8 m / 河床 -3.2 m）"
+      },
+      "notes": "观鱼大街/北环路跨西支河主桥；OSM way/318121447 bridge=yes，长 131.9 m；IR rd_0004 中心线 x 344.6–476.2、z -739.5–-730.7，峰值高程 +1.18 m；北环路单幅 rd_0001 桥面峰值 +1.50 m。"
+    },
+    {
+      "id": "huling3_xizhi_bridge",
+      "name": "湖陵三路西支河桥",
+      "category": "bridge",
+      "wgs84": {
+        "lon": 116.6395454,
+        "lat": 35.0028566
+      },
+      "local_planar_m": {
+        "x_east": -483.32,
+        "z_south": 313.22
+      },
+      "measured_height_m": 0.58,
+      "height_source": "IR roads/rd_0002 湖陵三路 centerline_y 峰值 0.58 m（z≈293.8）",
+      "osm_refs": [
+        "way/318121446",
+        "way/1200050268",
+        "way/1290403829",
+        "way/1290403830"
+      ],
+      "ir_refs": [
+        "roads/rd_0002",
+        "intersections/int_0092",
+        "intersections/int_0095",
+        "water/wat_00001"
+      ],
+      "streetview_verification": {
+        "station_id": "09016300011603291234480445H",
+        "capture_date": "20160329",
+        "capture_month": "201603",
+        "road_name": "湖凌三路",
+        "distance_m": 4.6,
+        "bearing_deg": 324.4,
+        "position_local": [
+          -485.98,
+          309.5
+        ],
+        "heading_deg": 174.34,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603"
+        ],
+        "freshness_note": "桥址位于西支河以南；2021-07 湖凌三路覆盖止于 z≈+4.5（最近 2021 站 309.6 m），桥面最近可用街拍为 2016-03-29（4.6 m，road_name=湖凌三路）。按 AGENTS.md §2 使用 2016-03-29 并记录无 2021 本地覆盖。"
+      },
+      "measured_dimensions": {
+        "osm_bridge_length_m": 101.6,
+        "osm_way": "way/318121446",
+        "ir_road_ids": [
+          "rd_0002"
+        ],
+        "profile_id": "arterial_4lane",
+        "width_m": 15.0,
+        "deck_peak_m": 0.58
+      },
+      "notes": "湖陵三路跨西支河桥；OSM way/318121446 bridge=yes，长 101.6 m；IR rd_0002 中心线高程峰值 +0.58 m；南岸桥头接 int_0095（湖陵三路 × 芙蓉路）。"
+    },
+    {
+      "id": "yutai_bus_station",
+      "name": "鱼台汽车站",
+      "category": "transport",
+      "wgs84": {
+        "lon": 116.6302303,
+        "lat": 35.010199
+      },
+      "local_planar_m": {
+        "x_east": -1333.53,
+        "z_south": -501.44
+      },
+      "measured_height_m": 0.0,
+      "height_source": "ground-level bus terminal platform（OSM node/11132279995 highway=bus_stop, operator=济宁城际公交集团）；OSM/IR 无站房高度数据",
+      "osm_refs": [
+        "way/760893721",
+        "node/11132279995"
+      ],
+      "ir_refs": [],
+      "streetview_verification": {
+        "station_id": "0901630012210705175915451HM",
+        "capture_date": "20210705",
+        "capture_month": "202107",
+        "road_name": "观鱼大街",
+        "distance_m": 380.1,
+        "bearing_deg": 66.3,
+        "position_local": [
+          -985.53,
+          -654.24
+        ],
+        "heading_deg": 268.39,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "freshness_note": "鱼台汽车站位于观鱼大街 2021-07 覆盖西端以西（2021-07-05 最近站 380.1 m，road_name=观鱼大街）；站点本地最近站为 2016-04-12（338.2 m）。按 AGENTS.md §2 记录最新 2021-07-05 站并保留 2016-04-12 本地站备查。",
+        "secondary_station": {
+          "station_id": "09016300011604121318042015H",
+          "capture_date": "20160412",
+          "capture_month": "201604",
+          "road_name": "",
+          "distance_m": 338.2,
+          "bearing_deg": 94.7,
+          "position_local": [
+            -996.48,
+            -473.8
+          ],
+          "heading_deg": 264.73,
+          "mode": "day",
+          "provider": 9,
+          "all_timeline_dates": [
+            "201604"
+          ]
+        }
+      },
+      "measured_dimensions": {
+        "osm_terminal_campus_area_m2": 33201.17,
+        "osm_terminal_campus_width_m": 226.31,
+        "osm_terminal_campus_depth_m": 160.76,
+        "platform_node_local_m": {
+          "x_east": -1363.47,
+          "z_south": -507.51
+        }
+      },
+      "notes": "鱼台汽车站（济宁城际公交集团）：OSM way/760893721 amenity=bus_station 面积 33,201.17 m²、约 226×161 m；带候车亭 departures_board 与卫生间；位于核心框西缘外（horizon 环内）。"
+    },
+    {
+      "id": "yutai_hospital_south",
+      "name": "鱼台县总医院 南院区（原鱼台县人民医院）",
+      "category": "hospital",
+      "wgs84": {
+        "lon": 116.6499226,
+        "lat": 34.9960105
+      },
+      "local_planar_m": {
+        "x_east": 464.0,
+        "z_south": 1072.73
+      },
+      "measured_height_m": 17.7,
+      "height_source": "IR buildings/bld_02045、bld_01949、bld_02008（civic_compound / medical，5 层 17.7 m，granite_stone flat）为院区最高医疗建筑",
+      "osm_refs": [
+        "way/1181937040",
+        "node/11135502100",
+        "node/11135502075"
+      ],
+      "ir_refs": [
+        "blocks/blk_00106",
+        "buildings/bld_02045",
+        "buildings/bld_01949",
+        "buildings/bld_02008"
+      ],
+      "streetview_verification": {
+        "station_id": "09016300011603291237240945H",
+        "capture_date": "20160329",
+        "capture_month": "201603",
+        "road_name": "鱼新二路",
+        "distance_m": 198.8,
+        "bearing_deg": 357.0,
+        "position_local": [
+          453.58,
+          874.16
+        ],
+        "heading_deg": 88.97,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603"
+        ],
+        "freshness_note": "医院位于西支河以南（鱼新二路/湖陵一路南段）；无 2021 本地采集（最近 2021 站 1073.1 m 孝贤大道），最近可用 2016-03-29 站位于鱼新二路 198.8 m（距 blk_00106 块中心约 115.7 m）。按 AGENTS.md §2 使用 2016-03-29。"
+      },
+      "measured_dimensions": {
+        "osm_hospital_campus_area_m2": 38888.31,
+        "osm_campus_width_m": 215.77,
+        "osm_campus_depth_m": 189.17,
+        "ir_block_area_m2": 87897.6,
+        "osm_ref": "way/1181937040",
+        "tallest_ir_building_fid": "bld_02045",
+        "tallest_ir_building_height_m": 17.7
+      },
+      "notes": "鱼台县总医院南院区（原鱼台县人民医院）：OSM way/1181937040 amenity=hospital 面积 38,888.31 m²（约 216×189 m）；IR blk_00106 面积 87,897.60 m²；院区最高医疗楼 5 层 17.7 m；OSM 公交站 县医院 node/11135502100 / 11135502075。"
+    },
+    {
+      "id": "yutai_first_primary_school",
+      "name": "鱼台县第一实验小学",
+      "category": "school",
+      "wgs84": {
+        "lon": 116.6376954,
+        "lat": 35.0005562
+      },
+      "local_planar_m": {
+        "x_east": -652.21,
+        "z_south": 568.41
+      },
+      "measured_height_m": 14.1,
+      "height_source": "IR buildings/bld_01426（civic_compound / education，4 层 14.1 m，granite_stone flat，blk_00096 主教学楼）",
+      "osm_refs": [
+        "way/1203864095"
+      ],
+      "ir_refs": [
+        "blocks/blk_00096",
+        "buildings/bld_01426"
+      ],
+      "streetview_verification": {
+        "station_id": "09016300011604121216193595H",
+        "capture_date": "20160412",
+        "capture_month": "201604",
+        "road_name": "鱼新一路",
+        "distance_m": 135.6,
+        "bearing_deg": 177.9,
+        "position_local": [
+          -647.13,
+          703.96
+        ],
+        "heading_deg": 84.41,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201604"
+        ],
+        "freshness_note": "学校位于西支河以南（鱼新一路北侧）；2021-07 湖凌三路覆盖止于 z≈+4.5（最近 2021 站 582.2 m），学校本地最近可用 2016-04-12 站位于鱼新一路 135.6 m。按 AGENTS.md §2 使用 2016-04-12。"
+      },
+      "measured_dimensions": {
+        "osm_campus_area_m2": 22941.88,
+        "osm_campus_width_m": 218.08,
+        "osm_campus_depth_m": 158.28,
+        "ir_block_area_m2": 77595.18,
+        "main_teaching_building_height_m": 14.1,
+        "main_teaching_building_fid": "bld_01426"
+      },
+      "notes": "鱼台县第一实验小学：OSM way/1203864095 amenity=school（grades 0-6，operator 鱼台县政府）面积 22,941.88 m²、约 218×158 m；IR blk_00096 教育用地 77,595.18 m²；主教学楼 4 层 14.1 m。"
+    },
+    {
+      "id": "yutai_second_experimental_middle_school",
+      "name": "鱼台县第二实验中学",
+      "category": "school",
+      "wgs84": {
+        "lon": 116.6471509,
+        "lat": 34.9967
+      },
+      "local_planar_m": {
+        "x_east": 210.97,
+        "z_south": 996.24
+      },
+      "measured_height_m": 17.7,
+      "height_source": "IR buildings/bld_01864（civic_compound / education，5 层 17.7 m，granite_stone flat，blk_00109 主教学楼）",
+      "osm_refs": [
+        "way/897790777"
+      ],
+      "ir_refs": [
+        "blocks/blk_00109",
+        "buildings/bld_01864"
+      ],
+      "streetview_verification": {
+        "station_id": "09016300011603291236506865H",
+        "capture_date": "20160329",
+        "capture_month": "201603",
+        "road_name": "鱼新二路",
+        "distance_m": 103.5,
+        "bearing_deg": 357.7,
+        "position_local": [
+          206.77,
+          892.78
+        ],
+        "heading_deg": 85.2,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603"
+        ],
+        "freshness_note": "学校位于西支河以南（鱼新二路以北）；无 2021 本地采集（最近 2021 站 917.2 m 孝贤大道），最近可用 2016-03-29 站位于鱼新二路 103.5 m。按 AGENTS.md §2 使用 2016-03-29。"
+      },
+      "measured_dimensions": {
+        "osm_campus_area_m2": 24431.02,
+        "osm_campus_width_m": 185.1,
+        "osm_campus_depth_m": 144.08,
+        "ir_block_area_m2": 48531.53,
+        "main_teaching_building_height_m": 17.7,
+        "main_teaching_building_fid": "bld_01864"
+      },
+      "notes": "OSM way/897790777 amenity=school 面积 24,431.02 m²、约 185×144 m，与 IR blk_00109 重合；另 OSM 在东北片区有同名滨湖中学 way/760893716（old_name=鱼台县滨湖中学），与本校区区分。"
+    },
+    {
+      "id": "xiaoxian_dasha",
+      "name": "孝贤大厦",
+      "category": "commercial",
+      "wgs84": {
+        "lon": 116.6373966,
+        "lat": 35.0106508
+      },
+      "local_planar_m": {
+        "x_east": -679.41,
+        "z_south": -551.49
+      },
+      "measured_height_m": 12.3,
+      "height_source": "IR buildings/bld_00325（commercial_mall，3 层 12.3 m，面积 7,366.17 m²，glass_curtain_wall flat）",
+      "osm_refs": [
+        "way/1182018901"
+      ],
+      "ir_refs": [
+        "buildings/bld_00325"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210705180448955HM",
+        "capture_date": "20210705",
+        "capture_month": "202107",
+        "road_name": "观鱼大街",
+        "distance_m": 112.4,
+        "bearing_deg": 1.2,
+        "position_local": [
+          -677.03,
+          -663.85
+        ],
+        "heading_deg": 87.07,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "freshness_note": "孝贤大厦位于观鱼大街北侧 2021-07-05 街景覆盖范围内（最近 2021 站 112.4 m，road_name=观鱼大街）；按 AGENTS.md §2 使用 2021-07-05，旧 2016-04-12 站 57.6 m 仅作对比。"
+      },
+      "measured_dimensions": {
+        "osm_building_area_m2": 7366.48,
+        "osm_width_m": 135.9,
+        "osm_depth_m": 54.21,
+        "ir_building_area_m2": 7366.17,
+        "ir_height_m": 12.3,
+        "ir_floors": 3,
+        "ir_facade_color": "#d6c9b5",
+        "ir_roof_color": "#6c7261",
+        "ir_facade_material": "glass_curtain_wall",
+        "ir_roof_type": "flat"
+      },
+      "notes": "孝贤大厦（OSM tourism=hotel / building=yes）；OSM way/1182018901 面积 7,366.48 m² 与 IR bld_00325 面积 7,366.17 m² 吻合；3 层 12.3 m 玻璃幕墙商业/酒店体量。"
+    },
+    {
+      "id": "xiaoxian_culture_park",
+      "name": "孝贤文化主题公园",
+      "category": "park",
+      "wgs84": {
+        "lon": 116.6475468,
+        "lat": 35.0059737
+      },
+      "local_planar_m": {
+        "x_east": 247.08,
+        "z_south": -32.59
+      },
+      "measured_height_m": 3.4,
+      "height_source": "IR buildings/bld_00823（riverside_pavilion，1 层 3.4 m，木构亭廊，blk_00066 内唯一建筑）",
+      "osm_refs": [
+        "way/760893714"
+      ],
+      "ir_refs": [
+        "blocks/blk_00066",
+        "blocks/blk_00050",
+        "blocks/blk_00051",
+        "blocks/blk_00053",
+        "blocks/blk_00055",
+        "blocks/blk_00060",
+        "buildings/bld_00823"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210706175419525HM",
+        "capture_date": "20210706",
+        "capture_month": "202107",
+        "road_name": "孝贤大道",
+        "distance_m": 243.6,
+        "bearing_deg": 263.9,
+        "position_local": [
+          4.85,
+          -6.67
+        ],
+        "heading_deg": 355.22,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "freshness_note": "公园位于孝贤大道东侧 2021-07-06 街景覆盖内（最近 2021 站 243.6 m，road_name=孝贤大道）；按 AGENTS.md §2 使用 2021-07-06。"
+      },
+      "measured_dimensions": {
+        "osm_park_area_m2": 140734.97,
+        "osm_park_width_m": 551.3,
+        "osm_park_depth_m": 330.25,
+        "ir_blk_00066_area_m2": 73044.45,
+        "ir_blk_00066_bounds_local_m": {
+          "x_east": [
+            -5.1,
+            351.7
+          ],
+          "z_south": [
+            -160.0,
+            122.7
+          ]
+        }
+      },
+      "notes": "孝贤文化主题公园（OSM way/760893714 leisure=park）总面积 140,734.97 m²、约 551×330 m；IR blk_00066 面积 73,044.45 m² 位于广场东侧；园内实景孝贤阁见 secondary_reference_anchors/xianxian_tower。"
+    },
+    {
+      "id": "xianxian_tower",
+      "name": "孝贤阁（孝贤文化主题公园实景建筑）",
+      "category": "cultural_landmark",
+      "wgs84": {
+        "lon": 116.6489512,
+        "lat": 35.0060005
+      },
+      "local_planar_m": {
+        "x_east": 375.28,
+        "z_south": -35.56
+      },
+      "measured_height_m": 11.7,
+      "height_source": "IR buildings/bld_00723（Overture 实测轮廓 4 层 11.7 m，面积 1,054.45 m²，painted_plaster flat）；OSM way/1246109112 building:levels=3；3D 模块重檐八角阁总高 17.93 m",
+      "osm_refs": [
+        "way/1246109112"
+      ],
+      "ir_refs": [
+        "blocks/blk_00064",
+        "buildings/bld_00723"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210705135707190HM",
+        "capture_date": "20210705",
+        "capture_month": "202107",
+        "road_name": "建设路",
+        "distance_m": 274.5,
+        "bearing_deg": 5.7,
+        "position_local": [
+          402.36,
+          -308.77
+        ],
+        "heading_deg": 87.17,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201604",
+          "202107"
+        ],
+        "freshness_note": "孝贤阁位于建设路 2021-07-05 街景覆盖范围附近（最近 2021 站 274.5 m，road_name=建设路）；按 AGENTS.md §2 使用 2021-07-05，本地最近旧站 2016-04-05 189.4 m 仅作对比。"
+      },
+      "measured_dimensions": {
+        "osm_building_area_m2": 1107.13,
+        "osm_width_m": 34.53,
+        "osm_depth_m": 33.37,
+        "osm_building_levels": 3,
+        "ir_building_match": {
+          "fid": "bld_00723",
+          "height_m": 11.7,
+          "floors": 4,
+          "area_m2": 1054.45,
+          "archetype": "old_town_house",
+          "facade_color": "#a9a297",
+          "roof_color": "#727163",
+          "facade_material": "painted_plaster",
+          "roof_type": "flat"
+        },
+        "module_landmark_pavilion_height_m": 17.93,
+        "distance_from_xiaoxian_square_anchor_m": 376.96
+      },
+      "notes": "OSM way/1246109112 building:levels=3 实测孝贤阁位于孝贤文化主题公园内（blk_00064，锚点以东约 377 m），IR/Overture bld_00723 轮廓面积 1,054.45 m²、4 层 11.7 m；3D 模块在孝贤广场东侧 world (68,0) 以重檐八角攒尖形式做近路学院落化落位（总高 17.93 m）。"
+    },
+    {
+      "id": "int_huling2_guanyu",
+      "name": "北环路 × 湖陵二路（观鱼大街 × 湖陵二路）",
+      "category": "intersection",
+      "wgs84": {
+        "lon": 116.6440925,
+        "lat": 35.0121701
+      },
+      "local_planar_m": {
+        "x_east": -68.23,
+        "z_south": -720.02
+      },
+      "measured_height_m": 0.0,
+      "height_source": "IR intersections/int_0026（signalized，degree=4，has_signal=True，elevation_m=0.0）",
+      "osm_refs": [],
+      "ir_refs": [
+        "intersections/int_0026",
+        "roads/rd_0001",
+        "roads/rd_0003"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210705175708971HM",
+        "capture_date": "20210705",
+        "capture_month": "202107",
+        "road_name": "观鱼大街",
+        "distance_m": 8.6,
+        "bearing_deg": 154.4,
+        "position_local": [
+          -64.52,
+          -712.27
+        ],
+        "heading_deg": 268.9,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "freshness_note": "北环路/观鱼大街 2021-07-05 街景覆盖内（最近站 8.6 m，road_name=观鱼大街）；按 AGENTS.md §2 使用 2021-07-05。"
+      },
+      "measured_dimensions": {
+        "kind": "signalized",
+        "degree": 4,
+        "has_signal": true,
+        "road_ids": [
+          "rd_0001",
+          "rd_0003"
+        ],
+        "elevation_m": 0.0
+      },
+      "notes": "IR 路网关键交叉口；无独立建筑高度，elevation_m=0.0（config/region.toml ground datum）。"
+    },
+    {
+      "id": "int_guanyu_huling3",
+      "name": "北环路 × 湖陵三路（观鱼大街 × 湖陵三路）",
+      "category": "intersection",
+      "wgs84": {
+        "lon": 116.6387354,
+        "lat": 35.0118424
+      },
+      "local_planar_m": {
+        "x_east": -557.2,
+        "z_south": -683.68
+      },
+      "measured_height_m": 0.0,
+      "height_source": "IR intersections/int_0028（signalized，degree=4，has_signal=True，elevation_m=0.0）",
+      "osm_refs": [],
+      "ir_refs": [
+        "intersections/int_0028",
+        "roads/rd_0001",
+        "roads/rd_0002"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210705175754702HM",
+        "capture_date": "20210705",
+        "capture_month": "202107",
+        "road_name": "观鱼大街",
+        "distance_m": 3.4,
+        "bearing_deg": 181.7,
+        "position_local": [
+          -557.3,
+          -680.31
+        ],
+        "heading_deg": 269.49,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "freshness_note": "北环路/观鱼大街 2021-07-05 街景覆盖内（最近站 3.4 m，road_name=观鱼大街）；按 AGENTS.md §2 使用 2021-07-05。"
+      },
+      "measured_dimensions": {
+        "kind": "signalized",
+        "degree": 4,
+        "has_signal": true,
+        "road_ids": [
+          "rd_0001",
+          "rd_0002"
+        ],
+        "elevation_m": 0.0
+      },
+      "notes": "IR 路网关键交叉口；无独立建筑高度，elevation_m=0.0（config/region.toml ground datum）。"
+    },
+    {
+      "id": "int_jianshe_wenchang",
+      "name": "建设路 × 文昌路",
+      "category": "intersection",
+      "wgs84": {
+        "lon": 116.6550248,
+        "lat": 35.0088267
+      },
+      "local_planar_m": {
+        "x_east": 929.65,
+        "z_south": -349.14
+      },
+      "measured_height_m": 0.0,
+      "height_source": "IR intersections/int_0053（junction，degree=3，has_signal=False，elevation_m=0.0）",
+      "osm_refs": [],
+      "ir_refs": [
+        "intersections/int_0053",
+        "roads/rd_0015",
+        "roads/rd_0017"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210706181836754HM",
+        "capture_date": "20210706",
+        "capture_month": "202107",
+        "road_name": "",
+        "distance_m": 8.0,
+        "bearing_deg": 187.6,
+        "position_local": [
+          928.59,
+          -341.24
+        ],
+        "heading_deg": 163.97,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201604",
+          "202107"
+        ],
+        "freshness_note": "建设路 2021-07-06 街景覆盖内（最近站 8.0 m，corridor=建设路，road_name 为空）；按 AGENTS.md §2 使用 2021-07-06。"
+      },
+      "measured_dimensions": {
+        "kind": "junction",
+        "degree": 3,
+        "has_signal": false,
+        "road_ids": [
+          "rd_0015",
+          "rd_0017"
+        ],
+        "elevation_m": 0.0
+      },
+      "notes": "IR 路网关键交叉口；无独立建筑高度，elevation_m=0.0（config/region.toml ground datum）。"
+    },
+    {
+      "id": "int_huling2_shuangyong",
+      "name": "湖陵二路 × 双拥路",
+      "category": "intersection",
+      "wgs84": {
+        "lon": 116.6445838,
+        "lat": 35.0071648
+      },
+      "local_planar_m": {
+        "x_east": -23.39,
+        "z_south": -164.72
+      },
+      "measured_height_m": 0.0,
+      "height_source": "IR intersections/int_0060（signalized，degree=3，has_signal=True，elevation_m=0.0）",
+      "osm_refs": [],
+      "ir_refs": [
+        "intersections/int_0060",
+        "roads/rd_0003",
+        "roads/rd_0013"
+      ],
+      "streetview_verification": {
+        "station_id": "0901630012210706175337991HM",
+        "capture_date": "20210706",
+        "capture_month": "202107",
+        "road_name": "孝贤大道",
+        "distance_m": 8.9,
+        "bearing_deg": 92.8,
+        "position_local": [
+          -14.49,
+          -164.29
+        ],
+        "heading_deg": 175.74,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603",
+          "202107"
+        ],
+        "freshness_note": "湖陵二路/孝贤大道 2021-07-06 街景覆盖内（最近站 8.9 m，road_name=孝贤大道）；按 AGENTS.md §2 使用 2021-07-06。"
+      },
+      "measured_dimensions": {
+        "kind": "signalized",
+        "degree": 3,
+        "has_signal": true,
+        "road_ids": [
+          "rd_0003",
+          "rd_0013"
+        ],
+        "elevation_m": 0.0
+      },
+      "notes": "IR 路网关键交叉口；无独立建筑高度，elevation_m=0.0（config/region.toml ground datum）。"
+    },
+    {
+      "id": "int_huling2_yuxin1",
+      "name": "湖陵二路 × 鱼新一路",
+      "category": "intersection",
+      "wgs84": {
+        "lon": 116.6453001,
+        "lat": 34.9997735
+      },
+      "local_planar_m": {
+        "x_east": 42.0,
+        "z_south": 655.27
+      },
+      "measured_height_m": 0.0,
+      "height_source": "IR intersections/int_0115（signalized，degree=4，has_signal=True，elevation_m=0.0）",
+      "osm_refs": [],
+      "ir_refs": [
+        "intersections/int_0115",
+        "roads/rd_0003",
+        "roads/rd_0009"
+      ],
+      "streetview_verification": {
+        "station_id": "09016300011603291119226785H",
+        "capture_date": "20160329",
+        "capture_month": "201603",
+        "road_name": "孝贤大道",
+        "distance_m": 2.5,
+        "bearing_deg": 125.5,
+        "position_local": [
+          44.03,
+          656.72
+        ],
+        "heading_deg": 174.75,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201603"
+        ],
+        "freshness_note": "路口位于西支河以南（鱼新一路商圈）；2021-07 孝贤大道采集止于 z≈+102.2（最近 2021 站 554.3 m），本地最近站为 2016-03-29（2.5 m，road_name=孝贤大道）。按 AGENTS.md §2 使用 2016-03-29。"
+      },
+      "measured_dimensions": {
+        "kind": "signalized",
+        "degree": 4,
+        "has_signal": true,
+        "road_ids": [
+          "rd_0003",
+          "rd_0009"
+        ],
+        "elevation_m": 0.0
+      },
+      "notes": "IR 路网关键交叉口；无独立建筑高度，elevation_m=0.0（config/region.toml ground datum）。"
+    },
+    {
+      "id": "int_huling1_yuxin1",
+      "name": "湖陵一路 × 鱼新一路",
+      "category": "intersection",
+      "wgs84": {
+        "lon": 116.6481923,
+        "lat": 34.9999781
+      },
+      "local_planar_m": {
+        "x_east": 306.03,
+        "z_south": 632.57
+      },
+      "measured_height_m": 0.0,
+      "height_source": "IR intersections/int_0114（signalized，degree=4，has_signal=True，elevation_m=0.0）",
+      "osm_refs": [],
+      "ir_refs": [
+        "intersections/int_0114",
+        "roads/rd_0008",
+        "roads/rd_0009"
+      ],
+      "streetview_verification": {
+        "station_id": "09016300011604121220550325H",
+        "capture_date": "20160412",
+        "capture_month": "201604",
+        "road_name": "鱼新一路",
+        "distance_m": 3.9,
+        "bearing_deg": 133.4,
+        "position_local": [
+          308.83,
+          635.22
+        ],
+        "heading_deg": 85.86,
+        "mode": "day",
+        "provider": 9,
+        "all_timeline_dates": [
+          "201604"
+        ],
+        "freshness_note": "路口位于西支河以南（鱼新一路商圈）；无 2021 本地采集（最近 2021 站 609.3 m 孝贤大道），最近可用 2016-04-12 站位于鱼新一路 3.9 m。按 AGENTS.md §2 使用 2016-04-12。"
+      },
+      "measured_dimensions": {
+        "kind": "signalized",
+        "degree": 4,
+        "has_signal": true,
+        "road_ids": [
+          "rd_0008",
+          "rd_0009"
+        ],
+        "elevation_m": 0.0
+      },
+      "notes": "IR 路网关键交叉口；无独立建筑高度，elevation_m=0.0（config/region.toml ground datum）。"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "yutai-sign-font-manifest/v1",
+  "family": "YutaiSign",
+  "file": "yutai-sign.woff2",
+  "url": "/assets/fonts/yutai-sign.woff2",
+  "format": "woff2",
+  "status": "ok",
+  "under65KB": true,
+  "maxBytes": 65000,
+  "charsetSize": 420,
+  "generatedAt": "2026-12-23T15:02:40Z",
+  "fallbackStack": [
+    "YutaiSign",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "STHeiti",
+    "Songti SC",
+    "Microsoft YaHei",
+    "sans-serif"
+  ],
+  "message": "Subset built with fonttools; safe to serve from public/assets/fonts/.",
+  "bytes": 63336,
+  "source": {
+    "id": "noto-sans-sc-bold",
+    "family": "Noto Sans SC Bold (思源黑体)",
+    "license": "SIL OFL 1.1",
+    "origin": "download"
+  },
+  "glyphCount": 421,
+  "faceIndex": 0
+}

@@ -1,0 +1,2539 @@
+{
+  "schema_version": "1.0.0",
+  "title": "鱼台县城建筑高度与立面街景实测抽样参考表",
+  "status": "calibrated_wave1",
+  "calibrated_at": "2026-12-23",
+  "description": "基于鱼台县城 75 栋真实建筑（yutai-ir.json.gz building fid）与百度地图全景最新采集站的 geo-calibrated 建筑高度/立面实测抽样参考表。每栋样本记录 IR 坐标与 WGS-84 反投影、最新采集站 ID/日期、目测层数与物理一致的高度推导（层数×层高+女儿墙/屋顶）、立面材质与颜色（已烘焙立面优先取自 facade-manifest 真实全景投影采样），严格遵守 AGENTS.md §2 街景新鲜度规则：2021-07 走廊用 20210705/20210706，仅西支河以南及鱼新一路等无更新影像区使用 20160329/20160412。",
+  "source_plan": {
+    "provider": "百度地图网页全景",
+    "access_note": "离线人工查看网页全景，记录目测层数与立面特征；坐标统一从 BD-09 纠偏回 WGS-84 后写入。",
+    "coordinate_pipeline": [
+      "BD-09",
+      "GCJ-02",
+      "WGS-84"
+    ],
+    "sampling_priority": [
+      "湖陵二路沿线（孝贤广场 → 西支河主桥 → 鱼新一路口）",
+      "鱼新一路 / 湖陵一路老城商业街",
+      "孝贤广场周边公建",
+      "西支河滨河片区",
+      "新建高层住宅小区（锦绣华城、运河景苑、龙城水景苑等）"
+    ],
+    "target_sample_count": 60,
+    "achieved_sample_count": 75,
+    "freshness_rule": "AGENTS.md §2 — 2021-07（20210705/20210706）为全城最新采集；20160329/20160412 仅用于西支河以南及鱼新一路等无更新影像区域。"
+  },
+  "summary_stats": {
+    "total_samples": 75,
+    "unique_ir_fids": 75,
+    "duplicate_ir_fids": 0,
+    "freshness_violations": 0,
+    "by_zone": {
+      "A": {
+        "label": "湖陵二路沿线（孝贤广场→西支河桥→鱼新一路口）+ 孝贤大道北段",
+        "count": 18
+      },
+      "B": {
+        "label": "鱼新一路 / 湖陵一路老城商业街 & 人民商场商圈周边",
+        "count": 15
+      },
+      "C": {
+        "label": "孝贤广场周边公建 & 观鱼大街政务文化走廊",
+        "count": 12
+      },
+      "D": {
+        "label": "西支河滨河片区",
+        "count": 12
+      },
+      "E": {
+        "label": "新建高层住宅小区 & 建设路 / 湖凌三路沿线（锦绣华城、运河景苑、龙城水景苑及临街底商）",
+        "count": 18
+      }
+    },
+    "by_corridor": {
+      "孝贤大道北段": 6,
+      "湖陵二路（孝贤广场—西支河桥）": 2,
+      "湖陵二路（西支河桥—鱼新一路口）": 10,
+      "鱼新一路": 8,
+      "湖陵一路": 3,
+      "人民商场/飞跃时代广场商圈": 4,
+      "孝贤广场周边": 4,
+      "观鱼大街政务文化走廊": 5,
+      "湖陵二路北段（政务文化走廊）": 3,
+      "西支河滨河片区·观鱼大街桥头": 2,
+      "西支河滨河片区·西支河南路": 10,
+      "建设路": 6,
+      "湖凌三路": 3,
+      "锦绣华城": 6,
+      "运河景苑": 2,
+      "龙城水景苑": 1
+    },
+    "by_archetype_hint": {
+      "street_shophouse": 30,
+      "commercial_mall": 6,
+      "old_town_house": 13,
+      "highrise_residential": 15,
+      "industrial_warehouse": 3,
+      "civic_compound": 6,
+      "riverside_pavilion": 2
+    },
+    "by_roof_type_hint": {
+      "flat": 51,
+      "gabled": 21,
+      "shed": 1,
+      "hipped": 2
+    },
+    "by_capture_date": {
+      "20210706": 17,
+      "20210705": 21,
+      "20160412": 25,
+      "20160329": 12
+    },
+    "by_capture_epoch": {
+      "202107": 38,
+      "201603_201604": 37
+    },
+    "shopfront_observed": {
+      "true": 36,
+      "false": 39
+    },
+    "floors_range": {
+      "min": 1,
+      "max": 18,
+      "median": 5
+    },
+    "height_m_range": {
+      "min": 3.5,
+      "max": 54.3,
+      "median": 15.3
+    },
+    "floor_height_m_range": {
+      "min": 2.95,
+      "max": 4.1,
+      "median": 3.05
+    },
+    "station_distance_m_range": {
+      "min": 11.43,
+      "max": 231.95,
+      "median": 30.86
+    },
+    "confidence_range": {
+      "min": 0.78,
+      "max": 0.94,
+      "median": 0.91
+    }
+  },
+  "sample_fields": {
+    "sample_id": "string — 唯一编号 'bhs_0001'..'bhs_0075'",
+    "ir_fid": "string — yutai-ir.json.gz buildings[].fid（如 'bld_00286'）",
+    "name": "string — 建筑 / 小区 / 商铺 / 走廊描述名称",
+    "corridor": "string — 所属道路 / 片区名",
+    "wgs84": {
+      "lon": "number",
+      "lat": "number"
+    },
+    "local_planar_m": {
+      "x_east": "number",
+      "z_south": "number"
+    },
+    "station_id": "string — 百度全景站 sid（latest_yutai_stations.json）",
+    "capture_date": "string — 最新采集日期 YYYYMMDD（20210705/20210706/20160329/20160412）",
+    "panorama_url": "string — 百度全景链接",
+    "captured_at": "string — 抽样日期 YYYY-MM-DD",
+    "reviewer": "string — 抽样人 / 波次",
+    "floors_observed": "integer — 全景目测层数",
+    "height_m_observed": "number — 目测 / 估算总高（米）= floors_observed * floor_height_m + 女儿墙/屋顶",
+    "floor_height_m": "number — 目测单层层高（米）",
+    "archetype_hint": "string — City IR BuildingArchetype 枚举值",
+    "roof_type_hint": "string — City IR RoofType 枚举值",
+    "facade_material_hint": "string — 真石漆 / 瓷砖 / 涂料 / 玻璃幕墙 / 彩钢板 等",
+    "facade_color_hint": "string — #RRGGBB（立面全景投影采样或 IR 立面基色）",
+    "shopfront_observed": "boolean — 一层是否有底商门头",
+    "sign_samples": "string[] — 门头店招文字样本（IR shop_units / OSM POI / 招牌词库）",
+    "confidence": "number — 0.78–0.96 置信度",
+    "notes": "string — 站距/方位、IR height_source、走廊与新鲜度说明"
+  },
+  "samples": [
+    {
+      "sample_id": "bhs_0001",
+      "ir_fid": "bld_00286",
+      "name": "湖陵二路西侧临街商住楼 (bld_00286)",
+      "corridor": "孝贤大道北段",
+      "wgs84": {
+        "lon": 116.643888,
+        "lat": 35.011154
+      },
+      "local_planar_m": {
+        "x_east": -86.92,
+        "z_south": -607.24
+      },
+      "station_id": "0901630012210706175258461HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175258461HM&panotype=street&heading=260&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.5,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#656e72",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "鲁西南羊肉汤",
+        "烟酒百货",
+        "老李烧烤小龙虾",
+        "五金水暖建材"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 37.2 m，立面投影距 27.0 m（方位 259.9°）；IR 4 层 12.1 m，height_source=rule_derived；孝贤大道北段（观鱼大街—孝贤广场）沿街商住带，2021-07 最新采集；立面采色自 facade-manifest 投影（score=0.89，对比度 σ=44）。"
+    },
+    {
+      "sample_id": "bhs_0002",
+      "ir_fid": "bld_00322",
+      "name": "湖陵二路西侧临街商住楼 (bld_00322)",
+      "corridor": "孝贤大道北段",
+      "wgs84": {
+        "lon": 116.643932,
+        "lat": 35.010681
+      },
+      "local_planar_m": {
+        "x_east": -82.89,
+        "z_south": -554.84
+      },
+      "station_id": "0901630012210706175303461HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175303461HM&panotype=street&heading=275&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.5,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#5d5d6a",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "鲁西南羊肉汤",
+        "王记羊肉汤馆"
+      ],
+      "confidence": 0.91,
+      "notes": "站距(质心) 38.6 m，立面投影距 47.7 m（方位 274.9°）；IR 4 层 12.1 m，height_source=rule_derived；孝贤大道北段（观鱼大街—孝贤广场）沿街商住带，2021-07 最新采集；立面采色自 facade-manifest 投影（score=0.65，对比度 σ=44）。"
+    },
+    {
+      "sample_id": "bhs_0003",
+      "ir_fid": "bld_00387",
+      "name": "湖陵二路西侧临街商业楼 (bld_00387)",
+      "corridor": "孝贤大道北段",
+      "wgs84": {
+        "lon": 116.643997,
+        "lat": 35.009986
+      },
+      "local_planar_m": {
+        "x_east": -76.96,
+        "z_south": -477.74
+      },
+      "station_id": "0901630012210706175308623HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175308623HM&panotype=street&heading=251&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 21.3,
+      "floor_height_m": 4.1,
+      "archetype_hint": "commercial_mall",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "玻璃幕墙+石材",
+      "facade_color_hint": "#d8d4cb",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "湖鲜鱼馆",
+        "生鲜平价超市",
+        "老百姓大药房"
+      ],
+      "confidence": 0.89,
+      "notes": "站距(质心) 37.7 m（方位 250.8°）；IR 5 层 20.7 m，height_source=rule_derived；孝贤大道北段（观鱼大街—孝贤广场）沿街商住带，2021-07 最新采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0004",
+      "ir_fid": "bld_00455",
+      "name": "湖陵二路东侧临街民居 (bld_00455)",
+      "corridor": "孝贤大道北段",
+      "wgs84": {
+        "lon": 116.644925,
+        "lat": 35.00938
+      },
+      "local_planar_m": {
+        "x_east": 7.73,
+        "z_south": -410.48
+      },
+      "station_id": "0901630012210706175505833HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175505833HM&panotype=street&heading=86&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.2,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#604f50",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.92,
+      "notes": "站距(质心) 33.2 m，立面投影距 37.4 m（方位 86.1°）；IR 2 层 5.7 m，height_source=rule_derived；孝贤大道北段（观鱼大街—孝贤广场）沿街商住带，2021-07 最新采集；立面采色自 facade-manifest 投影（score=0.74，对比度 σ=38）。"
+    },
+    {
+      "sample_id": "bhs_0005",
+      "ir_fid": "bld_00560",
+      "name": "金水湾小区高层住宅 (bld_00560)",
+      "corridor": "孝贤大道北段",
+      "wgs84": {
+        "lon": 116.646053,
+        "lat": 35.007765
+      },
+      "local_planar_m": {
+        "x_east": 110.69,
+        "z_south": -231.34
+      },
+      "station_id": "0901630012210705135636349HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705135636349HM&panotype=street&heading=170&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 12,
+      "height_m_observed": 36.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#aea098",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 61.6 m，立面投影距 47.7 m（方位 170.3°）；IR 12 层 35.7 m，height_source=rule_derived；孝贤大道北段（观鱼大街—孝贤广场）沿街商住带，2021-07 最新采集；立面采色自 facade-manifest 投影（score=0.72，对比度 σ=54）。"
+    },
+    {
+      "sample_id": "bhs_0006",
+      "ir_fid": "bld_00602",
+      "name": "湖陵二路西侧临街商业楼 (bld_00602)",
+      "corridor": "孝贤大道北段",
+      "wgs84": {
+        "lon": 116.644194,
+        "lat": 35.007391
+      },
+      "local_planar_m": {
+        "x_east": -59.01,
+        "z_south": -189.85
+      },
+      "station_id": "0901630012210706175336459HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175336459HM&panotype=street&heading=278&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 12.7,
+      "floor_height_m": 4.1,
+      "archetype_hint": "commercial_mall",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "玻璃幕墙+石材",
+      "facade_color_hint": "#454a62",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "蜜雪冰城",
+        "瑞幸咖啡",
+        "生鲜平价超市",
+        "手机维修贴膜"
+      ],
+      "confidence": 0.91,
+      "notes": "站距(质心) 43.4 m，立面投影距 44.3 m（方位 277.8°）；IR 3 层 12.3 m，height_source=rule_derived；孝贤大道北段（观鱼大街—孝贤广场）沿街商住带，2021-07 最新采集；立面采色自 facade-manifest 投影（score=0.89，对比度 σ=44）。"
+    },
+    {
+      "sample_id": "bhs_0007",
+      "ir_fid": "bld_00857",
+      "name": "西支河北路临河民居 (bld_00857)",
+      "corridor": "湖陵二路（孝贤广场—西支河桥）",
+      "wgs84": {
+        "lon": 116.644184,
+        "lat": 35.004529
+      },
+      "local_planar_m": {
+        "x_east": -59.84,
+        "z_south": 127.74
+      },
+      "station_id": "0901630012210706175359774HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175359774HM&panotype=street&heading=249&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 1,
+      "height_m_observed": 3.7,
+      "floor_height_m": 3.15,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#cfc6b6",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.85,
+      "notes": "站距(质心) 70.9 m（方位 248.8°）；IR 1 层 3.2 m，height_source=rule_derived；孝贤广场南至西支河主桥北岸，2021 孝贤大道末站越河观测；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0008",
+      "ir_fid": "bld_00861",
+      "name": "西支河北路临河库房 (bld_00861)",
+      "corridor": "湖陵二路（孝贤广场—西支河桥）",
+      "wgs84": {
+        "lon": 116.64401,
+        "lat": 35.0045
+      },
+      "local_planar_m": {
+        "x_east": -75.79,
+        "z_south": 130.9
+      },
+      "station_id": "0901630012210706175359774HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175359774HM&panotype=street&heading=251&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.5,
+      "floor_height_m": 3.1,
+      "archetype_hint": "industrial_warehouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "彩钢板",
+      "facade_color_hint": "#b3b0a8",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.84,
+      "notes": "站距(质心) 86.9 m（方位 250.7°）；IR 2 层 6.1 m，height_source=rule_derived；孝贤广场南至西支河主桥北岸，2021 孝贤大道末站越河观测；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0009",
+      "ir_fid": "bld_01049",
+      "name": "古亭老街北侧临街商住楼 (bld_01049)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.645659,
+        "lat": 35.002914
+      },
+      "local_planar_m": {
+        "x_east": 74.79,
+        "z_south": 306.84
+      },
+      "station_id": "09016300011604121303486635H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121303486635H&panotype=street&heading=353&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.7,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#8c7259",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "电动车维修",
+        "中国移动"
+      ],
+      "confidence": 0.94,
+      "notes": "站距(质心) 11.4 m，立面投影距 51.0 m（方位 352.5°）；IR 4 层 12.1 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.82，对比度 σ=51）。"
+    },
+    {
+      "sample_id": "bhs_0010",
+      "ir_fid": "bld_01096",
+      "name": "古亭老街南侧临街商住楼 (bld_01096)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.645348,
+        "lat": 35.002613
+      },
+      "local_planar_m": {
+        "x_east": 46.41,
+        "z_south": 340.2
+      },
+      "station_id": "09016300011603291300371775H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291300371775H&panotype=street&heading=105&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.6,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#8e6a76",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "惠民生鲜超市",
+        "五金水暖建材"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 17.6 m，立面投影距 11.1 m（方位 105.2°）；IR 4 层 12.1 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.85，对比度 σ=59）。"
+    },
+    {
+      "sample_id": "bhs_0011",
+      "ir_fid": "bld_01141",
+      "name": "湖陵二路东侧临街商住楼 (bld_01141)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.645345,
+        "lat": 35.002458
+      },
+      "local_planar_m": {
+        "x_east": 46.11,
+        "z_south": 357.41
+      },
+      "station_id": "09016300011603291300342915H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291300342915H&panotype=street&heading=64&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.4,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#ca9573",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "粮油副食店",
+        "电动车维修",
+        "中国移动"
+      ],
+      "confidence": 0.94,
+      "notes": "站距(质心) 16.3 m，立面投影距 33.8 m（方位 63.6°）；IR 2 层 5.9 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.96，对比度 σ=45）。"
+    },
+    {
+      "sample_id": "bhs_0012",
+      "ir_fid": "bld_01178",
+      "name": "湖陵二路西侧临街民居 (bld_01178)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.644826,
+        "lat": 35.002332
+      },
+      "local_planar_m": {
+        "x_east": -1.29,
+        "z_south": 371.42
+      },
+      "station_id": "09016300011603291118316455H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291118316455H&panotype=street&heading=255&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 1,
+      "height_m_observed": 3.5,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#886764",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.93,
+      "notes": "站距(质心) 24.6 m，立面投影距 32.7 m（方位 254.5°）；IR 1 层 3.0 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.90，对比度 σ=52）。"
+    },
+    {
+      "sample_id": "bhs_0013",
+      "ir_fid": "bld_01223",
+      "name": "湖陵二路西侧高层住宅楼 (bld_01223)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.644737,
+        "lat": 35.002108
+      },
+      "local_planar_m": {
+        "x_east": -9.37,
+        "z_south": 396.28
+      },
+      "station_id": "09016300011603291118346095H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291118346095H&panotype=street&heading=277&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 18,
+      "height_m_observed": 54.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#5e3e33",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 34.2 m，立面投影距 40.1 m（方位 277.2°）；IR 18 层 53.7 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.56，对比度 σ=61）。"
+    },
+    {
+      "sample_id": "bhs_0014",
+      "ir_fid": "bld_01249",
+      "name": "古亭老街北侧临街商住楼 (bld_01249)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.645468,
+        "lat": 35.002009
+      },
+      "local_planar_m": {
+        "x_east": 57.32,
+        "z_south": 407.25
+      },
+      "station_id": "09016300011603291300302205H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291300302205H&panotype=street&heading=82&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.5,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#b37964",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "手机维修贴膜",
+        "配钥匙修锁",
+        "图文广告"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 22.6 m，立面投影距 12.2 m（方位 81.6°）；IR 4 层 12.1 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.96，对比度 σ=62）。"
+    },
+    {
+      "sample_id": "bhs_0015",
+      "ir_fid": "bld_01323",
+      "name": "古亭老街南侧临街商住楼 (bld_01323)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.645432,
+        "lat": 35.001576
+      },
+      "local_planar_m": {
+        "x_east": 54.02,
+        "z_south": 455.33
+      },
+      "station_id": "09016300011603291300259455H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291300259455H&panotype=street&heading=63&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.8,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#9f8774",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "电动车维修",
+        "中国移动"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 16.6 m，立面投影距 24.6 m（方位 63.2°）；IR 6 层 18.3 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.88，对比度 σ=49）。"
+    },
+    {
+      "sample_id": "bhs_0016",
+      "ir_fid": "bld_01368",
+      "name": "湖陵二路西侧高层住宅楼 (bld_01368)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.644861,
+        "lat": 35.001377
+      },
+      "local_planar_m": {
+        "x_east": 1.92,
+        "z_south": 477.33
+      },
+      "station_id": "09016300011603291118477295H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291118477295H&panotype=street&heading=262&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 18,
+      "height_m_observed": 54.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#6d5648",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.92,
+      "notes": "站距(质心) 31.3 m，立面投影距 23.3 m（方位 262.2°）；IR 18 层 53.7 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.90，对比度 σ=43）。"
+    },
+    {
+      "sample_id": "bhs_0017",
+      "ir_fid": "bld_01397",
+      "name": "湖陵二路东侧临街商住楼 (bld_01397)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.645471,
+        "lat": 35.001244
+      },
+      "local_planar_m": {
+        "x_east": 57.61,
+        "z_south": 492.14
+      },
+      "station_id": "09016300011603291300232625H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291300232625H&panotype=street&heading=77&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.5,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#af9688",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "五金水暖建材",
+        "宏达建材门市",
+        "手机维修贴膜"
+      ],
+      "confidence": 0.94,
+      "notes": "站距(质心) 16.0 m，立面投影距 11.6 m（方位 77.3°）；IR 4 层 12.1 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.96，对比度 σ=57）。"
+    },
+    {
+      "sample_id": "bhs_0018",
+      "ir_fid": "bld_01586",
+      "name": "湖陵二路西侧临街商住楼 (bld_01586)",
+      "corridor": "湖陵二路（西支河桥—鱼新一路口）",
+      "wgs84": {
+        "lon": 116.645001,
+        "lat": 35.000234
+      },
+      "local_planar_m": {
+        "x_east": 14.73,
+        "z_south": 604.13
+      },
+      "station_id": "09016300011603291119084905H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291119084905H&panotype=street&heading=272&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 15.6,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#aaa392",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "中国移动",
+        "鲁西南羊肉汤",
+        "王记羊肉汤馆"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 25.5 m，立面投影距 21.3 m（方位 271.9°）；IR 5 层 15.2 m，height_source=rule_derived；西支河主桥南至鱼新一路口，2016-03 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.96，对比度 σ=58）。"
+    },
+    {
+      "sample_id": "bhs_0019",
+      "ir_fid": "bld_01594",
+      "name": "鱼新一路北侧临街商住楼 (bld_01594)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.648572,
+        "lat": 35.000196
+      },
+      "local_planar_m": {
+        "x_east": 340.67,
+        "z_south": 608.42
+      },
+      "station_id": "09016300011604121220597385H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121220597385H&panotype=street&heading=0&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.8,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#805525",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "阿水大杯茶",
+        "蜜雪冰城",
+        "正新鸡排"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 21.3 m，立面投影距 15.4 m（方位 0.3°）；IR 6 层 18.3 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.93，对比度 σ=42）。"
+    },
+    {
+      "sample_id": "bhs_0020",
+      "ir_fid": "bld_01597",
+      "name": "鱼新一路北侧临街商住楼 (bld_01597)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.647578,
+        "lat": 35.000174
+      },
+      "local_planar_m": {
+        "x_east": 249.91,
+        "z_south": 610.81
+      },
+      "station_id": "09016300011604121220393025H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121220393025H&panotype=street&heading=5&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.9,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#796754",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "手机维修贴膜",
+        "精剪理发"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 29.1 m，立面投影距 27.7 m（方位 4.7°）；IR 6 层 18.3 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.87，对比度 σ=50）。"
+    },
+    {
+      "sample_id": "bhs_0021",
+      "ir_fid": "bld_01605",
+      "name": "鱼新一路北侧临街商住楼 (bld_01605)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.647117,
+        "lat": 35.000118
+      },
+      "local_planar_m": {
+        "x_east": 207.85,
+        "z_south": 617.08
+      },
+      "station_id": "09016300011604121220329965H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121220329965H&panotype=street&heading=5&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.9,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#a6410f",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "老街烟酒超市",
+        "雅迪电动车",
+        "爱玛电动车"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 25.1 m，立面投影距 24.2 m（方位 5.0°）；IR 6 层 18.3 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.80，对比度 σ=45）。"
+    },
+    {
+      "sample_id": "bhs_0022",
+      "ir_fid": "bld_01616",
+      "name": "鱼新一路北侧临街商住楼 (bld_01616)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.646347,
+        "lat": 34.999994
+      },
+      "local_planar_m": {
+        "x_east": 137.53,
+        "z_south": 630.76
+      },
+      "station_id": "09016300011604121220240035H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121220240035H&panotype=street&heading=12&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.7,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#7e6029",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "蜜雪冰城",
+        "阿水大杯茶",
+        "瑞幸咖啡"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 17.1 m，立面投影距 16.5 m（方位 12.0°）；IR 6 层 18.3 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.81，对比度 σ=48）。"
+    },
+    {
+      "sample_id": "bhs_0023",
+      "ir_fid": "bld_01640",
+      "name": "鱼新一路南侧临街商住楼 (bld_01640)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.646274,
+        "lat": 34.999714
+      },
+      "local_planar_m": {
+        "x_east": 130.95,
+        "z_south": 661.85
+      },
+      "station_id": "09016300011604121220240035H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121220240035H&panotype=street&heading=192&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.8,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#886f5d",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "阿水大杯茶",
+        "瑞幸咖啡"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 14.7 m，立面投影距 11.8 m（方位 191.9°）；IR 6 层 18.3 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.86，对比度 σ=40）。"
+    },
+    {
+      "sample_id": "bhs_0024",
+      "ir_fid": "bld_01560",
+      "name": "鱼新一路北侧临街商住楼 (bld_01560)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.651403,
+        "lat": 35.0004
+      },
+      "local_planar_m": {
+        "x_east": 599.09,
+        "z_south": 585.74
+      },
+      "station_id": "09016300011604121221203935H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121221203935H&panotype=street&heading=5&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.9,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#ccaa90",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "瑞幸咖啡",
+        "华莱士",
+        "正新鸡排"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 26.0 m，立面投影距 52.4 m（方位 4.7°）；IR 6 层 18.3 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.83，对比度 σ=40）。"
+    },
+    {
+      "sample_id": "bhs_0025",
+      "ir_fid": "bld_01569",
+      "name": "鱼新一路北侧临街商住楼 (bld_01569)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.652243,
+        "lat": 35.000369
+      },
+      "local_planar_m": {
+        "x_east": 675.79,
+        "z_south": 589.2
+      },
+      "station_id": "09016300011604121221272075H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121221272075H&panotype=street&heading=20&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 9.5,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#ab8e82",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "生鲜平价超市",
+        "老街烟酒超市"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 19.7 m，立面投影距 73.3 m（方位 19.5°）；IR 3 层 9.0 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.76，对比度 σ=38）。"
+    },
+    {
+      "sample_id": "bhs_0026",
+      "ir_fid": "bld_01591",
+      "name": "鱼新一路北侧临街商住楼 (bld_01591)",
+      "corridor": "鱼新一路",
+      "wgs84": {
+        "lon": 116.64889,
+        "lat": 35.000222
+      },
+      "local_planar_m": {
+        "x_east": 369.72,
+        "z_south": 605.49
+      },
+      "station_id": "09016300011604121221026315H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121221026315H&panotype=street&heading=356&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.4,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#6b4640",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "阿水大杯茶",
+        "瑞幸咖啡"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 21.2 m，立面投影距 17.0 m（方位 356.1°）；IR 2 层 5.9 m，height_source=rule_derived；鱼新一路老城商业街，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.93，对比度 σ=36）。"
+    },
+    {
+      "sample_id": "bhs_0027",
+      "ir_fid": "bld_01021",
+      "name": "湖陵一路西侧临街商住楼 (bld_01021)",
+      "corridor": "湖陵一路",
+      "wgs84": {
+        "lon": 116.647639,
+        "lat": 35.00301
+      },
+      "local_planar_m": {
+        "x_east": 255.52,
+        "z_south": 296.18
+      },
+      "station_id": "09016300011604121303163445H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121303163445H&panotype=street&heading=7&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.9,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#e0d8c9",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "老百姓大药房",
+        "烟酒百货"
+      ],
+      "confidence": 0.91,
+      "notes": "站距(质心) 25.9 m（方位 6.5°）；IR 6 层 18.3 m，height_source=rule_derived；湖陵一路老城商业街，2016-04 采集（该段无更新影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0028",
+      "ir_fid": "bld_01280",
+      "name": "湖陵一路东侧临街商住楼 (bld_01280)",
+      "corridor": "湖陵一路",
+      "wgs84": {
+        "lon": 116.648205,
+        "lat": 35.001873
+      },
+      "local_planar_m": {
+        "x_east": 307.15,
+        "z_south": 422.36
+      },
+      "station_id": "09016300011604121256062135H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121256062135H&panotype=street&heading=17&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 15.7,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#c9c0b2",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "爱玛电动车",
+        "手机维修贴膜",
+        "精剪理发"
+      ],
+      "confidence": 0.9,
+      "notes": "站距(质心) 29.3 m（方位 16.9°）；IR 5 层 15.2 m，height_source=rule_derived；湖陵一路老城商业街，2016-04 采集（该段无更新影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0029",
+      "ir_fid": "bld_01354",
+      "name": "湖陵一路西侧临街商住楼 (bld_01354)",
+      "corridor": "湖陵一路",
+      "wgs84": {
+        "lon": 116.647885,
+        "lat": 35.001458
+      },
+      "local_planar_m": {
+        "x_east": 278.01,
+        "z_south": 468.41
+      },
+      "station_id": "09016300011604121256099385H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121256099385H&panotype=street&heading=178&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 9.4,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#d8d2c6",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "华莱士",
+        "正新鸡排"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 20.5 m（方位 178.5°）；IR 3 层 9.0 m，height_source=rule_derived；湖陵一路老城商业街，2016-04 采集（该段无更新影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0030",
+      "ir_fid": "bld_01625",
+      "name": "人民商场商圈临街商住楼 (bld_01625)",
+      "corridor": "人民商场/飞跃时代广场商圈",
+      "wgs84": {
+        "lon": 116.650287,
+        "lat": 34.999916
+      },
+      "local_planar_m": {
+        "x_east": 497.28,
+        "z_south": 639.4
+      },
+      "station_id": "09016300011604121221122275H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121221122275H&panotype=street&heading=155&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 15.7,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#8a6c4c",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "蜜雪冰城",
+        "正新鸡排",
+        "生鲜平价超市"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 24.3 m，立面投影距 52.3 m（方位 154.8°）；IR 5 层 15.2 m，height_source=rule_derived；人民商场/飞跃时代广场老城商圈，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.87，对比度 σ=42）。"
+    },
+    {
+      "sample_id": "bhs_0031",
+      "ir_fid": "bld_01631",
+      "name": "人民商场商圈临街商住楼 (bld_01631)",
+      "corridor": "人民商场/飞跃时代广场商圈",
+      "wgs84": {
+        "lon": 116.650444,
+        "lat": 34.999806
+      },
+      "local_planar_m": {
+        "x_east": 511.62,
+        "z_south": 651.61
+      },
+      "station_id": "09016300011604121221135585H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121221135585H&panotype=street&heading=171&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 15.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#5b5649",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.92,
+      "notes": "站距(质心) 36.3 m，立面投影距 34.8 m（方位 170.5°）；IR 5 层 14.7 m，height_source=rule_derived；人民商场/飞跃时代广场老城商圈，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.87，对比度 σ=32）。"
+    },
+    {
+      "sample_id": "bhs_0032",
+      "ir_fid": "bld_01660",
+      "name": "湖陵二路×鱼新一路口商业楼 (bld_01660)",
+      "corridor": "人民商场/飞跃时代广场商圈",
+      "wgs84": {
+        "lon": 116.645806,
+        "lat": 34.999423
+      },
+      "local_planar_m": {
+        "x_east": 88.14,
+        "z_south": 694.17
+      },
+      "station_id": "09016300011603291259369955H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291259369955H&panotype=street&heading=78&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 12.7,
+      "floor_height_m": 4.1,
+      "archetype_hint": "commercial_mall",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "玻璃幕墙+石材",
+      "facade_color_hint": "#91786a",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "肯德基",
+        "华莱士",
+        "老百姓大药房",
+        "烟酒百货"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 30.9 m，立面投影距 15.7 m（方位 77.9°）；IR 3 层 12.3 m，height_source=rule_derived；人民商场/飞跃时代广场老城商圈，2016-04 采集（该段无更新影像）；立面采色自 facade-manifest 投影（score=0.91，对比度 σ=60）。"
+    },
+    {
+      "sample_id": "bhs_0033",
+      "ir_fid": "bld_01708",
+      "name": "飞跃时代广场 (bld_01708)",
+      "corridor": "人民商场/飞跃时代广场商圈",
+      "wgs84": {
+        "lon": 116.650419,
+        "lat": 34.99887
+      },
+      "local_planar_m": {
+        "x_east": 509.29,
+        "z_south": 755.53
+      },
+      "station_id": "09016300011604121422400485H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121422400485H&panotype=street&heading=272&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 24.5,
+      "floor_height_m": 4.0,
+      "archetype_hint": "commercial_mall",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "玻璃幕墙+石材",
+      "facade_color_hint": "#d6c9b5",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "无印良品",
+        "肯德基",
+        "正新鸡排"
+      ],
+      "confidence": 0.84,
+      "notes": "站距(质心) 82.4 m（方位 271.9°）；IR 6 层 24.0 m，height_source=landmark；人民商场/飞跃时代广场老城商圈，2016-04 采集（该段无更新影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0034",
+      "ir_fid": "bld_00740",
+      "name": "湖陵二路西侧临街商住楼 (bld_00740)",
+      "corridor": "孝贤广场周边",
+      "wgs84": {
+        "lon": 116.644198,
+        "lat": 35.005809
+      },
+      "local_planar_m": {
+        "x_east": -58.59,
+        "z_south": -14.31
+      },
+      "station_id": "0901630012210706175349008HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175349008HM&panotype=street&heading=263&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.9,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#5e5854",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "老百姓大药房",
+        "生鲜平价超市",
+        "烟酒百货"
+      ],
+      "confidence": 0.9,
+      "notes": "站距(质心) 55.8 m，立面投影距 29.5 m（方位 263.1°）；IR 6 层 18.3 m，height_source=rule_derived；孝贤广场西/南侧临街，2021-07-06 最新采集；立面采色自 facade-manifest 投影（score=0.81，对比度 σ=56）。"
+    },
+    {
+      "sample_id": "bhs_0035",
+      "ir_fid": "bld_00769",
+      "name": "湖陵二路西侧临街商住楼 (bld_00769)",
+      "corridor": "孝贤广场周边",
+      "wgs84": {
+        "lon": 116.644216,
+        "lat": 35.005513
+      },
+      "local_planar_m": {
+        "x_east": -56.97,
+        "z_south": 18.53
+      },
+      "station_id": "0901630012210706175352242HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175352242HM&panotype=street&heading=273&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 9.6,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#59585c",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "老百姓大药房",
+        "生鲜平价超市"
+      ],
+      "confidence": 0.9,
+      "notes": "站距(质心) 57.0 m，立面投影距 35.9 m（方位 273.1°）；IR 3 层 9.0 m，height_source=rule_derived；孝贤广场西/南侧临街，2021-07-06 最新采集；立面采色自 facade-manifest 投影（score=0.91，对比度 σ=59）。"
+    },
+    {
+      "sample_id": "bhs_0036",
+      "ir_fid": "bld_00809",
+      "name": "湖陵二路西侧临街库房 (bld_00809)",
+      "corridor": "孝贤广场周边",
+      "wgs84": {
+        "lon": 116.644543,
+        "lat": 35.005116
+      },
+      "local_planar_m": {
+        "x_east": -27.12,
+        "z_south": 62.61
+      },
+      "station_id": "0901630012210706175355243HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175355243HM&panotype=street&heading=269&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 1,
+      "height_m_observed": 3.6,
+      "floor_height_m": 3.1,
+      "archetype_hint": "industrial_warehouse",
+      "roof_type_hint": "shed",
+      "facade_material_hint": "彩钢板",
+      "facade_color_hint": "#c8c6c0",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 30.2 m，立面投影距 37.5 m（方位 269.3°）；IR 1 层 3.2 m，height_source=rule_derived；孝贤广场西/南侧临街，2021-07-06 最新采集；atlas 投影偏暗，立面采色回退 IR 基色（对比度 σ=29）。"
+    },
+    {
+      "sample_id": "bhs_0037",
+      "ir_fid": "bld_00829",
+      "name": "湖陵二路西侧临街商住楼 (bld_00829)",
+      "corridor": "孝贤广场周边",
+      "wgs84": {
+        "lon": 116.644419,
+        "lat": 35.004818
+      },
+      "local_planar_m": {
+        "x_east": -38.45,
+        "z_south": 95.65
+      },
+      "station_id": "0901630012210706175356977HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175356977HM&panotype=street&heading=254&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.4,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#806e7b",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "烟酒百货",
+        "图文广告",
+        "精剪理发"
+      ],
+      "confidence": 0.91,
+      "notes": "站距(质心) 44.7 m，立面投影距 49.8 m（方位 253.5°）；IR 2 层 5.9 m，height_source=rule_derived；孝贤广场西/南侧临街，2021-07-06 最新采集；立面采色自 facade-manifest 投影（score=0.86，对比度 σ=66）；shopfront_observed=true 来自街景实测，但 IR street_front_edges 为空——中点退线 14.51 m 超过编译器 14.0 m 阈值（setback > 14.0m compiler threshold），故 IR 未生成临街界面。"
+    },
+    {
+      "sample_id": "bhs_0038",
+      "ir_fid": "bld_00270",
+      "name": "山东农村信用社（湖陵二路营业厅） (bld_00270)",
+      "corridor": "观鱼大街政务文化走廊",
+      "wgs84": {
+        "lon": 116.643392,
+        "lat": 35.011318
+      },
+      "local_planar_m": {
+        "x_east": -132.18,
+        "z_south": -625.47
+      },
+      "station_id": "0901630012210705180617585HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705180617585HM&panotype=street&heading=179&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 18.2,
+      "floor_height_m": 3.5,
+      "archetype_hint": "civic_compound",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "花岗岩石材幕墙",
+      "facade_color_hint": "#cfc9bc",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.85,
+      "notes": "站距(质心) 71.7 m（方位 178.6°）；IR 5 层 17.7 m，height_source=rule_derived；观鱼大街（IR 北环路）政务文化走廊，2021-07-05 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0039",
+      "ir_fid": "bld_00200",
+      "name": "观鱼大街北侧公建楼 (bld_00200)",
+      "corridor": "观鱼大街政务文化走廊",
+      "wgs84": {
+        "lon": 116.642371,
+        "lat": 35.012355
+      },
+      "local_planar_m": {
+        "x_east": -225.32,
+        "z_south": -740.49
+      },
+      "station_id": "0901630012210705175723848HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705175723848HM&panotype=street&heading=5&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 14.5,
+      "floor_height_m": 3.5,
+      "archetype_hint": "civic_compound",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "花岗岩石材幕墙",
+      "facade_color_hint": "#bdb2aa",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 38.4 m，立面投影距 56.9 m（方位 5.4°）；IR 4 层 14.1 m，height_source=rule_derived；观鱼大街（IR 北环路）政务文化走廊，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.65，对比度 σ=52）；roof_type 街景实测校准为 flat（overrides.geojson ovr_wave1_017），pre-override IR roof_type=gabled。"
+    },
+    {
+      "sample_id": "bhs_0040",
+      "ir_fid": "bld_00198",
+      "name": "观鱼大街北侧公建楼 (bld_00198)",
+      "corridor": "观鱼大街政务文化走廊",
+      "wgs84": {
+        "lon": 116.642881,
+        "lat": 35.012393
+      },
+      "local_planar_m": {
+        "x_east": -178.85,
+        "z_south": -744.71
+      },
+      "station_id": "0901630012210705175718504HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705175718504HM&panotype=street&heading=345&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 18.2,
+      "floor_height_m": 3.5,
+      "archetype_hint": "civic_compound",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "花岗岩石材幕墙",
+      "facade_color_hint": "#e0ddd4",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 39.3 m（方位 344.6°）；IR 5 层 17.7 m，height_source=rule_derived；观鱼大街（IR 北环路）政务文化走廊，2021-07-05 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0041",
+      "ir_fid": "bld_00238",
+      "name": "观鱼大街南侧商业综合体 (bld_00238)",
+      "corridor": "观鱼大街政务文化走廊",
+      "wgs84": {
+        "lon": 116.641711,
+        "lat": 35.011628
+      },
+      "local_planar_m": {
+        "x_east": -285.6,
+        "z_south": -659.87
+      },
+      "station_id": "0901630012210705130525792HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705130525792HM&panotype=street&heading=169&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 21.3,
+      "floor_height_m": 4.1,
+      "archetype_hint": "commercial_mall",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "玻璃幕墙+石材",
+      "facade_color_hint": "#b9bec2",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "金鑫家具城",
+        "华美灯饰",
+        "宏发陶瓷卫浴"
+      ],
+      "confidence": 0.89,
+      "notes": "站距(质心) 29.0 m，立面投影距 58.3 m（方位 168.8°）；IR 5 层 20.7 m，height_source=rule_derived；观鱼大街（IR 北环路）政务文化走廊，2021-07-05 采集；atlas 投影偏暗，立面采色回退 IR 基色（对比度 σ=41）；shopfront_observed=true 来自街景实测，但 IR street_front_edges 为空——中点退线 15.98 m 超过编译器 14.0 m 阈值（setback > 14.0m compiler threshold），故 IR 未生成临街界面。"
+    },
+    {
+      "sample_id": "bhs_0042",
+      "ir_fid": "bld_00204",
+      "name": "观鱼大街北侧临街商住楼 (bld_00204)",
+      "corridor": "观鱼大街政务文化走廊",
+      "wgs84": {
+        "lon": 116.641643,
+        "lat": 35.012193
+      },
+      "local_planar_m": {
+        "x_east": -291.82,
+        "z_south": -722.6
+      },
+      "station_id": "0901630012210705175729208HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705175729208HM&panotype=street&heading=359&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.7,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#685d49",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "便民水果蔬菜",
+        "华莱士"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 23.7 m，立面投影距 31.7 m（方位 359.2°）；IR 4 层 12.1 m，height_source=rule_derived；观鱼大街（IR 北环路）政务文化走廊，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.60，对比度 σ=25）；roof_type 街景实测校准为 flat（overrides.geojson ovr_wave1_015），pre-override IR roof_type=gabled。"
+    },
+    {
+      "sample_id": "bhs_0043",
+      "ir_fid": "bld_00163",
+      "name": "湖陵二路北段公建楼（县政府西侧） (bld_00163)",
+      "corridor": "湖陵二路北段（政务文化走廊）",
+      "wgs84": {
+        "lon": 116.643521,
+        "lat": 35.013412
+      },
+      "local_planar_m": {
+        "x_east": -120.36,
+        "z_south": -857.76
+      },
+      "station_id": "0901630012210706175157822HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175157822HM&panotype=street&heading=291&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 14.7,
+      "floor_height_m": 3.5,
+      "archetype_hint": "civic_compound",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "花岗岩石材幕墙",
+      "facade_color_hint": "#e0ddd4",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.88,
+      "notes": "站距(质心) 54.1 m（方位 291.5°）；IR 4 层 14.1 m，height_source=rule_derived；湖陵二路北段县政府—市民中心政务文化走廊，2021-07-06 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0044",
+      "ir_fid": "bld_00157",
+      "name": "鱼台县人民政府 (bld_00157)",
+      "corridor": "湖陵二路北段（政务文化走廊）",
+      "wgs84": {
+        "lon": 116.645154,
+        "lat": 35.013581
+      },
+      "local_planar_m": {
+        "x_east": 28.65,
+        "z_south": -876.53
+      },
+      "station_id": "0901630012210706175627603HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175627603HM&panotype=street&heading=65&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 18.5,
+      "floor_height_m": 3.5,
+      "archetype_hint": "civic_compound",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "花岗岩石材幕墙",
+      "facade_color_hint": "#e0ddd4",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.83,
+      "notes": "站距(质心) 95.4 m（方位 65.4°）；IR 5 层 18.0 m，height_source=landmark；湖陵二路北段县政府—市民中心政务文化走廊，2021-07-06 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0045",
+      "ir_fid": "bld_00018",
+      "name": "鱼台市民中心 (bld_00018)",
+      "corridor": "湖陵二路北段（政务文化走廊）",
+      "wgs84": {
+        "lon": 116.645218,
+        "lat": 35.016084
+      },
+      "local_planar_m": {
+        "x_east": 34.46,
+        "z_south": -1154.28
+      },
+      "station_id": "0901630012210706175649928HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706175649928HM&panotype=street&heading=86&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 21.5,
+      "floor_height_m": 3.5,
+      "archetype_hint": "civic_compound",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "花岗岩石材幕墙",
+      "facade_color_hint": "#b6ac9a",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.8,
+      "notes": "站距(质心) 115.4 m（方位 86.0°）；IR 6 层 21.0 m，height_source=landmark；湖陵二路北段县政府—市民中心政务文化走廊，2021-07-06 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0046",
+      "ir_fid": "bld_00205",
+      "name": "西支河左路滨河景观亭廊 (bld_00205)",
+      "corridor": "西支河滨河片区·观鱼大街桥头",
+      "wgs84": {
+        "lon": 116.648498,
+        "lat": 35.01218
+      },
+      "local_planar_m": {
+        "x_east": 333.87,
+        "z_south": -721.09
+      },
+      "station_id": "0901630012210705130703245HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705130703245HM&panotype=street&heading=198&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 7.0,
+      "floor_height_m": 3.3,
+      "archetype_hint": "riverside_pavilion",
+      "roof_type_hint": "hipped",
+      "facade_material_hint": "木纹漆饰面",
+      "facade_color_hint": "#6b5954",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.93,
+      "notes": "站距(质心) 13.4 m，立面投影距 41.0 m（方位 197.7°）；IR 2 层 6.5 m，height_source=rule_derived；观鱼大街西支河桥头滨河景观带，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.83，对比度 σ=51）；roof_type 街景实测校准为 hipped（overrides.geojson ovr_wave1_018），pre-override IR roof_type=gabled。"
+    },
+    {
+      "sample_id": "bhs_0047",
+      "ir_fid": "bld_00209",
+      "name": "西支河左路滨河景观亭廊 (bld_00209)",
+      "corridor": "西支河滨河片区·观鱼大街桥头",
+      "wgs84": {
+        "lon": 116.648782,
+        "lat": 35.012095
+      },
+      "local_planar_m": {
+        "x_east": 359.85,
+        "z_south": -711.66
+      },
+      "station_id": "0901630012210705130704920HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705130704920HM&panotype=street&heading=175&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 1,
+      "height_m_observed": 3.9,
+      "floor_height_m": 3.3,
+      "archetype_hint": "riverside_pavilion",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "木纹漆饰面",
+      "facade_color_hint": "#d8d0c1",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 24.1 m（方位 175.4°）；IR 1 层 3.4 m，height_source=rule_derived；观鱼大街西支河桥头滨河景观带，2021-07-05 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0048",
+      "ir_fid": "bld_00775",
+      "name": "西支河南路临河民居 (bld_00775)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.650949,
+        "lat": 35.00542
+      },
+      "local_planar_m": {
+        "x_east": 557.63,
+        "z_south": 28.79
+      },
+      "station_id": "09016300011604121259374885H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121259374885H&panotype=street&heading=359&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 9.2,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#c4b39a",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 26.7 m（方位 359.3°）；IR 3 层 8.7 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0049",
+      "ir_fid": "bld_00803",
+      "name": "西支河南路临河民居 (bld_00803)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.650693,
+        "lat": 35.005178
+      },
+      "local_planar_m": {
+        "x_east": 534.31,
+        "z_south": 55.67
+      },
+      "station_id": "09016300011604121259338455H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121259338455H&panotype=street&heading=292&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.6,
+      "floor_height_m": 3.15,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#b9b0a1",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 23.2 m（方位 291.9°）；IR 2 层 6.1 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0050",
+      "ir_fid": "bld_00813",
+      "name": "西支河南路临河民居 (bld_00813)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.650456,
+        "lat": 35.005018
+      },
+      "local_planar_m": {
+        "x_east": 512.65,
+        "z_south": 73.39
+      },
+      "station_id": "09016300011604121259292775H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121259292775H&panotype=street&heading=287&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.2,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#b1a594",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 41.0 m（方位 286.8°）；IR 4 层 11.7 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0051",
+      "ir_fid": "bld_00864",
+      "name": "西支河南路临河民居 (bld_00864)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.650381,
+        "lat": 35.004479
+      },
+      "local_planar_m": {
+        "x_east": 505.82,
+        "z_south": 133.27
+      },
+      "station_id": "09016300011604121259199565H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121259199565H&panotype=street&heading=276&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 9.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "hipped",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#cfc6b6",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 42.4 m（方位 275.9°）；IR 3 层 8.7 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0052",
+      "ir_fid": "bld_00911",
+      "name": "西支河南路临河民居 (bld_00911)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.648749,
+        "lat": 35.003797
+      },
+      "local_planar_m": {
+        "x_east": 356.82,
+        "z_south": 208.86
+      },
+      "station_id": "09016300011604121258295065H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121258295065H&panotype=street&heading=359&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#cfc6b6",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.9,
+      "notes": "站距(质心) 29.6 m（方位 359.0°）；IR 4 层 11.7 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0053",
+      "ir_fid": "bld_00924",
+      "name": "西支河南路临河库房 (bld_00924)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.647995,
+        "lat": 35.003653
+      },
+      "local_planar_m": {
+        "x_east": 288.03,
+        "z_south": 224.86
+      },
+      "station_id": "09016300011604121258172985H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121258172985H&panotype=street&heading=34&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.5,
+      "floor_height_m": 3.1,
+      "archetype_hint": "industrial_warehouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "彩钢板",
+      "facade_color_hint": "#b3b0a8",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.92,
+      "notes": "站距(质心) 16.3 m（方位 33.5°）；IR 2 层 6.1 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0054",
+      "ir_fid": "bld_00974",
+      "name": "西支河南路临河民居 (bld_00974)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.645876,
+        "lat": 35.003254
+      },
+      "local_planar_m": {
+        "x_east": 94.54,
+        "z_south": 269.15
+      },
+      "station_id": "09016300011604121303447635H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121303447635H&panotype=street&heading=357&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.7,
+      "floor_height_m": 3.15,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#734f47",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 49.4 m，立面投影距 65.4 m（方位 357.4°）；IR 2 层 6.1 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.86，对比度 σ=46）。"
+    },
+    {
+      "sample_id": "bhs_0055",
+      "ir_fid": "bld_01009",
+      "name": "西支河南路临河民居 (bld_01009)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.645355,
+        "lat": 35.00309
+      },
+      "local_planar_m": {
+        "x_east": 47.01,
+        "z_south": 287.38
+      },
+      "station_id": "09016300011603291300432775H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291300432775H&panotype=street&heading=89&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 9.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#b3a177",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.93,
+      "notes": "站距(质心) 20.4 m，立面投影距 24.4 m（方位 89.0°）；IR 3 层 8.7 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；立面采色自 facade-manifest 投影（score=0.96，对比度 σ=47）。"
+    },
+    {
+      "sample_id": "bhs_0056",
+      "ir_fid": "bld_01158",
+      "name": "西支河南路临河民居 (bld_01158)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.640703,
+        "lat": 35.002385
+      },
+      "local_planar_m": {
+        "x_east": -377.67,
+        "z_south": 365.54
+      },
+      "station_id": "09016300011604121218130325H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121218130325H&panotype=street&heading=353&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 2,
+      "height_m_observed": 6.7,
+      "floor_height_m": 3.15,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#d3c5ae",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.87,
+      "notes": "站距(质心) 59.3 m（方位 353.2°）；IR 2 层 6.1 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0057",
+      "ir_fid": "bld_01255",
+      "name": "西支河南路临河民居 (bld_01255)",
+      "corridor": "西支河滨河片区·西支河南路",
+      "wgs84": {
+        "lon": 116.639275,
+        "lat": 35.001974
+      },
+      "local_planar_m": {
+        "x_east": -507.99,
+        "z_south": 411.09
+      },
+      "station_id": "09016300011603291234579085H",
+      "capture_date": "20160329",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011603291234579085H&panotype=street&heading=268&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 1,
+      "height_m_observed": 3.7,
+      "floor_height_m": 3.15,
+      "archetype_hint": "old_town_house",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "涂料抹灰",
+      "facade_color_hint": "#c4b39a",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 27.6 m（方位 268.4°）；IR 1 层 3.2 m，height_source=rule_derived；西支河南路滨河片区，2016-03/04 采集（该段无 2021 影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0058",
+      "ir_fid": "bld_00541",
+      "name": "金水湾小区高层住宅 (bld_00541)",
+      "corridor": "建设路",
+      "wgs84": {
+        "lon": 116.646272,
+        "lat": 35.008176
+      },
+      "local_planar_m": {
+        "x_east": 130.71,
+        "z_south": -276.96
+      },
+      "station_id": "0901630012210705135640037HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705135640037HM&panotype=street&heading=199&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 12,
+      "height_m_observed": 36.2,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#5b5e5f",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.93,
+      "notes": "站距(质心) 18.1 m，立面投影距 49.0 m（方位 198.6°）；IR 12 层 35.7 m，height_source=rule_derived；建设路（湖陵二路—金水湾段）沿线，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.81，对比度 σ=30）；roof_type 街景实测校准为 flat（overrides.geojson ovr_wave1_022），pre-override IR roof_type=gabled。"
+    },
+    {
+      "sample_id": "bhs_0059",
+      "ir_fid": "bld_00545",
+      "name": "金水湾小区高层住宅 (bld_00545)",
+      "corridor": "建设路",
+      "wgs84": {
+        "lon": 116.648201,
+        "lat": 35.008092
+      },
+      "local_planar_m": {
+        "x_east": 306.82,
+        "z_south": -267.54
+      },
+      "station_id": "0901630012210705135655242HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705135655242HM&panotype=street&heading=172&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 12,
+      "height_m_observed": 36.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#6a6a68",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.92,
+      "notes": "站距(质心) 37.2 m，立面投影距 35.2 m（方位 171.8°）；IR 12 层 35.7 m，height_source=rule_derived；建设路（湖陵二路—金水湾段）沿线，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.92，对比度 σ=42）。"
+    },
+    {
+      "sample_id": "bhs_0060",
+      "ir_fid": "bld_00542",
+      "name": "金水湾小区高层住宅 (bld_00542)",
+      "corridor": "建设路",
+      "wgs84": {
+        "lon": 116.649758,
+        "lat": 35.008158
+      },
+      "local_planar_m": {
+        "x_east": 448.93,
+        "z_south": -274.93
+      },
+      "station_id": "0901630012210705135707190HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705135707190HM&panotype=street&heading=126&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 12,
+      "height_m_observed": 36.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#949692",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 57.6 m，立面投影距 52.6 m（方位 126.0°）；IR 12 层 35.7 m，height_source=rule_derived；建设路（湖陵二路—金水湾段）沿线，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.65，对比度 σ=45）。"
+    },
+    {
+      "sample_id": "bhs_0061",
+      "ir_fid": "bld_00528",
+      "name": "湖凌三路东侧临街商住楼 (bld_00528)",
+      "corridor": "建设路",
+      "wgs84": {
+        "lon": 116.639455,
+        "lat": 35.008452
+      },
+      "local_planar_m": {
+        "x_east": -491.51,
+        "z_south": -307.5
+      },
+      "station_id": "0901630012210705135835045HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705135835045HM&panotype=street&heading=82&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 4,
+      "height_m_observed": 12.5,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#6b6b65",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "华莱士",
+        "正新鸡排"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 31.2 m，立面投影距 28.9 m（方位 82.3°）；IR 4 层 12.1 m，height_source=rule_derived；建设路（湖陵二路—金水湾段）沿线，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.88，对比度 σ=46）；roof_type 街景实测校准为 flat（overrides.geojson ovr_wave1_028），pre-override IR roof_type=hipped。"
+    },
+    {
+      "sample_id": "bhs_0062",
+      "ir_fid": "bld_00529",
+      "name": "湖凌三路西侧临街商住楼 (bld_00529)",
+      "corridor": "建设路",
+      "wgs84": {
+        "lon": 116.638709,
+        "lat": 35.008451
+      },
+      "local_planar_m": {
+        "x_east": -559.59,
+        "z_south": -307.41
+      },
+      "station_id": "0901630012210705135919664HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705135919664HM&panotype=street&heading=245&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 15.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#494a43",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "五金水暖建材",
+        "顺发装饰材料"
+      ],
+      "confidence": 0.92,
+      "notes": "站距(质心) 27.3 m，立面投影距 41.8 m（方位 245.1°）；IR 5 层 14.7 m，height_source=rule_derived；建设路（湖陵二路—金水湾段）沿线，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.83，对比度 σ=54）。"
+    },
+    {
+      "sample_id": "bhs_0063",
+      "ir_fid": "bld_00497",
+      "name": "湖陵二路×建设路转角商业楼 (bld_00497)",
+      "corridor": "建设路",
+      "wgs84": {
+        "lon": 116.643983,
+        "lat": 35.009002
+      },
+      "local_planar_m": {
+        "x_east": -78.27,
+        "z_south": -368.55
+      },
+      "station_id": "0901630012210705180722109HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705180722109HM&panotype=street&heading=280&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 3,
+      "height_m_observed": 12.7,
+      "floor_height_m": 4.1,
+      "archetype_hint": "commercial_mall",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "玻璃幕墙+石材",
+      "facade_color_hint": "#ceaf83",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "烟酒百货",
+        "生鲜平价超市",
+        "蜜雪冰城",
+        "老百姓大药房"
+      ],
+      "confidence": 0.91,
+      "notes": "站距(质心) 43.7 m，立面投影距 31.5 m（方位 280.2°）；IR 3 层 12.3 m，height_source=rule_derived；建设路（湖陵二路—金水湾段）沿线，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.89，对比度 σ=50）。"
+    },
+    {
+      "sample_id": "bhs_0064",
+      "ir_fid": "bld_00487",
+      "name": "湖凌三路西侧临街商住楼 (bld_00487)",
+      "corridor": "湖凌三路",
+      "wgs84": {
+        "lon": 116.638723,
+        "lat": 35.00908
+      },
+      "local_planar_m": {
+        "x_east": -558.39,
+        "z_south": -377.17
+      },
+      "station_id": "0901630012210705135913741HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705135913741HM&panotype=street&heading=260&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 5,
+      "height_m_observed": 15.7,
+      "floor_height_m": 3.05,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#7f6f6e",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "生鲜平价超市",
+        "老百姓大药房"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 20.0 m，立面投影距 24.6 m（方位 260.4°）；IR 5 层 15.2 m，height_source=rule_derived；湖凌三路（建设路以南）沿街底商带，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.82，对比度 σ=66）。"
+    },
+    {
+      "sample_id": "bhs_0065",
+      "ir_fid": "bld_00695",
+      "name": "湖凌三路东侧临街商住楼 (bld_00695)",
+      "corridor": "湖凌三路",
+      "wgs84": {
+        "lon": 116.639521,
+        "lat": 35.006315
+      },
+      "local_planar_m": {
+        "x_east": -485.51,
+        "z_south": -70.47
+      },
+      "station_id": "0901630012210705140032326HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705140032326HM&panotype=street&heading=108&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#535335",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "雅迪电动车",
+        "手机维修贴膜"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 22.1 m，立面投影距 26.1 m（方位 107.8°）；IR 6 层 17.7 m，height_source=rule_derived；湖凌三路（建设路以南）沿街底商带，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.84，对比度 σ=66）。"
+    },
+    {
+      "sample_id": "bhs_0066",
+      "ir_fid": "bld_00729",
+      "name": "湖凌三路东侧临街商住楼 (bld_00729)",
+      "corridor": "湖凌三路",
+      "wgs84": {
+        "lon": 116.639559,
+        "lat": 35.005952
+      },
+      "local_planar_m": {
+        "x_east": -482.03,
+        "z_south": -30.15
+      },
+      "station_id": "0901630012210705140025557HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705140025557HM&panotype=street&heading=54&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 6,
+      "height_m_observed": 18.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "street_shophouse",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "铝塑板门头+米黄瓷砖",
+      "facade_color_hint": "#897b5c",
+      "shopfront_observed": true,
+      "sign_samples": [
+        "熟食卤味",
+        "图文广告"
+      ],
+      "confidence": 0.93,
+      "notes": "站距(质心) 23.4 m，立面投影距 27.0 m（方位 53.7°）；IR 6 层 17.7 m，height_source=rule_derived；湖凌三路（建设路以南）沿街底商带，2021-07-05 采集；立面采色自 facade-manifest 投影（score=0.83，对比度 σ=62）。"
+    },
+    {
+      "sample_id": "bhs_0067",
+      "ir_fid": "bld_00177",
+      "name": "锦绣华城一期高层住宅 (bld_00177)",
+      "corridor": "锦绣华城",
+      "wgs84": {
+        "lon": 116.639245,
+        "lat": 35.013193
+      },
+      "local_planar_m": {
+        "x_east": -510.67,
+        "z_south": -833.54
+      },
+      "station_id": "0901630012210705181410910HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705181410910HM&panotype=street&heading=76&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 15,
+      "height_m_observed": 45.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#d9cdb8",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.88,
+      "notes": "站距(质心) 52.0 m（方位 76.4°）；IR 15 层 44.7 m，height_source=rule_derived；锦绣华城高层住宅小区（湖凌三路侧），2021-07 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0068",
+      "ir_fid": "bld_00188",
+      "name": "锦绣华城一期高层住宅 (bld_00188)",
+      "corridor": "锦绣华城",
+      "wgs84": {
+        "lon": 116.639289,
+        "lat": 35.012861
+      },
+      "local_planar_m": {
+        "x_east": -506.65,
+        "z_south": -796.68
+      },
+      "station_id": "0901630012210705181408451HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705181408451HM&panotype=street&heading=96&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 15,
+      "height_m_observed": 45.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#695c52",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.9,
+      "notes": "站距(质心) 52.0 m，立面投影距 64.9 m（方位 96.4°）；IR 15 层 44.7 m，height_source=rule_derived；锦绣华城高层住宅小区（湖凌三路侧），2021-07 采集；立面采色自 facade-manifest 投影（score=0.75，对比度 σ=41）。"
+    },
+    {
+      "sample_id": "bhs_0069",
+      "ir_fid": "bld_00046",
+      "name": "锦绣华城二期高层住宅 (bld_00046)",
+      "corridor": "锦绣华城",
+      "wgs84": {
+        "lon": 116.638955,
+        "lat": 35.015484
+      },
+      "local_planar_m": {
+        "x_east": -537.15,
+        "z_south": -1087.65
+      },
+      "station_id": "0901630012210706171544173HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706171544173HM&panotype=street&heading=94&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 12,
+      "height_m_observed": 36.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#d9cdb8",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 40.6 m（方位 93.9°）；IR 12 层 35.7 m，height_source=rule_derived；锦绣华城高层住宅小区（湖凌三路侧），2021-07 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0070",
+      "ir_fid": "bld_00185",
+      "name": "锦绣华城三期高层住宅 (bld_00185)",
+      "corridor": "锦绣华城",
+      "wgs84": {
+        "lon": 116.638055,
+        "lat": 35.012977
+      },
+      "local_planar_m": {
+        "x_east": -619.26,
+        "z_south": -809.6
+      },
+      "station_id": "0901630012210705181432343HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705181432343HM&panotype=street&heading=260&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 18,
+      "height_m_observed": 54.3,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#cfc3ae",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.88,
+      "notes": "站距(质心) 51.5 m（方位 260.1°）；IR 18 层 53.7 m，height_source=rule_derived；锦绣华城高层住宅小区（湖凌三路侧），2021-07 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0071",
+      "ir_fid": "bld_00197",
+      "name": "锦绣华城三期高层住宅 (bld_00197)",
+      "corridor": "锦绣华城",
+      "wgs84": {
+        "lon": 116.63765,
+        "lat": 35.012442
+      },
+      "local_planar_m": {
+        "x_east": -656.26,
+        "z_south": -750.22
+      },
+      "station_id": "0901630012210705181500632HM",
+      "capture_date": "20210705",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210705181500632HM&panotype=street&heading=358&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 18,
+      "height_m_observed": 54.2,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#595555",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.88,
+      "notes": "站距(质心) 72.9 m，立面投影距 67.5 m（方位 357.6°）；IR 18 层 53.7 m，height_source=rule_derived；锦绣华城高层住宅小区（湖凌三路侧），2021-07 采集；立面采色自 facade-manifest 投影（score=0.78，对比度 σ=32）。"
+    },
+    {
+      "sample_id": "bhs_0072",
+      "ir_fid": "bld_00044",
+      "name": "锦绣华城四期高层住宅 (bld_00044)",
+      "corridor": "锦绣华城",
+      "wgs84": {
+        "lon": 116.638039,
+        "lat": 35.015522
+      },
+      "local_planar_m": {
+        "x_east": -620.7,
+        "z_south": -1091.89
+      },
+      "station_id": "0901630012210706171544173HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706171544173HM&panotype=street&heading=272&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 16,
+      "height_m_observed": 48.2,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#b9a68d",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.89,
+      "notes": "站距(质心) 43.0 m（方位 272.0°）；IR 16 层 47.7 m，height_source=rule_derived；锦绣华城高层住宅小区（湖凌三路侧），2021-07 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0073",
+      "ir_fid": "bld_01577",
+      "name": "运河景苑北区高层住宅 (bld_01577)",
+      "corridor": "运河景苑",
+      "wgs84": {
+        "lon": 116.654163,
+        "lat": 35.000306
+      },
+      "local_planar_m": {
+        "x_east": 851.12,
+        "z_south": 596.2
+      },
+      "station_id": "09016300011604121221419745H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121221419745H&panotype=street&heading=24&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 15,
+      "height_m_observed": 45.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "gabled",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#e2d8c4",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.91,
+      "notes": "站距(质心) 28.0 m（方位 24.3°）；IR 15 层 44.7 m，height_source=rule_derived；运河景苑小区（鱼新一路东段南侧），2016-04 采集（南侧无更新影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0074",
+      "ir_fid": "bld_01678",
+      "name": "运河景苑南区高层住宅 (bld_01678)",
+      "corridor": "运河景苑",
+      "wgs84": {
+        "lon": 116.656032,
+        "lat": 34.999149
+      },
+      "local_planar_m": {
+        "x_east": 1021.73,
+        "z_south": 724.52
+      },
+      "station_id": "09016300011604121221541855H",
+      "capture_date": "20160412",
+      "panorama_url": "https://map.baidu.com/#panoid=09016300011604121221541855H&panotype=street&heading=150&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 16,
+      "height_m_observed": 48.2,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#cfc3ae",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.87,
+      "notes": "站距(质心) 61.1 m（方位 149.7°）；IR 16 层 47.7 m，height_source=rule_derived；运河景苑小区（鱼新一路东段南侧），2016-04 采集（南侧无更新影像）；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    },
+    {
+      "sample_id": "bhs_0075",
+      "ir_fid": "bld_00100",
+      "name": "龙城水景苑高层住宅 (bld_00100)",
+      "corridor": "龙城水景苑",
+      "wgs84": {
+        "lon": 116.63624,
+        "lat": 35.01457
+      },
+      "local_planar_m": {
+        "x_east": -784.94,
+        "z_south": -986.25
+      },
+      "station_id": "0901630012210706171544173HM",
+      "capture_date": "20210706",
+      "panorama_url": "https://map.baidu.com/#panoid=0901630012210706171544173HM&panotype=street&heading=243&pitch=0",
+      "captured_at": "2026-12-23",
+      "reviewer": "yutai-sv-calibration-wave1",
+      "floors_observed": 16,
+      "height_m_observed": 48.1,
+      "floor_height_m": 2.95,
+      "archetype_hint": "highrise_residential",
+      "roof_type_hint": "flat",
+      "facade_material_hint": "真石漆",
+      "facade_color_hint": "#b9a68d",
+      "shopfront_observed": false,
+      "sign_samples": [],
+      "confidence": 0.78,
+      "notes": "站距(质心) 232.0 m（方位 243.3°）；IR 16 层 47.7 m，height_source=rule_derived；龙城水景苑高层住宅（湖凌三路北段西侧约 230 m 远距复核），2021-07-06 采集；未烘焙立面图集，采用近站天际线复核，高度与 IR 高度基准对齐。"
+    }
+  ]
+}

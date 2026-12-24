@@ -1,0 +1,103 @@
+# 鱼台县城 3D 骑行项目 —— 唯一地理范围与坐标约定配置
+# 任何脚本 / 组件不得另行硬编码范围，统一从此文件读取。
+schema_version = "1.0.0"
+
+[meta]
+name = "yutai_urban_core"
+title = "鱼台县城核心区"
+districts = ["谷亭街道", "滨湖街道"]
+crs_wgs84 = "EPSG:4326"
+crs_utm = "EPSG:32650" # UTM 50N（114°E–120°E）
+
+[origin_wgs84]
+# 局部平面坐标系原点：孝贤广场中心
+name = "孝贤广场中心"
+lon = 116.64484
+lat = 35.00568
+alt = 0.0
+
+[core]
+# 核心南北轴范围：2.00 km (E-W) × 2.34 km (N-S)
+min_lon = 116.6360
+min_lat = 34.9958
+max_lon = 116.6580
+max_lat = 35.0168
+
+[horizon]
+# 远景缓冲环范围：约 4.5 km × 4.5 km
+min_lon = 116.6200
+min_lat = 34.9840
+max_lon = 116.6740
+max_lat = 35.0280
+
+[grid]
+# 逻辑格网步长（米）
+step_m = 250
+# 格网原点取 horizon 西南角 (horizon.min_lon, horizon.min_lat)
+anchor = "horizon_min_corner"
+
+[axes]
+# Three.js 右手系：+X = East, +Y = Up, -Z = North
+handedness = "right"
+x = "east"
+y = "up"
+z = "south"
+north = "-Z"
+
+[elevation_m]
+ground = 0.00     # 地面
+curb = 0.15       # 道牙 / 街坊
+water_surface = -1.80 # 西支河水面
+riverbed = -3.20  # 河床
+
+[imagery]
+provider = "Esri World Imagery"
+max_zoom = 18 # 鱼台最高清晰度 z18，不拉取 z19
+tile_url = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+attribution = "Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+
+[slice_corridor]
+# 1.14 km 垂直切片走廊关键点（供 2D 体检页面高亮与后续切片精修对齐）
+id = "slice_1_14km_xiaoxian_to_renmin"
+name = "1.14 km 垂直切片走廊：孝贤广场 → 湖陵二路 → 西支河主桥 → 鱼新一路口 → 人民商场/飞跃时代广场"
+length_km = 1.14
+
+[[slice_corridor.waypoints]]
+id = "xiaoxian_square"
+name = "孝贤广场"
+lat = 35.0059
+lon = 116.6448
+kind = "start"
+
+[[slice_corridor.waypoints]]
+id = "huling2_south"
+name = "湖陵二路向南"
+lat = 35.0048
+lon = 116.64495
+kind = "via"
+road = "湖陵二路"
+
+[[slice_corridor.waypoints]]
+id = "xizhi_bridge"
+name = "跨西支河主桥"
+lat = 35.00390
+lon = 116.64500
+kind = "via"
+road = "湖陵二路"
+bridge = true
+
+[[slice_corridor.waypoints]]
+id = "yuxin1_junction"
+name = "鱼新一路口"
+# OSM 实测：湖陵二路 × 鱼新一路 交叉口
+lat = 34.99978
+lon = 116.64538
+kind = "via"
+road = "鱼新一路"
+
+[[slice_corridor.waypoints]]
+id = "renmin_plaza"
+name = "人民商场/飞跃时代广场"
+lat = 34.9990
+lon = 116.6501
+kind = "end"

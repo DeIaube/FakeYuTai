@@ -1,0 +1,1341 @@
+{
+ "schema": "wave12-funnel-report-v1",
+ "campaign": "Wave 12 Campaign A1 — W16 Root-Cause Coverage Funnel Audit",
+ "generated_at": "2026-12-24T15:09:14.658615+00:00",
+ "generated_by": "tools/streetview-pipeline/wave12_funnel_and_shards.py",
+ "inputs": {
+  "ir": "/Users/bytedance/project/bike-around-yutai/public/data/yutai-ir.json.gz",
+  "latest_stations": "/tmp/yutai-sv-freshness/latest_yutai_stations.json",
+  "freshness_sdata_dir": "/tmp/yutai-sv-freshness/sdata",
+  "panos_cache_dir": "/tmp/yutai-sv-cache/panos",
+  "denylist": "/Users/bytedance/project/bike-around-yutai/tools/streetview-pipeline/facade_denylist.json",
+  "w4_contract": "/tmp/wave12_w4_contract.json",
+  "current_manifest": "/Users/bytedance/project/bike-around-yutai/public/assets/facades/facade-manifest.json",
+  "current_build_report": "/tmp/yutai-sv-cache/build-report.json"
+ },
+ "station_index": {
+  "latest_stations_loaded_by_builder": 2638,
+  "latest_by_ym": {
+   "201603": 761,
+   "201604": 1301,
+   "201908": 4,
+   "202107": 572
+  },
+  "latest_cached": 996,
+  "latest_fresh_202107": 572,
+  "latest_fresh_202107_cached": 572,
+  "builder_selected_corridor_stations": 508,
+  "builder_candidate_pool_actual": 1272,
+  "sdata_files_total": 4214,
+  "sdata_newest_timeline_valid": 3532,
+  "sdata_stale_superseded_excluded": 682,
+  "sdata_stale_by_ym": {
+   "201603": 432,
+   "201604": 250
+  },
+  "valid_newest_by_ym": {
+   "201603": 845,
+   "201604": 1691,
+   "201903": 4,
+   "201908": 5,
+   "202107": 987
+  },
+  "cached_by_ym": {
+   "201603": 213,
+   "201604": 211,
+   "202107": 849
+  },
+  "missing_by_ym": {
+   "201603": 632,
+   "201604": 1480,
+   "201903": 4,
+   "201908": 5,
+   "202107": 138
+  },
+  "panos_cache_total": 1273,
+  "panos_cache_in_valid": 1273,
+  "panos_cache_unknown": [],
+  "cache_threshold_bytes": 20480,
+  "pool_gap": {
+   "fresh_202107_total": 987,
+   "fresh_202107_cached": 849,
+   "fresh_202107_missing": 138,
+   "fresh_2016_total": 2536,
+   "fresh_2016_cached": 424,
+   "fresh_2016_missing": 2112,
+   "all_newest_total": 3532,
+   "all_newest_cached": 1273,
+   "all_newest_missing": 2259,
+   "missing_202107_distance_to_bindable_walls": {
+    "count": 138,
+    "min_to_bindable_wall_m": 81.6,
+    "within_68m_of_any_bindable_wall": 0,
+    "p10_m": 100.2,
+    "median_m": 179.5
+   },
+   "geometry_cached_pool": {
+    "walls": 517,
+    "buildings": 285,
+    "sf_walls": 192,
+    "sf_buildings": 119
+   },
+   "geometry_full_pool_same_params": {
+    "walls": 1881,
+    "buildings": 848,
+    "sf_walls": 851,
+    "sf_buildings": 402
+   },
+   "delta_full_minus_cached": {
+    "walls": 1364,
+    "buildings": 563,
+    "sf_walls": 659,
+    "sf_buildings": 283
+   }
+  },
+  "freshness_enforcement": {
+   "rule": "own Date/Time month == max(sdata.TimeLine); 202107-only within 68m of 202107; max 2016 month otherwise",
+   "stale_sdata_excluded": 682,
+   "max_timeline_violations_used": 0,
+   "latest_spot_fresh_date_stats": {
+    "total": 2638,
+    "by_ym": {
+     "201603": 761,
+     "201604": 1301,
+     "201908": 4,
+     "202107": 572
+    }
+   }
+  }
+ },
+ "bindability": {
+  "ir_buildings": 2074,
+  "dropped_landmark_override": 3,
+  "dropped_hero_landmark_keepout": 2,
+  "dropped_area_lt_4m2": 0,
+  "dropped_invalid_ring": 0,
+  "bindable_buildings": 2069,
+  "bindable_street_front_buildings": 643,
+  "raw_footprint_edges": 9745,
+  "dropped_zero_length_edges": 0,
+  "bindable_wall_edges": 9745,
+  "bindable_street_front_walls": 2006,
+  "w4_contract_present": true,
+  "w4_rules_applied": [
+   "valid IR fid (bld_*)",
+   "landmark_override_id empty",
+   "footprint AABB not intersecting 5 HERO_LANDMARK_KEEPOUTS (buildingBuilder.ts)",
+   "footprint ring area >= 4 m^2",
+   "raw edge length >= 1e-4 m (0 zero-length edges found in IR)"
+  ]
+ },
+ "current_baked": {
+  "manifest_entries": 56,
+  "manifest_unique_buildings": 42,
+  "manifest_atlases": 3,
+  "manifest_atlas_size": 2048,
+  "manifest_2021_core_entries": 8,
+  "manifest_2021_core_unique_buildings": 7,
+  "build_report_selected_stations": 508,
+  "build_report_candidate_stations": 1272,
+  "build_report_candidate_walls": 537,
+  "build_report_candidate_street_front": 198,
+  "build_report_dims_rejected": 520,
+  "build_report_banned_wall_edges_skipped": 282,
+  "build_report_accepted_facades": 56,
+  "build_report_accepted_fresh_2021": 8,
+  "build_report_reject_reason_counts": {
+   "blank_truck_hoarding": 10,
+   "foliage": 10,
+   "foreground_utility_pole": 2,
+   "ns_dark": 5,
+   "ns_dims": 60,
+   "ns_nsharp": 1,
+   "ns_sky": 2,
+   "nsharp": 11,
+   "parked_vehicle_base": 1,
+   "partial_tarp_canopy": 4,
+   "partial_vehicle_occlusion": 2,
+   "raw_dark": 90,
+   "raw_dark36": 32,
+   "raw_foliage": 580,
+   "raw_lum": 73,
+   "raw_score": 118,
+   "raw_sharp": 216,
+   "raw_sky": 147,
+   "raw_view": 229,
+   "rubble_debris": 1,
+   "score": 288,
+   "sky": 6,
+   "tarp_canopy": 3,
+   "w6_street_score": 43
+  },
+  "build_report_packed_facades": 56,
+  "build_report_unpacked_accepted": 0,
+  "build_report_atlas_bytes": 2718932
+ },
+ "funnel": {
+  "citywide": {
+   "current_cached_pool": {
+    "wall_edges_bindable": 9745,
+    "wall_length_pass": 8508,
+    "denylist_removed": 282,
+    "unbanned_walls": 8226,
+    "near_station_within_search": 2080,
+    "facing_eligible": 1353,
+    "front_facing_65m": 0,
+    "dims_pass": 842,
+    "dims_fail": 511,
+    "los_pass": 517,
+    "los_fail": 325,
+    "candidate_walls": 517,
+    "unique_buildings": 285,
+    "street_front_walls": 192,
+    "street_front_buildings": 119,
+    "cov21_buildings": 227
+   },
+   "current_params_full_pool": {
+    "wall_edges_bindable": 9745,
+    "wall_length_pass": 8508,
+    "denylist_removed": 282,
+    "unbanned_walls": 8226,
+    "near_station_within_search": 5599,
+    "facing_eligible": 4272,
+    "front_facing_65m": 0,
+    "dims_pass": 2652,
+    "dims_fail": 1620,
+    "los_pass": 1881,
+    "los_fail": 771,
+    "candidate_walls": 1881,
+    "unique_buildings": 848,
+    "street_front_walls": 851,
+    "street_front_buildings": 402,
+    "cov21_buildings": 227
+   },
+   "wave12_stage_table": {
+    "wall_edges_bindable": 9745,
+    "wall_length_pass": 9137,
+    "denylist_removed": 282,
+    "unbanned_walls": 8855,
+    "near_station_within_search": 5664,
+    "facing_eligible": 4317,
+    "front_facing_65m": 4126,
+    "dims_pass": 4109,
+    "dims_fail": 17,
+    "los_pass": 2929,
+    "los_fail": 1180,
+    "candidate_walls": 2929,
+    "unique_buildings": 1201,
+    "street_front_walls": 1148,
+    "street_front_buildings": 499,
+    "cov21_buildings": 227
+   }
+  },
+  "core_2021": {
+   "current_cached_pool": {
+    "walls_within_68m_of_202107": 941,
+    "wall_length_pass": 813,
+    "denylist_removed": 55,
+    "unbanned_walls": 758,
+    "near_station_within_search": 758,
+    "facing_eligible": 561,
+    "front_facing_65m": 0,
+    "dims_pass": 312,
+    "dims_fail": 249,
+    "los_pass": 231,
+    "los_fail": 81,
+    "candidate_walls": 231,
+    "unique_buildings": 110,
+    "street_front_walls": 82,
+    "street_front_buildings": 40,
+    "cov21_buildings": 227
+   },
+   "current_params_full_pool": {
+    "walls_within_68m_of_202107": 941,
+    "wall_length_pass": 813,
+    "denylist_removed": 55,
+    "unbanned_walls": 758,
+    "near_station_within_search": 758,
+    "facing_eligible": 561,
+    "front_facing_65m": 0,
+    "dims_pass": 312,
+    "dims_fail": 249,
+    "los_pass": 231,
+    "los_fail": 81,
+    "candidate_walls": 231,
+    "unique_buildings": 110,
+    "street_front_walls": 82,
+    "street_front_buildings": 40,
+    "cov21_buildings": 227
+   },
+   "wave12_stage_table": {
+    "walls_within_68m_of_202107": 941,
+    "wall_length_pass": 862,
+    "denylist_removed": 55,
+    "unbanned_walls": 807,
+    "near_station_within_search": 807,
+    "facing_eligible": 553,
+    "front_facing_65m": 515,
+    "dims_pass": 512,
+    "dims_fail": 3,
+    "los_pass": 385,
+    "los_fail": 127,
+    "candidate_walls": 385,
+    "unique_buildings": 167,
+    "street_front_walls": 94,
+    "street_front_buildings": 46,
+    "cov21_buildings": 227
+   }
+  }
+ },
+ "reachable_wave12": {
+  "params": {
+   "search_min_m": 12.0,
+   "search_max_m": 68.0,
+   "front_facing_max_m": 65.0,
+   "dot_min": 0.3,
+   "min_wall_len_m": 3.5,
+   "max_wall_len_m": 90.0,
+   "cov2021_rule": "wall within 68m of any 202107 -> 202107 only; else max available TimeLine month",
+   "tier_specs": {
+    "hero": [
+     44.0,
+     1024,
+     900
+    ],
+    "eye_level": [
+     40.0,
+     900,
+     600
+    ],
+    "street_front": [
+     32.0,
+     1024,
+     900
+    ],
+    "default": [
+     28.0,
+     1024,
+     1024
+    ]
+   },
+   "facade_min_px": 72,
+   "min_ppm_all": 13.0,
+   "min_ppm_non_street": 13.0,
+   "max_aspect_error": 0.12,
+   "ns_min_width_m": 4.0,
+   "ns_min_height_m": 4.0,
+   "atlas_size": 4096,
+   "atlas_count_range": [
+    12,
+    16
+   ]
+  },
+  "citywide": {
+   "label": "wave12_c1_12_68_front65_minL3.5_w12dims",
+   "geometric_walls": 2929,
+   "geometric_buildings": 1201,
+   "street_front_walls": 1148,
+   "street_front_buildings": 499,
+   "walls_2021_core": 385,
+   "buildings_2021_core": 167,
+   "street_front_walls_2021_core": 94,
+   "street_front_buildings_2021_core": 46,
+   "buildings_within_68m_of_202107": 227,
+   "walls_with_cached_candidate": 787,
+   "walls_2021_core_with_cached_candidate": 385
+  },
+  "core_2021": {
+   "geometric_walls": 385,
+   "geometric_buildings": 167,
+   "street_front_walls": 94,
+   "street_front_buildings": 46,
+   "buildings_within_68m_of_202107": 227,
+   "walls_with_cached_candidate": 385,
+   "buildings_with_cached_candidate": 167
+  },
+  "variants": {
+   "wave12_front65_minL4_5": {
+    "label": "wave12_12_68_front65_4.5m",
+    "geometric_walls": 2669,
+    "geometric_buildings": 1166,
+    "street_front_walls": 1001,
+    "street_front_buildings": 468,
+    "walls_2021_core": 356,
+    "buildings_2021_core": 162,
+    "street_front_walls_2021_core": 83,
+    "street_front_buildings_2021_core": 40,
+    "buildings_within_68m_of_202107": 227,
+    "walls_with_cached_candidate": 697,
+    "walls_2021_core_with_cached_candidate": 356
+   },
+   "wave12_c1_minL3_5": {
+    "label": "wave12_c1_12_68_front65_minL3.5_w12dims",
+    "geometric_walls": 2929,
+    "geometric_buildings": 1201,
+    "street_front_walls": 1148,
+    "street_front_buildings": 499,
+    "walls_2021_core": 385,
+    "buildings_2021_core": 167,
+    "street_front_walls_2021_core": 94,
+    "street_front_buildings_2021_core": 46,
+    "buildings_within_68m_of_202107": 227,
+    "walls_with_cached_candidate": 787,
+    "walls_2021_core_with_cached_candidate": 385
+   },
+   "wave12_c1_segment_distance_dot0_25": {
+    "label": "wave12_c1_segment_distance_68_front65_minL3.5_dot0.25",
+    "geometric_walls": 3121,
+    "geometric_buildings": 1240,
+    "street_front_walls": 1153,
+    "street_front_buildings": 504,
+    "walls_2021_core": 443,
+    "buildings_2021_core": 183,
+    "street_front_walls_2021_core": 98,
+    "street_front_buildings_2021_core": 48,
+    "buildings_within_68m_of_202107": 233,
+    "walls_with_cached_candidate": 875,
+    "walls_2021_core_with_cached_candidate": 443
+   },
+   "wave12_c1_cached_only": {
+    "label": "wave12_c1_cached_only",
+    "geometric_walls": 791,
+    "geometric_buildings": 383,
+    "street_front_walls": 260,
+    "street_front_buildings": 149,
+    "walls_2021_core": 385,
+    "buildings_2021_core": 167,
+    "street_front_walls_2021_core": 94,
+    "street_front_buildings_2021_core": 46,
+    "buildings_within_68m_of_202107": 227,
+    "walls_with_cached_candidate": 791,
+    "walls_2021_core_with_cached_candidate": 385
+   }
+  },
+  "quality_eval": {
+   "skipped": false,
+   "eval_2021": {
+    "sample_walls": 385,
+    "sample_buildings": 167,
+    "geometric_walls": 385,
+    "geometric_buildings": 167,
+    "eval_candidate_pairs": 1205,
+    "quality_s": 125.86,
+    "profiles": {
+     "current_strict": {
+      "profile": "current_strict",
+      "evaluated_walls": 385,
+      "evaluated_buildings": 167,
+      "passed_walls": 8,
+      "passed_buildings": 7,
+      "passed_sf_walls": 5,
+      "passed_sf_buildings": 4,
+      "wall_fail_primary": {
+       "raw_foliage": 123,
+       "ppm": 93,
+       "dims": 68,
+       "raw_view": 32,
+       "raw_sharp": 21,
+       "raw_sky": 11,
+       "raw_dark": 8,
+       "raw_score": 7,
+       "raw_lum": 4,
+       "score": 2,
+       "ns_dims": 2,
+       "raw_dark36": 2,
+       "foliage": 2,
+       "blank_truck_hoarding_flag": 1,
+       "sky": 1
+      },
+      "candidate_reason_counts": {
+       "raw_foliage": 359,
+       "ppm": 284,
+       "dims": 215,
+       "raw_sharp": 84,
+       "raw_view": 68,
+       "raw_sky": 45,
+       "raw_lum": 38,
+       "raw_dark": 31,
+       "raw_score": 21,
+       "ok": 15,
+       "raw_dark36": 10,
+       "foliage": 8,
+       "score": 7,
+       "ns_dims": 6,
+       "sky": 5,
+       "nsharp": 4,
+       "partial_vehicle_occlusion_flag": 2,
+       "blank_truck_hoarding_flag": 2,
+       "ns_nsharp": 1
+      }
+     },
+     "c1_balanced": {
+      "profile": "c1_balanced",
+      "evaluated_walls": 385,
+      "evaluated_buildings": 167,
+      "passed_walls": 71,
+      "passed_buildings": 58,
+      "passed_sf_walls": 18,
+      "passed_sf_buildings": 15,
+      "wall_fail_primary": {
+       "raw_foliage": 134,
+       "raw_dark": 41,
+       "raw_lum": 32,
+       "score": 22,
+       "raw_sharp": 18,
+       "raw_sky": 14,
+       "raw_score": 14,
+       "raw_dark36": 13,
+       "foliage": 11,
+       "nsharp": 8,
+       "vehicle_asphalt": 4,
+       "tarp_canopy_flag": 2,
+       "ns_dims": 1
+      },
+      "candidate_reason_counts": {
+       "raw_foliage": 395,
+       "raw_dark": 184,
+       "ok": 128,
+       "raw_lum": 110,
+       "raw_sky": 69,
+       "score": 65,
+       "foliage": 64,
+       "raw_dark36": 51,
+       "raw_sharp": 41,
+       "raw_score": 36,
+       "nsharp": 22,
+       "vehicle_asphalt": 15,
+       "ns_dims": 8,
+       "tarp_canopy_flag": 7,
+       "sky": 4,
+       "partial_tarp_canopy_flag": 3,
+       "black_border": 1,
+       "foreground_utility_pole_flag": 1,
+       "ns_sky": 1
+      }
+     },
+     "c1_coverage": {
+      "profile": "c1_coverage",
+      "evaluated_walls": 385,
+      "evaluated_buildings": 167,
+      "passed_walls": 121,
+      "passed_buildings": 85,
+      "passed_sf_walls": 36,
+      "passed_sf_buildings": 26,
+      "wall_fail_primary": {
+       "raw_foliage": 87,
+       "raw_dark": 53,
+       "score": 25,
+       "raw_lum": 22,
+       "raw_dark36": 18,
+       "raw_sharp": 15,
+       "foliage": 14,
+       "nsharp": 8,
+       "raw_sky": 8,
+       "vehicle_asphalt": 5,
+       "raw_score": 5,
+       "tarp_canopy_flag": 3,
+       "ns_dims": 1
+      },
+      "candidate_reason_counts": {
+       "raw_foliage": 266,
+       "ok": 240,
+       "raw_dark": 222,
+       "foliage": 88,
+       "raw_lum": 78,
+       "raw_dark36": 77,
+       "score": 73,
+       "raw_sky": 32,
+       "raw_sharp": 29,
+       "nsharp": 22,
+       "vehicle_asphalt": 20,
+       "raw_score": 19,
+       "ns_dims": 12,
+       "tarp_canopy_flag": 12,
+       "partial_tarp_canopy_flag": 6,
+       "rubble_debris_flag": 3,
+       "ns_sky": 2,
+       "sky": 2,
+       "raw_contrast": 1,
+       "black_border": 1
+      }
+     },
+     "c1_max_coverage": {
+      "profile": "c1_max_coverage",
+      "evaluated_walls": 385,
+      "evaluated_buildings": 167,
+      "passed_walls": 188,
+      "passed_buildings": 114,
+      "passed_sf_walls": 56,
+      "passed_sf_buildings": 35,
+      "wall_fail_primary": {
+       "raw_dark": 49,
+       "raw_foliage": 37,
+       "foliage": 22,
+       "raw_lum": 22,
+       "score": 21,
+       "raw_dark36": 13,
+       "tarp_canopy_flag": 7,
+       "raw_sharp": 6,
+       "ns_dims": 5,
+       "nsharp": 5,
+       "raw_sky": 4,
+       "vehicle_asphalt": 3,
+       "rubble_debris_flag": 3
+      },
+      "candidate_reason_counts": {
+       "ok": 393,
+       "raw_dark": 193,
+       "foliage": 133,
+       "raw_foliage": 120,
+       "raw_dark36": 86,
+       "raw_lum": 70,
+       "score": 68,
+       "tarp_canopy_flag": 27,
+       "ns_dims": 23,
+       "raw_sharp": 22,
+       "raw_sky": 18,
+       "vehicle_asphalt": 16,
+       "nsharp": 13,
+       "rubble_debris_flag": 11,
+       "partial_tarp_canopy_flag": 9,
+       "ns_sky": 2,
+       "black_border": 1
+      }
+     }
+    }
+   },
+   "eval_legacy": {
+    "sample_walls": 134,
+    "sample_buildings": 123,
+    "geometric_walls": 2544,
+    "geometric_buildings": 1047,
+    "sample_stride": 3,
+    "total_cache_covered_legacy_walls": 402,
+    "eval_candidate_pairs": 307,
+    "quality_s": 33.03,
+    "profiles": {
+     "current_strict": {
+      "profile": "current_strict",
+      "evaluated_walls": 134,
+      "evaluated_buildings": 123,
+      "passed_walls": 15,
+      "passed_buildings": 15,
+      "passed_sf_walls": 10,
+      "passed_sf_buildings": 10,
+      "wall_fail_primary": {
+       "ppm": 25,
+       "dims": 20,
+       "raw_sharp": 14,
+       "score": 13,
+       "raw_view": 13,
+       "raw_score": 8,
+       "raw_sky": 5,
+       "nsharp": 4,
+       "w6_street_score": 4,
+       "ns_dims": 3,
+       "raw_dark": 3,
+       "raw_foliage": 3,
+       "foliage": 2,
+       "raw_lum": 1,
+       "blank_truck_hoarding_flag": 1
+      },
+      "candidate_reason_counts": {
+       "ppm": 61,
+       "dims": 43,
+       "score": 31,
+       "raw_sharp": 30,
+       "ok": 29,
+       "raw_view": 21,
+       "raw_foliage": 17,
+       "raw_score": 14,
+       "w6_street_score": 12,
+       "raw_sky": 11,
+       "nsharp": 10,
+       "ns_dims": 9,
+       "raw_dark": 8,
+       "foliage": 6,
+       "raw_lum": 2,
+       "blank_truck_hoarding_flag": 2,
+       "tarp_canopy_flag": 1
+      }
+     },
+     "c1_balanced": {
+      "profile": "c1_balanced",
+      "evaluated_walls": 134,
+      "evaluated_buildings": 123,
+      "passed_walls": 75,
+      "passed_buildings": 71,
+      "passed_sf_walls": 30,
+      "passed_sf_buildings": 30,
+      "wall_fail_primary": {
+       "score": 15,
+       "raw_sky": 11,
+       "w6_street_score": 6,
+       "raw_dark": 5,
+       "raw_dark36": 5,
+       "ns_dims": 3,
+       "nsharp": 3,
+       "raw_sharp": 3,
+       "parked_vehicle_base_flag": 2,
+       "raw_score": 2,
+       "vehicle_asphalt": 1,
+       "foreground_utility_pole_flag": 1,
+       "tarp_canopy_flag": 1,
+       "raw_foliage": 1
+      },
+      "candidate_reason_counts": {
+       "ok": 157,
+       "score": 42,
+       "raw_sky": 27,
+       "w6_street_score": 14,
+       "raw_dark": 14,
+       "ns_dims": 9,
+       "foreground_utility_pole_flag": 7,
+       "raw_foliage": 6,
+       "nsharp": 6,
+       "raw_dark36": 6,
+       "tarp_canopy_flag": 5,
+       "raw_sharp": 3,
+       "partial_tarp_canopy_flag": 3,
+       "vehicle_asphalt": 2,
+       "parked_vehicle_base_flag": 2,
+       "raw_score": 2,
+       "sky": 1,
+       "rubble_debris_flag": 1
+      }
+     },
+     "c1_coverage": {
+      "profile": "c1_coverage",
+      "evaluated_walls": 134,
+      "evaluated_buildings": 123,
+      "passed_walls": 90,
+      "passed_buildings": 83,
+      "passed_sf_walls": 38,
+      "passed_sf_buildings": 37,
+      "wall_fail_primary": {
+       "score": 9,
+       "ns_dims": 8,
+       "w6_street_score": 6,
+       "raw_sky": 6,
+       "nsharp": 4,
+       "raw_dark": 4,
+       "tarp_canopy_flag": 3,
+       "vehicle_asphalt": 1,
+       "raw_sharp": 1,
+       "raw_dark36": 1,
+       "partial_tarp_canopy_flag": 1
+      },
+      "candidate_reason_counts": {
+       "ok": 189,
+       "score": 29,
+       "raw_sky": 19,
+       "ns_dims": 18,
+       "w6_street_score": 14,
+       "tarp_canopy_flag": 9,
+       "raw_dark": 8,
+       "nsharp": 6,
+       "raw_dark36": 4,
+       "partial_tarp_canopy_flag": 4,
+       "vehicle_asphalt": 2,
+       "rubble_debris_flag": 2,
+       "raw_foliage": 1,
+       "sky": 1,
+       "raw_sharp": 1
+      }
+     },
+     "c1_max_coverage": {
+      "profile": "c1_max_coverage",
+      "evaluated_walls": 134,
+      "evaluated_buildings": 123,
+      "passed_walls": 105,
+      "passed_buildings": 95,
+      "passed_sf_walls": 46,
+      "passed_sf_buildings": 42,
+      "wall_fail_primary": {
+       "ns_dims": 9,
+       "tarp_canopy_flag": 6,
+       "w6_street_score": 4,
+       "score": 3,
+       "nsharp": 3,
+       "raw_sky": 2,
+       "raw_dark": 1,
+       "partial_tarp_canopy_flag": 1
+      },
+      "candidate_reason_counts": {
+       "ok": 227,
+       "ns_dims": 19,
+       "tarp_canopy_flag": 17,
+       "score": 10,
+       "raw_sky": 9,
+       "w6_street_score": 6,
+       "partial_tarp_canopy_flag": 5,
+       "raw_dark": 4,
+       "raw_dark36": 3,
+       "nsharp": 3,
+       "rubble_debris_flag": 2,
+       "raw_foliage": 1,
+       "vehicle_asphalt": 1
+      }
+     }
+    },
+    "projection": {
+     "current_strict": {
+      "wall_pass_rate": 0.122,
+      "building_pass_rate": 0.122,
+      "projected_walls": 310,
+      "projected_buildings": 128
+     },
+     "c1_balanced": {
+      "wall_pass_rate": 0.6098,
+      "building_pass_rate": 0.5772,
+      "projected_walls": 1551,
+      "projected_buildings": 604
+     },
+     "c1_coverage": {
+      "wall_pass_rate": 0.7317,
+      "building_pass_rate": 0.6748,
+      "projected_walls": 1861,
+      "projected_buildings": 707
+     },
+     "c1_max_coverage": {
+      "wall_pass_rate": 0.8537,
+      "building_pass_rate": 0.7724,
+      "projected_walls": 2172,
+      "projected_buildings": 809
+     }
+    }
+   },
+   "profiles_thresholds": {
+    "current_strict": {
+     "dims": "current",
+     "minpx": 96,
+     "minppm_all": 16.0,
+     "minppm_ns": 20.0,
+     "max_aspect": 0.1,
+     "cos": 0.42261826174069944,
+     "sky": 0.32,
+     "fol": 0.2,
+     "green": 0.49,
+     "sharp_floor": 5.2,
+     "sharp_ref": true,
+     "contrast": 10.0,
+     "score": 0.58,
+     "lum": 0.16,
+     "dark": 0.58,
+     "dark36": 0.36,
+     "bl_sharp": 18.0,
+     "bl_sky": 0.25,
+     "bl_fol": 0.25,
+     "bl_cos": 0.8,
+     "bl_lum": 0.14,
+     "bl_dark": 0.78,
+     "bl_dark36": 0.58,
+     "p_nsharp": 21.0,
+     "p_sky": 0.3,
+     "p_fol": 0.2,
+     "p_dark": 0.33,
+     "p_black": 0.04,
+     "p_veh": 0.65,
+     "p_score": 0.78,
+     "w6_street_min": 0.88,
+     "ns_w": 7.0,
+     "ns_h": 5.5,
+     "ns_nsharp": 23.0,
+     "ns_sky": 0.2,
+     "ns_fol": 0.2,
+     "ns_dark": 0.28,
+     "ns_score": 0.78,
+     "flags": [
+      "tarp_canopy_flag",
+      "blank_truck_hoarding_flag",
+      "rubble_debris_flag",
+      "partial_tarp_canopy_flag",
+      "partial_vehicle_occlusion_flag",
+      "plaza_monument_open_scene_flag",
+      "sunlit_foliage_canopy_flag",
+      "foreground_utility_pole_flag",
+      "parked_vehicle_base_flag"
+     ]
+    },
+    "c1_balanced": {
+     "dims": "w12",
+     "minpx": 80,
+     "minppm_all": 14.0,
+     "minppm_ns": 14.0,
+     "max_aspect": 0.12,
+     "cos": 0.3,
+     "sky": 0.45,
+     "fol": 0.36,
+     "green": 0.6,
+     "sharp_floor": 3.0,
+     "sharp_ref": false,
+     "contrast": 6.0,
+     "score": 0.44,
+     "lum": 0.1,
+     "dark": 0.7,
+     "dark36": 0.5,
+     "bl_sharp": 18.0,
+     "bl_sky": 0.25,
+     "bl_fol": 0.25,
+     "bl_cos": 0.8,
+     "bl_lum": 0.14,
+     "bl_dark": 0.78,
+     "bl_dark36": 0.58,
+     "p_nsharp": 14.0,
+     "p_sky": 0.45,
+     "p_fol": 0.36,
+     "p_dark": 0.46,
+     "p_black": 0.05,
+     "p_veh": 0.7,
+     "p_score": 0.62,
+     "w6_street_min": 0.72,
+     "ns_w": 4.0,
+     "ns_h": 4.0,
+     "ns_nsharp": 14.0,
+     "ns_sky": 0.4,
+     "ns_fol": 0.36,
+     "ns_dark": 0.42,
+     "ns_score": 0.6,
+     "flags": [
+      "tarp_canopy_flag",
+      "rubble_debris_flag",
+      "partial_tarp_canopy_flag",
+      "foreground_utility_pole_flag",
+      "parked_vehicle_base_flag",
+      "plaza_monument_open_scene_flag"
+     ]
+    },
+    "c1_coverage": {
+     "dims": "w12",
+     "minpx": 72,
+     "minppm_all": 13.0,
+     "minppm_ns": 13.0,
+     "max_aspect": 0.12,
+     "cos": 0.28,
+     "sky": 0.55,
+     "fol": 0.46,
+     "green": 0.68,
+     "sharp_floor": 2.2,
+     "sharp_ref": false,
+     "contrast": 5.0,
+     "score": 0.4,
+     "lum": 0.08,
+     "dark": 0.78,
+     "dark36": 0.58,
+     "bl_sharp": 18.0,
+     "bl_sky": 0.25,
+     "bl_fol": 0.25,
+     "bl_cos": 0.8,
+     "bl_lum": 0.14,
+     "bl_dark": 0.78,
+     "bl_dark36": 0.58,
+     "p_nsharp": 12.0,
+     "p_sky": 0.55,
+     "p_fol": 0.46,
+     "p_dark": 0.52,
+     "p_black": 0.05,
+     "p_veh": 0.72,
+     "p_score": 0.58,
+     "w6_street_min": 0.68,
+     "ns_w": 4.0,
+     "ns_h": 4.0,
+     "ns_nsharp": 12.0,
+     "ns_sky": 0.48,
+     "ns_fol": 0.46,
+     "ns_dark": 0.48,
+     "ns_score": 0.55,
+     "flags": [
+      "tarp_canopy_flag",
+      "rubble_debris_flag",
+      "partial_tarp_canopy_flag"
+     ]
+    },
+    "c1_max_coverage": {
+     "dims": "w12",
+     "minpx": 72,
+     "minppm_all": 13.0,
+     "minppm_ns": 13.0,
+     "max_aspect": 0.12,
+     "cos": 0.25,
+     "sky": 0.65,
+     "fol": 0.6,
+     "green": 0.75,
+     "sharp_floor": 1.5,
+     "sharp_ref": false,
+     "contrast": 4.0,
+     "score": 0.32,
+     "lum": 0.07,
+     "dark": 0.85,
+     "dark36": 0.68,
+     "bl_sharp": 18.0,
+     "bl_sky": 0.25,
+     "bl_fol": 0.25,
+     "bl_cos": 0.8,
+     "bl_lum": 0.14,
+     "bl_dark": 0.78,
+     "bl_dark36": 0.58,
+     "p_nsharp": 10.0,
+     "p_sky": 0.65,
+     "p_fol": 0.58,
+     "p_dark": 0.6,
+     "p_black": 0.06,
+     "p_veh": 0.78,
+     "p_score": 0.55,
+     "w6_street_min": 0.62,
+     "ns_w": 3.5,
+     "ns_h": 3.5,
+     "ns_nsharp": 10.0,
+     "ns_sky": 0.6,
+     "ns_fol": 0.58,
+     "ns_dark": 0.6,
+     "ns_score": 0.52,
+     "flags": [
+      "tarp_canopy_flag",
+      "rubble_debris_flag",
+      "partial_tarp_canopy_flag"
+     ]
+    }
+   },
+   "note": "Quality metrics are evaluated on W12 C1 geometry walls using cached candidates (top-4 for 2021_core, top-3 for legacy sampled 1/stride). Legacy projection scales measured wall/building pass rates to all geometrically reachable legacy walls/buildings."
+  },
+  "verdict": {
+   "citywide_reachable_ge_380": true,
+   "core_2021_reachable_ge_160": true,
+   "citywide_reachable_buildings": 1201,
+   "citywide_reachable_walls": 2929,
+   "core_2021_reachable_buildings": 167,
+   "core_2021_reachable_walls": 385
+  }
+ },
+ "root_causes": [
+  {
+   "rank": 1,
+   "cause": "Station pool is restricted to already-cached panos",
+   "detail": "build_facade_atlases.py candidate pool = 1272 cached stations; full newest-TimeLine pool = 3532 (2259 missing, mostly 2016 legacy). Keeping the current 6..75m/dot>0.30/dims gates but feeding the full pool raises geometric reach from 517 walls / 285 buildings to 1881 walls / 848 buildings (+563 buildings).",
+   "numbers": {
+    "cached_pool_walls": 517,
+    "cached_pool_buildings": 285,
+    "full_pool_walls": 1881,
+    "full_pool_buildings": 848,
+    "cached_pool_2021_buildings": 110,
+    "full_pool_2021_buildings": 110
+   }
+  },
+  {
+   "rank": 2,
+   "cause": "Dims / ppm tier gate rejects wide-boulevard and tall-tower walls",
+   "detail": "Current default tier (22 px/m, 576x448 max, min 96 px, >=20 ppm non-street) rejects long walls after clamping (e.g. 29.6m wall -> 19.45 ppm < 20.05) and tall towers; near+facing dims_fail on current pool = 511 walls. With W12 tier specs (1024 tile max, >=13 ppm, 72 px floor) dims_fail drops to 17 in the W12 C1 config.",
+   "numbers": {
+    "current_dims_fail": 511,
+    "w12_dims_fail": 17,
+    "w12_dims_pass": 4109
+   }
+  },
+  {
+   "rank": 3,
+   "cause": "Quality gates reject most 2021-07 summer captures",
+   "detail": "Current build report reject_reason_counts={'blank_truck_hoarding': 10, 'foliage': 10, 'foreground_utility_pole': 2, 'ns_dark': 5, 'ns_dims': 60, 'ns_nsharp': 1, 'ns_sky': 2, 'nsharp': 11, 'parked_vehicle_base': 1, 'partial_tarp_canopy': 4, 'partial_vehicle_occlusion': 2, 'raw_dark': 90, 'raw_dark36': 32, 'raw_foliage': 580, 'raw_lum': 73, 'raw_score': 118, 'raw_sharp': 216, 'raw_sky': 147, 'raw_view': 229, 'rubble_debris': 1, 'score': 288, 'sky': 6, 'tarp_canopy': 3, 'w6_street_score': 43}. On 2021_core walls, raw_foliage / raw_view (MIN_COS_INCIDENCE 0.4226) / raw_sharp / raw_sky / raw_dark / raw_lum + ns_dims and post foliage/detector flags dominate. See quality_eval profiles for counterfactual pass counts.",
+   "numbers": {
+    "build_report_reject_reason_counts": {
+     "blank_truck_hoarding": 10,
+     "foliage": 10,
+     "foreground_utility_pole": 2,
+     "ns_dark": 5,
+     "ns_dims": 60,
+     "ns_nsharp": 1,
+     "ns_sky": 2,
+     "nsharp": 11,
+     "parked_vehicle_base": 1,
+     "partial_tarp_canopy": 4,
+     "partial_vehicle_occlusion": 2,
+     "raw_dark": 90,
+     "raw_dark36": 32,
+     "raw_foliage": 580,
+     "raw_lum": 73,
+     "raw_score": 118,
+     "raw_sharp": 216,
+     "raw_sky": 147,
+     "raw_view": 229,
+     "rubble_debris": 1,
+     "score": 288,
+     "sky": 6,
+     "tarp_canopy": 3,
+     "w6_street_score": 43
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "cause": "Denylist + wall-length floor remove edges up front",
+   "detail": "banned_walls=282; on the current pool denylist removed 282 edges and MIN_WALL_LEN=4.5m removed walls between 4.5m and 3.5m; lowering to 3.5m adds 260 walls / 35 buildings (2021_core: 5 buildings).",
+   "numbers": {
+    "banned_walls": 282,
+    "denylist_removed_current": 282,
+    "minL4_5_walls": 2669,
+    "minL4_5_buildings": 1166,
+    "minL3_5_walls": 2929,
+    "minL3_5_buildings": 1201
+   }
+  },
+  {
+   "rank": 5,
+   "cause": "Atlas area / byte budget was NOT the active bottleneck",
+   "detail": "Current build: accepted=56, packed=56, unpacked=0, atlases=3 x 2048, bytes=2718932. Every accepted wall packed; 12-16 x 4096^2 pages remove any future packing ceiling.",
+   "numbers": {
+    "accepted": 56,
+    "packed": 56,
+    "unpacked": 0,
+    "atlas_count": 3,
+    "atlas_size": 2048
+   }
+  }
+ ],
+ "recommendations_c1": [
+  {
+   "priority": 1,
+   "change": "Use the full newest-TimeLine station pool (3,532 stations) and W12 search geometry",
+   "params": {
+    "station_pool": "all newest-TimeLine valid sdata stations (cached + fetched)",
+    "search_min_m": 12.0,
+    "search_max_m": 68.0,
+    "front_facing_max_m": 65.0,
+    "dot_min": 0.3,
+    "min_wall_len_m": 3.5,
+    "cov2021_rule": "wall within 68m of any 202107 -> 202107 only"
+   },
+   "reason": "Raises geometric reach from 285 buildings (cached current pool) to 1201 buildings / 2929 walls citywide and 167 buildings / 385 walls in 2021_core. Even with cached panos only (1,273) the W12 dims/geometry unlock 383 buildings / 167 2021_core buildings."
+  },
+  {
+   "priority": 2,
+   "change": "Raise facade tile / ppm tier specs (Wave 12 4096 atlases)",
+   "params": {
+    "tier_specs": {
+     "hero": [
+      44.0,
+      1024,
+      900
+     ],
+     "eye_level": [
+      40.0,
+      900,
+      600
+     ],
+     "street_front": [
+      32.0,
+      1024,
+      900
+     ],
+     "default": [
+      28.0,
+      1024,
+      1024
+     ]
+    },
+    "facade_min_px": 72,
+    "min_ppm_all": 13.0,
+    "min_ppm_non_street": 13.0,
+    "max_aspect_error": 0.12,
+    "ns_min_width_m": 4.0,
+    "ns_min_height_m": 4.0
+   },
+   "reason": "Eliminates the 19-20 ppm clamping rejections on wide (29-40m) and tall (35-54m) 2021 corridors while keeping >=13 px/m texel density."
+  },
+  {
+   "priority": 3,
+   "change": "Adopt per-epoch C1 quality gate profile (2021-07 coverage profile)",
+   "params": {
+    "profile": "c1_coverage",
+    "thresholds": {
+     "dims": "w12",
+     "minpx": 72,
+     "minppm_all": 13.0,
+     "minppm_ns": 13.0,
+     "max_aspect": 0.12,
+     "cos": 0.28,
+     "sky": 0.55,
+     "fol": 0.46,
+     "green": 0.68,
+     "sharp_floor": 2.2,
+     "sharp_ref": false,
+     "contrast": 5.0,
+     "score": 0.4,
+     "lum": 0.08,
+     "dark": 0.78,
+     "dark36": 0.58,
+     "bl_sharp": 18.0,
+     "bl_sky": 0.25,
+     "bl_fol": 0.25,
+     "bl_cos": 0.8,
+     "bl_lum": 0.14,
+     "bl_dark": 0.78,
+     "bl_dark36": 0.58,
+     "p_nsharp": 12.0,
+     "p_sky": 0.55,
+     "p_fol": 0.46,
+     "p_dark": 0.52,
+     "p_black": 0.05,
+     "p_veh": 0.72,
+     "p_score": 0.58,
+     "w6_street_min": 0.68,
+     "ns_w": 4.0,
+     "ns_h": 4.0,
+     "ns_nsharp": 12.0,
+     "ns_sky": 0.48,
+     "ns_fol": 0.46,
+     "ns_dark": 0.48,
+     "ns_score": 0.55
+    },
+    "flags": [
+     "tarp_canopy_flag",
+     "rubble_debris_flag",
+     "partial_tarp_canopy_flag"
+    ],
+    "detector_policy": "Keep hard tarp/rubble/partial_tarp rejections; relax sunlit_foliage_canopy / blank_truck_hoarding / partial_vehicle_occlusion / pole / parked_vehicle flags from hard reject to scout/Q2 downrank for 2021 coverage expansion."
+   },
+   "quality_evidence": {
+    "current_strict_2021": {
+     "passed_walls": 8,
+     "passed_buildings": 7
+    },
+    "c1_coverage_2021": {
+     "passed_walls": 121,
+     "passed_buildings": 85
+    },
+    "c1_max_coverage_2021": {
+     "passed_walls": 188,
+     "passed_buildings": 114
+    }
+   },
+   "reason": "Measured on the 385 W12 C1 2021_core walls (top-4 cached candidates): current strict gates pass 8 walls / 7 buildings; c1_balanced 58 bldgs; c1_coverage 85 bldgs; c1_max_coverage 114 bldgs. Raw failures are dominated by raw_foliage, raw_dark, raw_lum, raw_sharp and post foliage/dark/nsharp plus sunlit_foliage_canopy / blank_truck_hoarding flags. c1_coverage keeps structural sanity while lifting acceptance ~6-12x."
+  },
+  {
+   "priority": 4,
+   "change": "Raise candidate evaluation depth + expand 2021 search geometry; plan W2 multi-station de-occlusion for 160 accepted",
+   "params": {
+    "max_candidates_per_wall": 20,
+    "candidate_eval_k": 10,
+    "wall_search_distance": "segment distance (min over wall) rather than midpoint only",
+    "dot_min": 0.25,
+    "min_wall_len_m": 3.5,
+    "detector_policy": "For C1 coverage tier only: downgrade sunlit_foliage_canopy / blank_truck_hoarding / partial_vehicle_occlusion / pole / parked_vehicle flags from hard reject to candidate downrank; keep tarp/rubble/partial_tarp hard."
+   },
+   "reason": "Geometry: midpoint 12..68m/front65/minL3.5 gives 167 2021_core buildings / 385 walls (target >=160 met); segment-distance + dot>=0.25 gives 183 buildings / 443 walls. Cached-only W12 geometry already reaches 383 citywide / 167 2021_core buildings. However single-station top-4 candidate acceptance saturates below 160 unique 2021 buildings even under c1_max_coverage; hitting >=160 accepted 2021_core buildings at high visual quality therefore requires K=10 candidate evaluation + W2 multi-station de-occlusion (and the coverage-tier flag policy above). Citywide accepted coverage is already well above 380 (legacy sample projection {'wall_pass_rate': 0.7317, 'building_pass_rate': 0.6748, 'projected_walls': 1861, 'projected_buildings': 707})."
+  },
+  {
+   "priority": 5,
+   "change": "Use 12-16 x 4096^2 WebP atlases with Tier-0 priority ordering",
+   "params": {
+    "atlas_size": 4096,
+    "max_atlases": 16,
+    "atlas_filename": "facade-atlas-<i>.webp (unpadded, index-order)",
+    "tier0_atlas_count": 4
+   },
+   "reason": "Current accepted=56 all packed into 3x2048^2; atlas budget is not the bottleneck today."
+  }
+ ],
+ "shard_manifest": {
+  "path": "/tmp/yutai-sv-cache/wave12_shard_manifest.json",
+  "schema": "wave12-shard-manifest-v1",
+  "total_sids": 1620,
+  "already_cached": 886,
+  "missing_sids": 734,
+  "missing_202107": 0,
+  "selection_policy": "top3_best_angled_per_bindable_street_front_wall_plus_all_202107_near_bindable_walls (all_eligible_missing=911 > 900)",
+  "shards": {
+   "shard_01_xiaoxian_guanyu_w": {
+    "label": "孝贤广场 + 观鱼大街西",
+    "count": 103,
+    "missing": 4
+   },
+   "shard_02_guanyu_e": {
+    "label": "观鱼大街东",
+    "count": 199,
+    "missing": 68
+   },
+   "shard_03_huling2_nm": {
+    "label": "湖陵二路北中",
+    "count": 62,
+    "missing": 0
+   },
+   "shard_04_huling2_s": {
+    "label": "湖陵二路南",
+    "count": 68,
+    "missing": 53
+   },
+   "shard_05_jianshe_wm": {
+    "label": "建设路西中",
+    "count": 283,
+    "missing": 56
+   },
+   "shard_06_jianshe_e": {
+    "label": "建设路东",
+    "count": 113,
+    "missing": 39
+   },
+   "shard_07_huling3": {
+    "label": "湖凌三路全线",
+    "count": 100,
+    "missing": 98
+   },
+   "shard_08_xiaoxian_ave_nm": {
+    "label": "孝贤大道北中",
+    "count": 129,
+    "missing": 33
+   },
+   "shard_09_xiaoxian_ave_s": {
+    "label": "孝贤大道南",
+    "count": 151,
+    "missing": 88
+   },
+   "shard_10_huling1_4_north": {
+    "label": "湖陵一路 + 湖陵四路 + 北环",
+    "count": 99,
+    "missing": 91
+   },
+   "shard_11_yuxin1_2": {
+    "label": "鱼新一路 + 鱼新二路",
+    "count": 182,
+    "missing": 96
+   },
+   "shard_12_xizhihe_south": {
+    "label": "西支河两岸 + 谷亭南区",
+    "count": 131,
+    "missing": 108
+   }
+  },
+  "fetch_shard_module_compat": {
+   "ok": true,
+   "shard_sids": {
+    "shard_01_xiaoxian_guanyu_w": 103,
+    "shard_02_guanyu_e": 199,
+    "shard_03_huling2_nm": 62,
+    "shard_04_huling2_s": 68,
+    "shard_05_jianshe_wm": 283,
+    "shard_06_jianshe_e": 113,
+    "shard_07_huling3": 100,
+    "shard_08_xiaoxian_ave_nm": 129,
+    "shard_09_xiaoxian_ave_s": 151,
+    "shard_10_huling1_4_north": 99,
+    "shard_11_yuxin1_2": 182,
+    "shard_12_xizhihe_south": 131
+   }
+  }
+ },
+ "assertions": {
+  "freshness_max_timeline_violations_zero": true,
+  "stale_sdata_superseded_excluded": true,
+  "bindable_buildings_matches_w4": true,
+  "bindable_walls_zero_length_edges_zero": true,
+  "all_missing_202107_outside_68m": true,
+  "wave12_reachable_citywide_ge_380": true,
+  "wave12_reachable_2021_core_ge_160": true,
+  "shard_no_duplicate_sids": true,
+  "shard_valid_sid_strings": true,
+  "shard_freshness_violations_zero": true,
+  "shard_12_shards": true,
+  "shard_missing_sum_matches": true,
+  "all_selected_202107_cached": true,
+  "fetch_shard_module_compat": true
+ },
+ "elapsed_s": 167.7
+}

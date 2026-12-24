@@ -1,0 +1,281 @@
+{
+  "schema": "yutai-real-streetview-gt-slot/v1",
+  "slot": "06",
+  "generatedAt": "2026-12-24T14:21:01+00:00",
+  "count": 2,
+  "results": [
+    {
+      "targetId": "shot_08",
+      "category": "audit_shot",
+      "corridorName": null,
+      "title": "湖陵二路 × 鱼新一路 · 信号灯路口",
+      "expectedEpoch": "2016-03/04_sole",
+      "cameraType": "street_level",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/08_yuxin1_intersection.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_08.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": 39.96,
+      "worldZ": 630.0,
+      "yawDeg": -175.279,
+      "pitchDeg": 0.0,
+      "fovDeg": 72.0,
+      "sid": "09016300011603291119169735H",
+      "captureDate": "20160329",
+      "timelineDates": [
+        "201603"
+      ],
+      "timelineEntries": [
+        {
+          "id": "09016300011603291119169735H",
+          "timeLine": "201603",
+          "date": "20160329",
+          "dateDerivedFromSid": false,
+          "year": "2016",
+          "isCurrent": true
+        }
+      ],
+      "timelineMaxId": "09016300011603291119169735H",
+      "timelineMaxYM": "201603",
+      "timelineMaxDate": "20160329",
+      "freshnessViolation": false,
+      "moveDir": 174.2,
+      "heading": 174.2,
+      "stationRoadName": "孝贤大道",
+      "stationDistM": 5.48,
+      "stationWorldX": 41.95,
+      "stationWorldZ": 624.9,
+      "stationBd09mc": [
+        12986340.08,
+        4139891.51
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 1.04,
+      "stationRollDeg": 0.13,
+      "requestedSid": "09016300011603291119169735H",
+      "epochPolicy": "nearest_any_epoch_2016_sole_zone",
+      "epochFallback": false,
+      "candidateCount": 82,
+      "candidates": [
+        {
+          "sid": "09016300011603291119169735H",
+          "distM": 5.48,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291119199655H",
+          "distM": 7.24,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291300108605H",
+          "distM": 12.94,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291119129835H",
+          "distM": 15.32,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291300094565H",
+          "distM": 16.15,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291119213055H",
+          "distM": 16.74,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291300121715H",
+          "distM": 19.23,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291300079905H",
+          "distM": 23.2,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/09016300011603291119169735H.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12986337.69,
+          4139885.17
+        ],
+        "centerProbe": {
+          "sid": "09016300011603291119169735H",
+          "distM": 5.06,
+          "road": ""
+        },
+        "ringProbes": 0,
+        "qsdataSids": [
+          "09016300011603291119169735H"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 165.31,
+        "nonBlackFrac": 0.9944,
+        "nonWhiteFrac": 0.8456,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    },
+    {
+      "targetId": "shot_13",
+      "category": "audit_shot",
+      "corridorName": null,
+      "title": "老城民居街巷 · 古亭老街片区",
+      "expectedEpoch": "2016-03/04_sole",
+      "cameraType": "street_level",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/13_old_town_alley.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_13.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": 380.0,
+      "worldZ": 238.47,
+      "yawDeg": -85.067,
+      "pitchDeg": 0.0,
+      "fovDeg": 72.0,
+      "sid": "09016300011604121258321775H",
+      "captureDate": "20160412",
+      "timelineDates": [
+        "201604"
+      ],
+      "timelineEntries": [
+        {
+          "id": "09016300011604121258321775H",
+          "timeLine": "201604",
+          "date": "20160412",
+          "dateDerivedFromSid": false,
+          "year": "2016",
+          "isCurrent": true
+        }
+      ],
+      "timelineMaxId": "09016300011604121258321775H",
+      "timelineMaxYM": "201604",
+      "timelineMaxDate": "20160412",
+      "freshnessViolation": false,
+      "moveDir": 84.17,
+      "heading": 84.17,
+      "stationRoadName": "",
+      "stationDistM": 1.86,
+      "stationWorldX": 380.16,
+      "stationWorldZ": 236.61,
+      "stationBd09mc": [
+        12986754.73,
+        4140360.76
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 1.25,
+      "stationRollDeg": -1.39,
+      "requestedSid": "09016300011604121258321775H",
+      "epochPolicy": "nearest_any_epoch_2016_sole_zone",
+      "epochFallback": false,
+      "candidateCount": 91,
+      "candidates": [
+        {
+          "sid": "09016300011604121258321775H",
+          "distM": 1.86,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011604121258308965H",
+          "distM": 10.89,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011604121258335285H",
+          "distM": 11.96,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011604121258348095H",
+          "distM": 22.5,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011604121258295065H",
+          "distM": 22.68,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011604121258281285H",
+          "distM": 34.9,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011604121258364025H",
+          "distM": 35.85,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011604121258268445H",
+          "distM": 46.44,
+          "captureDate": "20160412",
+          "road": ""
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "own_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-real-streetview-gt/cache/panos/09016300011604121258321775H_z4.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12986754.58,
+          4140358.33
+        ],
+        "centerProbe": {
+          "sid": "09016300011604121258321775H",
+          "distM": 1.3,
+          "road": ""
+        },
+        "ringProbes": 0,
+        "qsdataSids": [
+          "09016300011604121258321775H"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 189.04,
+        "nonBlackFrac": 1.0,
+        "nonWhiteFrac": 0.9993,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    }
+  ],
+  "failed": []
+}

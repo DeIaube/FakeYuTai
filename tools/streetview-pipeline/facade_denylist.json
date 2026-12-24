@@ -1,0 +1,2207 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "W9-Compiler-IR-StreetFront-Auditor / audit_wave3_tile_defects.py",
+  "generated_at": "2026-12-23T17:21:40.523648+00:00",
+  "source_manifest": "public/assets/facades/facade-manifest.json",
+  "source_manifest_mtime": "2026-12-23T16:05:16.370217+00:00",
+  "description": "Wave-3 facade tile denylist + validated post-harmonize quality gates for W7 to wire into build_facade_atlases.py.",
+  "counts": {
+    "banned_walls": 282,
+    "banned_wall_stations": 39,
+    "pinned_wall_stations": 26
+  },
+  "banned_walls": [
+    {
+      "fid": "bld_01611",
+      "edgeIndex": 2,
+      "reason": "QA-5 P2-b blurry red/pink wall ad at 30-39m (Shot 09 left-edge pink blob) — explicitly banned so unsharp amount=0.62 can never re-admit it"
+    },
+    {
+      "fid": "bld_01578",
+      "edgeIndex": 0,
+      "reason": "market-tent / folding-canopy stall photo accepted as facade (QA-5 N-3; 512x97, score 0.694) — procedural fallback"
+    },
+    {
+      "fid": "bld_01571",
+      "edgeIndex": 1,
+      "reason": "market-tent / folding-canopy stall photo accepted as facade (QA-5 N-3; 237x128, score 0.822) — procedural fallback"
+    },
+    {
+      "fid": "bld_00528",
+      "edgeIndex": 5,
+      "reason": "garage ceiling / arcade soffit fills crop — no building facade visible (QA-8 tile 123)"
+    },
+    {
+      "fid": "bld_00245",
+      "edgeIndex": 3,
+      "reason": "hoarding billboard + street tree only — scene-only non-facade (QA-8 tile 148)"
+    },
+    {
+      "fid": "bld_00484",
+      "edgeIndex": 3,
+      "reason": "roof edge + sky/black band — no facade (QA-8 tile 303)"
+    },
+    {
+      "fid": "bld_01618",
+      "edgeIndex": 3,
+      "reason": "1-storey 3.0 m boundary/hoarding with street scene & tiny shopfronts (QA-8 tile 349; score 0.91 blind spot)"
+    },
+    {
+      "fid": "bld_00063",
+      "edgeIndex": 3,
+      "reason": "park path + pedestrians — non-facade boundary edge (QA-8 tile 355)"
+    },
+    {
+      "fid": "bld_00092",
+      "edgeIndex": 10,
+      "reason": "blurry riverbank fence + 48% foliage — non-facade fence edge (QA-8 tile 358)"
+    },
+    {
+      "fid": "bld_00559",
+      "edgeIndex": 3,
+      "reason": "white shed + fence — non-facade shed/fence edge (QA-8 tile 392)"
+    },
+    {
+      "fid": "bld_00559",
+      "edgeIndex": 2,
+      "reason": "plaque close-up on green gate — non-facade gate detail (QA-8 tile 393)"
+    },
+    {
+      "fid": "bld_01095",
+      "edgeIndex": 0,
+      "reason": "corrugated-roof stall/shed fills crop — non-facade (QA-8 tile 219)"
+    },
+    {
+      "fid": "bld_00181",
+      "edgeIndex": 2,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 55)"
+    },
+    {
+      "fid": "bld_00195",
+      "edgeIndex": 5,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 56; 17.5% aspect error)"
+    },
+    {
+      "fid": "bld_00195",
+      "edgeIndex": 4,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 57; 40.8% aspect error)"
+    },
+    {
+      "fid": "bld_00208",
+      "edgeIndex": 0,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 58)"
+    },
+    {
+      "fid": "bld_00188",
+      "edgeIndex": 1,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 59; 24.6% aspect error)"
+    },
+    {
+      "fid": "bld_01368",
+      "edgeIndex": 17,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 60; 79.0% aspect error)"
+    },
+    {
+      "fid": "bld_01368",
+      "edgeIndex": 10,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 61; 79.0% aspect error; black row band 3.9%)"
+    },
+    {
+      "fid": "bld_01368",
+      "edgeIndex": 9,
+      "reason": "extreme-sliver aspect-clamped 64x384 strip (tile 62; 79.0% aspect error)"
+    },
+    {
+      "fid": "bld_00509",
+      "edgeIndex": 2,
+      "reason": "extreme-sliver aspect-clamped 512x64 strip (tile 444; 24.8% aspect error)"
+    },
+    {
+      "fid": "bld_00063",
+      "edgeIndex": 2,
+      "reason": "extreme-sliver aspect-clamped 512x64 strip (tile 445; 45.3% foliage)"
+    },
+    {
+      "fid": "bld_01620",
+      "edgeIndex": 1,
+      "reason": "extreme-sliver aspect-clamped 512x64 strip (tile 446; 32.2% aspect error)"
+    },
+    {
+      "fid": "bld_00166",
+      "edgeIndex": 0,
+      "reason": "68px-wide sliver + black-border row band (row_gray_mean<18 frac=0.081; tile 54)"
+    },
+    {
+      "fid": "bld_01616",
+      "edgeIndex": 3,
+      "reason": "Shot 09 过桥米线/炸鸡王 — all 11/11 panos bake the foreground spring tree trunk across the yellow sign + base clutter (Wave-4 W1 audit); procedural storefront takes over cleanly"
+    },
+    {
+      "fid": "bld_01587",
+      "edgeIndex": 0,
+      "reason": "Shot 17 striped tarp + grey umbrella sliver (Wave-4 W1/W9 audit); all 8 cached stations defective — procedural"
+    },
+    {
+      "fid": "bld_01591",
+      "edgeIndex": 2,
+      "reason": "Tile 199 ~90% tent pyramid + striped tarp (Wave-4 W1/W9 audit); no clean alternative — procedural"
+    },
+    {
+      "fid": "bld_01617",
+      "edgeIndex": 5,
+      "reason": "Tile 149 striped/white tarp lower ~45% (Wave-4 W9 audit); ban wall completely — alt still has ~15% lower-left striped stall"
+    },
+    {
+      "fid": "bld_00515",
+      "edgeIndex": 5,
+      "reason": "Tile 115 mall gate/truss (Wave-4 W9 audit); ban wall completely — alt still has horizontal truss band across the middle"
+    },
+    {
+      "fid": "bld_01585",
+      "edgeIndex": 0,
+      "reason": "Wave-4 W1 audit: occluded/non-facing edge around Shot 17 (0 facing cached stations) — procedural"
+    },
+    {
+      "fid": "bld_01585",
+      "edgeIndex": 1,
+      "reason": "Wave-4 W1 audit: occluded edge around Shot 17 (orange sign + black car / clutter) — procedural"
+    },
+    {
+      "fid": "bld_01585",
+      "edgeIndex": 3,
+      "reason": "Wave-4 W1 audit: occluded edge around Shot 17 (yellow sign + beige market tents, post nsharp 13.7 fail) — procedural"
+    },
+    {
+      "fid": "bld_01625",
+      "edgeIndex": 1,
+      "reason": "QA-5 P2-o / QA-8 P1-2 white box-truck / blank 37 m wall (bld_01625 e1); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01784",
+      "edgeIndex": 2,
+      "reason": "QA-8 P1-2 rubble/demolition debris + tree (bld_01784 e2); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01091",
+      "edgeIndex": 3,
+      "reason": "QA-8 P1-2 blank concrete wall + graffiti (bld_01091 e3); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01036",
+      "edgeIndex": 3,
+      "reason": "QA-8 P1-2 blank concrete wall + roofline (bld_01036 e3); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01009",
+      "edgeIndex": 1,
+      "reason": "QA-8 P1-2 shed wall + canopy (bld_01009 e1); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011604051609270815H, 09016300011604051609243665H, 09016300011604051611276785H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01009",
+      "edgeIndex": 4,
+      "reason": "QA-8 P1-2 pillar/wall close-up, score 0.67 (bld_01009 e4); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01009",
+      "edgeIndex": 9,
+      "reason": "QA-8 P1-2 concrete wall + old roof (bld_01009 e9); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01595",
+      "edgeIndex": 1,
+      "reason": "QA-8 P1-2 bare tree + poles + teal van, no storefront (bld_01595 e1); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00310",
+      "edgeIndex": 2,
+      "reason": "QA-8 P1-2 blurry car/tree facade (bld_00310 e2); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01191",
+      "edgeIndex": 0,
+      "reason": "QA-8 P1-2 blurry vertical-sign close-up (bld_01191 e0); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01567",
+      "edgeIndex": 3,
+      "reason": "QA-8 P1-2 blurred signs + bare tree (bld_01567 e3); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01567",
+      "edgeIndex": 1,
+      "reason": "QA-8 P1-2 motion-blurred traffic (bld_01567 e1); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00512",
+      "edgeIndex": 0,
+      "reason": "QA-8 P1-2 tree trunk centre + van, score 0.67 (bld_00512 e0); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00788",
+      "edgeIndex": 7,
+      "reason": "QA-8 P1-2 soft, nsharp 19.9 (bld_00788 e7); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 6,
+      "reason": "QA-8 P1-2 soft, nsharp 19.8 (bld_01666 e6); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00203",
+      "edgeIndex": 2,
+      "reason": "QA-8 P1-2 soft (bld_00203 e2); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01141",
+      "edgeIndex": 0,
+      "reason": "QA-8 P1-2 soft (bld_01141 e0); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00286",
+      "edgeIndex": 6,
+      "reason": "QA-8 P1-2 parasol + soft street (bld_00286 e6); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00511",
+      "edgeIndex": 1,
+      "reason": "QA-8 P1-2 32% foliage / soft (bld_00511 e1); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00628",
+      "edgeIndex": 1,
+      "reason": "QA-8 P1-2 yellow kiosk + soft trees (bld_00628 e1); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01687",
+      "edgeIndex": 1,
+      "reason": "QA-8 atlas-1 row-2-left yellow market tent (bld_01687 e1); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011604121216334715H, 09016300011604121216318485H, 09016300011604121217159165H, 09016300011604121217178685H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01093",
+      "edgeIndex": 2,
+      "reason": "extra visual: blank concrete wall with wires (bld_01093 e2); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011604121303513225H, 09016300011604121303552495H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01009",
+      "edgeIndex": 8,
+      "reason": "extra visual: street market stalls + green umbrellas/tarps (bld_01009 e8); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01009",
+      "edgeIndex": 3,
+      "reason": "extra visual: wooden market shack with blue tarp roof (bld_01009 e3); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01671",
+      "edgeIndex": 0,
+      "reason": "extra visual: dense hedge/foliage blocks facade (bld_01671 e0); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01049",
+      "edgeIndex": 1,
+      "reason": "extra visual: graffiti wall + small green sign (bld_01049 e1); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00204",
+      "edgeIndex": 3,
+      "reason": "extra visual: sky/trees + low-info building side (bld_00204 e3); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01617",
+      "edgeIndex": 7,
+      "reason": "extra visual: blank concrete wall + red car (bld_01617 e7); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01684",
+      "edgeIndex": 1,
+      "reason": "extra visual: blank concrete wall + white vehicle (bld_01684 e1); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011604121216334715H, 09016300011604121217140885H, 09016300011604121217159165H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01500",
+      "edgeIndex": 2,
+      "reason": "extra visual: red/white striped tarp + tree + debris (bld_01500 e2); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011603291235101885H -> procedural fallback"
+    },
+    {
+      "fid": "bld_00974",
+      "edgeIndex": 2,
+      "reason": "extra visual: old roof + firewood/rubble pile (bld_00974 e2); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011604051609270815H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01045",
+      "edgeIndex": 1,
+      "reason": "extra visual: red door/wall close-up, low facade info (bld_01045 e1); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011604121303486635H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01856",
+      "edgeIndex": 1,
+      "reason": "extra visual: blurry street cars/trees (bld_01856 e1); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011603291236334015H, 09016300011603291242531025H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01673",
+      "edgeIndex": 3,
+      "reason": "extra visual: tree trunk occludes shop (bld_01673 e3); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01028",
+      "edgeIndex": 4,
+      "reason": "extra visual: old roof/wall only, low info (bld_01028 e4); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00495",
+      "edgeIndex": 2,
+      "reason": "extra visual: blank blue warehouse wall + white vans (bld_00495 e2); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00566",
+      "edgeIndex": 2,
+      "reason": "extra visual: outdoor street/market scene (bld_00566 e2); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01680",
+      "edgeIndex": 1,
+      "reason": "extra visual: rubble/dirt pile, no facade (bld_01680 e1); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00534",
+      "edgeIndex": 3,
+      "reason": "extra visual: hoarding billboard + trees (bld_00534 e3); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 0901630012210705140144349HM, 0901630012210705135453791HM -> procedural fallback"
+    },
+    {
+      "fid": "bld_00194",
+      "edgeIndex": 0,
+      "reason": "extra visual: billboard/hoarding 'Chinese Dream' towers (bld_00194 e0); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00947",
+      "edgeIndex": 0,
+      "reason": "extra visual: park path/kiosk/trees, soft (bld_00947 e0); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_00653",
+      "edgeIndex": 0,
+      "reason": "extra visual: archway banner + tree + car, weak (bld_00653 e0); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 0901630012210705140037983HM, 0901630012210705140039858HM, 0901630012210705140004670HM -> procedural fallback"
+    },
+    {
+      "fid": "bld_01546",
+      "edgeIndex": 0,
+      "reason": "extra visual: white canopy tent over market stall (bld_01546 e0); no pipeline-passing same-epoch alternative in cached pool -> procedural fallback"
+    },
+    {
+      "fid": "bld_01807",
+      "edgeIndex": 0,
+      "reason": "extra visual: rubble/dirt pile in front of old houses (bld_01807 e0); heuristic-clean candidate(s) inspected and rejected visually as still non-facade/cluttered: 09016300011603291259156875H, 09016300011603291119528645H, 09016300011603291259140645H, 09016300011603291119493385H -> procedural fallback"
+    },
+    {
+      "fid": "bld_01645",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory] tile 12: bld_01645:3 tree-heavy/vehicle, sc 0.724 (despite 44 px/m hero tier)"
+    },
+    {
+      "fid": "bld_01638",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory] tile 13: bld_01638:3 tree-heavy row, sc 0.734"
+    },
+    {
+      "fid": "bld_01637",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 18: bld_01637:2 poster-wall over storefront, sc 0.702"
+    },
+    {
+      "fid": "bld_01405",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 20: bld_01405:1 yellow house corner + sky, sc 0.741"
+    },
+    {
+      "fid": "bld_01635",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 24: bld_01635:2 tree-heavy fruit-market stall/white umbrella, no facade grid"
+    },
+    {
+      "fid": "bld_01635",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 25: bld_01635:0 tree-heavy market stalls + QA-8 'small yellow tent' canopy at base"
+    },
+    {
+      "fid": "bld_01634",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 30: bld_01634:1 tree + red signboard + sky; weak facade"
+    },
+    {
+      "fid": "bld_01597",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 32: bld_01597:2 large signboard + purple umbrella bottom, low-info"
+    },
+    {
+      "fid": "bld_00664",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 34: bld_00664:3 tree canopy over metal frame/blue sign board, foliage 0.292"
+    },
+    {
+      "fid": "bld_01706",
+      "edgeIndex": 8,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 35: bld_01706:8 tiled corner + shutter, nsharp 22.5"
+    },
+    {
+      "fid": "bld_00729",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 39: bld_00729:4 utility pole centred in front of building"
+    },
+    {
+      "fid": "bld_01586",
+      "edgeIndex": 5,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 50: bld_01586:5 tree branches cover upper facade/sign"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 10,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 60: bld_01666:10 storefront + red pop-up tent + tree branch"
+    },
+    {
+      "fid": "bld_01709",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 62: bld_01709:0 old gable house + red slogan wall, no storefront"
+    },
+    {
+      "fid": "bld_01623",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 71: bld_01623:3 utility pole + tree + blank building"
+    },
+    {
+      "fid": "bld_01714",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 76: bld_01714:1 white blank wall/roller shutter + wires"
+    },
+    {
+      "fid": "bld_01650",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 83: bld_01650:2 tree occluder + white building + red sign"
+    },
+    {
+      "fid": "bld_01595",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 89: bld_01595:3 red scaffold + shop"
+    },
+    {
+      "fid": "bld_01569",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 90: bld_01569:3 blank wall/clutter + white car"
+    },
+    {
+      "fid": "bld_01569",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 91: bld_01569:1 soft yellow shutter/sign, sc 0.722"
+    },
+    {
+      "fid": "bld_01595",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 92: bld_01595:0 old house + white van"
+    },
+    {
+      "fid": "bld_00497",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 94: bld_00497:2 tree trunk centre-left over office block, foliage 0.258"
+    },
+    {
+      "fid": "bld_01569",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 96: bld_01569:0 blue/white checkered tarp awning ~25% right bay"
+    },
+    {
+      "fid": "bld_01095",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 102: bld_01095:2 soft signboard + pole, nsharp 25.0"
+    },
+    {
+      "fid": "bld_01657",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 104: bld_01657:0 tree branch/trunk over office building"
+    },
+    {
+      "fid": "bld_01626",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 105: bld_01626:2 billboard/ad + tree over wall, sc 0.775"
+    },
+    {
+      "fid": "bld_01481",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 115: bld_01481:3 trees/utility wires + yellow shop sign"
+    },
+    {
+      "fid": "bld_01049",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 119: bld_01049:3 closed yellow shutter + red decor, low-info, sc 0.710"
+    },
+    {
+      "fid": "bld_00528",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 123: bld_00528:4 gas-station column/booth, not a facade"
+    },
+    {
+      "fid": "bld_00528",
+      "edgeIndex": 6,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 124: bld_00528:6 gas-station columns/trees/road, not a facade"
+    },
+    {
+      "fid": "bld_01051",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 126: bld_01051:3 blank wall + barred windows"
+    },
+    {
+      "fid": "bld_01629",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 127: bld_01629:0 large tree branch over red signboard"
+    },
+    {
+      "fid": "bld_01617",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 129: bld_01617:4 old grey-brick houses + green bin, no shopfront"
+    },
+    {
+      "fid": "bld_01617",
+      "edgeIndex": 6,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory] tile 130: bld_01617:6 utility-pole/cable-reel gantry + white van corner + old house"
+    },
+    {
+      "fid": "bld_02056",
+      "edgeIndex": 7,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 131: bld_02056:7 white building + poles/cables + car, occluder clutter"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 135: bld_01666:0 tree trunk/branches over shop sign"
+    },
+    {
+      "fid": "bld_01469",
+      "edgeIndex": 5,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 136: bld_01469:5 bare branches across yellow/black signs"
+    },
+    {
+      "fid": "bld_01826",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 137: bld_01826:0 tree over yellow storefront sign, foliage/occluder"
+    },
+    {
+      "fid": "bld_01530",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 138: bld_01530:1 red roof banner/signboard + trees, no shopfront"
+    },
+    {
+      "fid": "bld_01662",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 139: bld_01662:1 utility pole + building, no clear storefront"
+    },
+    {
+      "fid": "bld_01686",
+      "edgeIndex": 10,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 140: bld_01686:10 shop sign + red vehicle bottom foreground"
+    },
+    {
+      "fid": "bld_01643",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory] tile 145: bld_01643:3 tree-heavy/foliage-dominated crop, sc 0.865"
+    },
+    {
+      "fid": "bld_00497",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 149: bld_00497:3 white van parked across bottom-left"
+    },
+    {
+      "fid": "bld_00528",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 152: bld_00528:2 Sinopec gas-station canopy/pumps/cars, not a facade"
+    },
+    {
+      "fid": "bld_00528",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 155: bld_00528:0 underpass column + trees + street sign"
+    },
+    {
+      "fid": "bld_01645",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 156: bld_01645:1 red three-wheeler/light truck ~25% bottom"
+    },
+    {
+      "fid": "bld_01623",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory] tile 157: bld_01623:0 mud-brick wall + corner pole, 18.05 px/m, no storefront"
+    },
+    {
+      "fid": "bld_02056",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 164: bld_02056:3 crowd + boxes/street clutter"
+    },
+    {
+      "fid": "bld_01671",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 167: bld_01671:3 blue construction hoarding + trees/pedestrians, non-facade"
+    },
+    {
+      "fid": "bld_00974",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 168: bld_00974:3 courtyard wall + trees"
+    },
+    {
+      "fid": "bld_01861",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 170: bld_01861:0 soft dark storefront + grey car ~20% bottom-left"
+    },
+    {
+      "fid": "bld_01141",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 174: bld_01141:3 storefront stalls + red three-wheeler/person ~25%"
+    },
+    {
+      "fid": "bld_01565",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 175: bld_01565:2 yellow house + red car ~20% bottom foreground"
+    },
+    {
+      "fid": "bld_01591",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 176: bld_01591:0 old white wall + crouching person, sc 0.755"
+    },
+    {
+      "fid": "bld_01506",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 177: bld_01506:1 closed shutters + signboard, low-info"
+    },
+    {
+      "fid": "bld_01856",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory] tile 178: bld_01856:3 street crowd/market stalls/cars & crates, no building facade"
+    },
+    {
+      "fid": "bld_01509",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 179: bld_01509:1 shutters + person"
+    },
+    {
+      "fid": "bld_01567",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 180: bld_01567:0 shop signs + tree branch + white car foreground"
+    },
+    {
+      "fid": "bld_01965",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 187: bld_01965:2 soft red sign + van, sc 0.733"
+    },
+    {
+      "fid": "bld_01965",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 packed_purge [qa8_named_weak] tile 191: bld_01965:4 brick wall + person"
+    },
+    {
+      "fid": "bld_00494",
+      "edgeIndex": 9,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 195: bld_00494:9 warehouse/garage + blue sign + white vans"
+    },
+    {
+      "fid": "bld_01493",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory] tile 197: bld_01493:0 tree-heavy/foliage + red sign fragment, sc 0.843"
+    },
+    {
+      "fid": "bld_01561",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 198: bld_01561:0 shop signs/shutter/pole, low-info atlas7"
+    },
+    {
+      "fid": "bld_00268",
+      "edgeIndex": 7,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 199: bld_00268:7 red poster/billboard wall, non-facade"
+    },
+    {
+      "fid": "bld_01925",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 200: bld_01925:3 retail poster/display window, non-facade art"
+    },
+    {
+      "fid": "bld_00268",
+      "edgeIndex": 8,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 201: bld_00268:8 red poster/billboard wall, non-facade"
+    },
+    {
+      "fid": "bld_01875",
+      "edgeIndex": 6,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 202: bld_01875:6 wide street strip + parked cars + kiosk, low-detail"
+    },
+    {
+      "fid": "bld_00205",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory,atlas7_required_block] tile 203: bld_00205:2 观鱼大街 monument sign + pavilion + garden, not a facade"
+    },
+    {
+      "fid": "bld_00205",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory,atlas7_required_block] tile 204: bld_00205:3 plaza pavilion/garden, not a building facade"
+    },
+    {
+      "fid": "bld_01461",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 205: bld_01461:1 hanging-goods market stall, non-facade clutter"
+    },
+    {
+      "fid": "bld_01581",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 207: atlas7 block directive (203,204,207,210,212-228): tile 207 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01545",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 208: bld_01545:0 closed yellow shutter + poster edges, low-info"
+    },
+    {
+      "fid": "bld_01600",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 209: bld_01600:2 closed shutter + yellow sign, low-info"
+    },
+    {
+      "fid": "bld_01607",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 210: atlas7 block directive (203,204,207,210,212-228): tile 210 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_00552",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [other_visual_weak_occluder] tile 211: bld_00552:0 closed shutters + white van foreground"
+    },
+    {
+      "fid": "bld_01546",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 212: atlas7 block directive (203,204,207,210,212-228): tile 212 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01564",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 213: atlas7 block directive (203,204,207,210,212-228): tile 213 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01528",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 214: atlas7 block directive (203,204,207,210,212-228): tile 214 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01612",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block,other_visual_weak_occluder] tile 215: bld_01612:2 building windows + red banner wall + car edge, weak non-facade"
+    },
+    {
+      "fid": "bld_01612",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 216: atlas7 block directive (203,204,207,210,212-228): tile 216 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01518",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 217: atlas7 block directive (203,204,207,210,212-228): tile 217 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01506",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 218: atlas7 block directive (203,204,207,210,212-228): tile 218 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01651",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 219: atlas7 block directive (203,204,207,210,212-228): tile 219 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01553",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 220: atlas7 block directive (203,204,207,210,212-228): tile 220 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_00989",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 221: atlas7 block directive (203,204,207,210,212-228): tile 221 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01651",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 222: atlas7 block directive (203,204,207,210,212-228): tile 222 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01619",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 223: atlas7 block directive (203,204,207,210,212-228): tile 223 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01522",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 224: atlas7 block directive (203,204,207,210,212-228): tile 224 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01558",
+      "edgeIndex": 7,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 225: atlas7 block directive (203,204,207,210,212-228): tile 225 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_00587",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory,atlas7_required_block] tile 226: bld_00587:2 white box-truck fills left ~40-55% + red/yellow wall sign; no clean storefront"
+    },
+    {
+      "fid": "bld_01619",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 packed_purge [atlas7_required_block] tile 227: atlas7 block directive (203,204,207,210,212-228): tile 227 has no >=8.8 clean same-epoch swap"
+    },
+    {
+      "fid": "bld_01178",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 packed_purge [root_qa5_mandatory,atlas7_required_block] tile 228: bld_01178:3 red car fills lower-right ~45% of tiny 3m tile"
+    },
+    {
+      "fid": "bld_01543",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: old blank wall/AC boxes/shutter + parked car; low-info, no clean storefront; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01634",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: tall vertical signboard + tree, facade mostly hidden; weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01647",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: signboard close-up (金彭/红色招牌), no building architecture; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01530",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: old gable roof + blue van + small sign; street clutter; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01557",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: shopfront sign strip + black car foreground; moderate, <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01560",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: old building + vertical signs + red tent at shopfront; tarp/occluder; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01614",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: blue wall corner + tree, low-info; weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01631",
+      "edgeIndex": 5,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: storefront blue sign with tree canopy covering sign/top; moderate, <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01636",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: old brick gable + red shop sign + trees; moderate, <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01650",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: tree canopy over low wall/AC units; no storefront; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01532",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: red banner/sign close-up, low-info; weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01560",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: orange residential building + street clutter/signs; not clean storefront; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01601",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: storefront row + tree/pole + parked cars; moderate, <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01709",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: old brick/wood house, no storefront; weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 14,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: building corner + red banner/poster wall; weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01669",
+      "edgeIndex": 8,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: red market stalls/tarps + utility pole; non-facade; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01709",
+      "edgeIndex": 12,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: roof edge + dark tarp/awning; non-facade; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01954",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: utility poles/signs/blank cottages; weak alley; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01561",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: small purple/green storefront strip + tree; moderate, <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01617",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: old house corner + boxes/truck; occluded, weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01629",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: brick wall + small red sign; low-info, weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01634",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: vertical yellow sign + trees; sign-only, weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01660",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: white building + red sign; moderate, <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 4,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: tree branches + mixed signs, occluded; weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01686",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: storefront sign/red banners + car bottom-left; closest borderline (~8.1-8.3), <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01686",
+      "edgeIndex": 7,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: tree trunk/cars obstruct shops; occluded, weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01898",
+      "edgeIndex": 1,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: white sign + tree branch + cable; weak low-info; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_02056",
+      "edgeIndex": 0,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: shopfront/trees/wires; moderate, <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_02056",
+      "edgeIndex": 6,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: PICC storefront sign/glass, crisp but narrow partial bay (~8.2), <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 3,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: orange storefront/glass door, crisp but partial sign + car edge (~8.3), <8.7; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01660",
+      "edgeIndex": 9,
+      "reason": "Wave-5 W9 unpacked_accepted_backfill_guard [unpacked_accepted_backfill_guard] tile None: Wave-4 unpacked_accepted candidate (not packed) — visual audit: storefront glass with utility pole centre; occluded, weak; banned so weak backfill cannot enter atlases 6-7 after purge"
+    },
+    {
+      "fid": "bld_01208",
+      "edgeIndex": 2,
+      "reason": "Wave-5 W9 wave4_decoded_qa_rejected [decoded_qa_rejected_backfill_guard] tile None: Wave-4 decoded-WebP QA reject (blank_truck_hoarding after WebP encode (Wave-4 build log)); banned to prevent accepted-pool re-admission/backfill"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 16,
+      "reason": "Wave-5 W9 wave4_decoded_qa_rejected [decoded_qa_rejected_backfill_guard] tile None: Wave-4 decoded-WebP QA reject (tarp_canopy after WebP encode (Wave-4 build log)); banned to prevent accepted-pool re-admission/backfill"
+    },
+    {
+      "fid": "bld_01640",
+      "edgeIndex": 5,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 0: bld_01640:5 baked leafy tree ~35-40% of crop; in-frame Shot-09 right hero wall; QA-8 P1-M"
+    },
+    {
+      "fid": "bld_01550",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [parked_vehicle_base] tile 1: bld_01550:2 white cars across bottom ~20-25%, QA-5/8 P1-M"
+    },
+    {
+      "fid": "bld_00004",
+      "edgeIndex": 4,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 2: bld_00004:4 low score 0.723 + weak 2021 fresh-pool facade"
+    },
+    {
+      "fid": "bld_00541",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 6: bld_00541:3 white truck bottom + tree + score 0.797"
+    },
+    {
+      "fid": "bld_00541",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 7: bld_00541:1 low score 0.757 + tower tree/wires"
+    },
+    {
+      "fid": "bld_01606",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 10: bld_01606:2 baked tree trunk + sunlit canopy ~45% of crop; manifest foliage 0.036 was blind"
+    },
+    {
+      "fid": "bld_01340",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 13: bld_01340:3 low score 0.757 + wires/clutter"
+    },
+    {
+      "fid": "bld_01594",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 15: bld_01594:0 low score 0.764 + frayed awning/clutter"
+    },
+    {
+      "fid": "bld_01637",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 16: bld_01637:0 low score 0.699, weak clutter"
+    },
+    {
+      "fid": "bld_01638",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [foreground_utility_pole] tile 18: bld_01638:0 utility pole + cable gantry across facade"
+    },
+    {
+      "fid": "bld_01276",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [parked_vehicle_base] tile 21: bld_01276:3 dark vehicle/trike + wires at base, score 0.787"
+    },
+    {
+      "fid": "bld_01640",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 25: bld_01640:3 tree canopy/trunk + wires ~25%, score 0.760"
+    },
+    {
+      "fid": "bld_00614",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 26: bld_00614:0 tree/foliage over sign (huling3 2021), foliage 0.176"
+    },
+    {
+      "fid": "bld_00743",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 27: bld_00743:2 tree in front of yellow sign, foliage 0.307 (huling3 2021)"
+    },
+    {
+      "fid": "bld_00518",
+      "edgeIndex": 5,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 28: bld_00518:5 tree/foliage + road edge (jianshe 2021)"
+    },
+    {
+      "fid": "bld_00695",
+      "edgeIndex": 6,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 29: bld_00695:6 tree/foliage, foliage 0.245 (huling3 2021)"
+    },
+    {
+      "fid": "bld_00729",
+      "edgeIndex": 5,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 30: bld_00729:5 tree + sky gap, foliage 0.098, sky 0.177 (huling3 2021)"
+    },
+    {
+      "fid": "bld_01445",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 32: bld_01445:1 low score 0.732, grimy"
+    },
+    {
+      "fid": "bld_01687",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 33: bld_01687:2 low score 0.784, weak"
+    },
+    {
+      "fid": "bld_01438",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 34: bld_01438:3 low score 0.753, weak"
+    },
+    {
+      "fid": "bld_01865",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 35: bld_01865:2 low score 0.778, weak"
+    },
+    {
+      "fid": "bld_01438",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 36: bld_01438:2 low score 0.744, weak"
+    },
+    {
+      "fid": "bld_01320",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 40: bld_01320:0 clutter/low-info storefront fragment, score 0.804"
+    },
+    {
+      "fid": "bld_01320",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 41: bld_01320:3 tree/foliage over shop row, foliage 0.154, score 0.785"
+    },
+    {
+      "fid": "bld_01625",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 43: bld_01625:2 tree canopy + utility pole/wires, score 0.841"
+    },
+    {
+      "fid": "bld_01662",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 45: bld_01662:3 clutter/low-info, score 0.824"
+    },
+    {
+      "fid": "bld_01659",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 47: bld_01659:3 low score 0.758, clutter"
+    },
+    {
+      "fid": "bld_01655",
+      "edgeIndex": 5,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 54: bld_01655:5 100% bbox-contained in bld_01666 (QA-10 P2-NEW co-planar overlap); ban both"
+    },
+    {
+      "fid": "bld_01655",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 55: bld_01655:3 low score 0.784 + 100% contained in bld_01666 (QA-10 P2-NEW)"
+    },
+    {
+      "fid": "bld_01623",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [foreground_utility_pole] tile 56: bld_01623:1 utility pole centre + wires"
+    },
+    {
+      "fid": "bld_01662",
+      "edgeIndex": 5,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 57: bld_01662:5 tree branch covering right facade ~20-25%, foliage 0.151"
+    },
+    {
+      "fid": "bld_01575",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [foreground_utility_pole] tile 65: bld_01575:1 white pole left + red car base (non-street-front), QA-5 named"
+    },
+    {
+      "fid": "bld_01657",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 76: bld_01657:1 heavy street trees across facade, foliage ~0.2+"
+    },
+    {
+      "fid": "bld_01657",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 77: bld_01657:2 heavy street trees across facade, foliage ~0.2+"
+    },
+    {
+      "fid": "bld_01657",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 79: bld_01657:3 tree trunk/canopy + sign clutter"
+    },
+    {
+      "fid": "bld_01096",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 81: bld_01096:1 grimy low score 0.778"
+    },
+    {
+      "fid": "bld_01505",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [foreground_utility_pole] tile 83: bld_01505:2 white pole centre, score 0.753, QA-5/8 P1-M"
+    },
+    {
+      "fid": "bld_01570",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [foreground_utility_pole] tile 84: bld_01570:0 white utility pole/posters in front, QA-5/8 P1-M"
+    },
+    {
+      "fid": "bld_01570",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 86: bld_01570:2 low score 0.679 clutter (QA-8 P1-M)"
+    },
+    {
+      "fid": "bld_00286",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 87: bld_00286:3 gap/pavement gap sky 0.258 (spine 2021), QA-5 named"
+    },
+    {
+      "fid": "bld_01626",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 89: bld_01626:0 tree + white car + road-only crop, score 0.837"
+    },
+    {
+      "fid": "bld_01654",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 90: bld_01654:2 weak sign-only facade fragment, foliage 0.241"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 95: bld_01901:3 low score 0.751, weak"
+    },
+    {
+      "fid": "bld_00487",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 102: bld_00487:1 foliage 0.323 / trees over wide row (huling3 2021), QA-8 P1-M"
+    },
+    {
+      "fid": "bld_01597",
+      "edgeIndex": 3,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 103: bld_01597:3 trees/street clutter, 17 px/m wide row"
+    },
+    {
+      "fid": "bld_01626",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 104: bld_01626:1 street trees across front ~30%, QA-5 named P1-M"
+    },
+    {
+      "fid": "bld_01660",
+      "edgeIndex": 6,
+      "reason": "Wave-6 W9 packed_purge [parked_vehicle_base] tile 111: bld_01660:6 parked cars/trucks/poles across base, QA-5 named"
+    },
+    {
+      "fid": "bld_01509",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [parked_vehicle_base] tile 115: bld_01509:2 cars bottom left/right, QA-5 named"
+    },
+    {
+      "fid": "bld_01277",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 117: bld_01277:0 low score 0.726, sign-heavy"
+    },
+    {
+      "fid": "bld_00203",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 118: bld_00203:1 tree + car + clutter, foliage 0.241 (guanyu 2021)"
+    },
+    {
+      "fid": "bld_01659",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 120: bld_01659:0 multiple street trees across 52.9m facade, foliage 0.115"
+    },
+    {
+      "fid": "bld_01632",
+      "edgeIndex": 2,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 121: bld_01632:2 tree right + wires, foliage 0.221"
+    },
+    {
+      "fid": "bld_01673",
+      "edgeIndex": 1,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 126: bld_01673:1 tree + white car, score 0.914"
+    },
+    {
+      "fid": "bld_01674",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 127: bld_01674:0 tree/car clutter, score 0.899"
+    },
+    {
+      "fid": "bld_01673",
+      "edgeIndex": 0,
+      "reason": "Wave-6 W9 packed_purge [sunlit_foliage_canopy] tile 128: bld_01673:0 tree/sign clutter, score 0.865"
+    },
+    {
+      "fid": "bld_01463",
+      "edgeIndex": 6,
+      "reason": "Wave-6 W9 packed_purge [low_score_weak_clutter] tile 135: bld_01463:6 cluttered doorway (non-street-front)"
+    },
+    {
+      "fid": "bld_01550",
+      "edgeIndex": 0,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01640",
+      "edgeIndex": 4,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01594",
+      "edgeIndex": 3,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01629",
+      "edgeIndex": 1,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01322",
+      "edgeIndex": 3,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01662",
+      "edgeIndex": 0,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_02009",
+      "edgeIndex": 0,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01669",
+      "edgeIndex": 2,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01662",
+      "edgeIndex": 4,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01689",
+      "edgeIndex": 4,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01689",
+      "edgeIndex": 2,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01714",
+      "edgeIndex": 3,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01666",
+      "edgeIndex": 13,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_00713",
+      "edgeIndex": 17,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01096",
+      "edgeIndex": 0,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01481",
+      "edgeIndex": 0,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01397",
+      "edgeIndex": 4,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01505",
+      "edgeIndex": 1,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01608",
+      "edgeIndex": 2,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01607",
+      "edgeIndex": 0,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01856",
+      "edgeIndex": 2,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01141",
+      "edgeIndex": 2,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01584",
+      "edgeIndex": 2,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01965",
+      "edgeIndex": 6,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    },
+    {
+      "fid": "bld_01965",
+      "edgeIndex": 9,
+      "reason": "Wave-6 Manager Visual-Audit Wall Ban — eliminate remaining mild/medium tree, winter-branch, utility-pole, parked-vehicle, and <0.88 clutter tiles across Atlas 0–5"
+    }
+  ],
+  "banned_wall_stations": [
+    {
+      "fid": "bld_01591",
+      "edgeIndex": 3,
+      "stationId": "09016300011604121220597385H",
+      "reason": "QA-5 N-4 / QA-8 P1-1: soft/smeared 0.691-station crop on hero shot 17; prefer next-newest clean corridor station or procedural"
+    },
+    {
+      "fid": "bld_00518",
+      "edgeIndex": 7,
+      "stationId": "0901630012210705135517261HM",
+      "reason": "street sign / bus-stop billboard + 39.7% foliage (QA-8 tile 97)"
+    },
+    {
+      "fid": "bld_00576",
+      "edgeIndex": 2,
+      "stationId": "0901630012210705140216799HM",
+      "reason": "street sign / bus-stop billboard occluder (QA-8 tile 99)"
+    },
+    {
+      "fid": "bld_00575",
+      "edgeIndex": 0,
+      "stationId": "0901630012210705140050075HM",
+      "reason": "traffic-light pole + trees scene (QA-8 tile 102)"
+    },
+    {
+      "fid": "bld_00515",
+      "edgeIndex": 0,
+      "stationId": "0901630012210705135515493HM",
+      "reason": "construction truss / canopy occluder (QA-8 tile 110)"
+    },
+    {
+      "fid": "bld_00535",
+      "edgeIndex": 0,
+      "stationId": "0901630012210705135947147HM",
+      "reason": "pedestrian signal + trees occluder (QA-8 tile 149)"
+    },
+    {
+      "fid": "bld_01898",
+      "edgeIndex": 1,
+      "stationId": "09016300011603291242531025H",
+      "reason": "dark BANK of CHINA sign close-up, 33.5% dark (QA-8 tile 162)"
+    },
+    {
+      "fid": "bld_00529",
+      "edgeIndex": 2,
+      "stationId": "0901630012210705135839290HM",
+      "reason": "blue U-turn traffic sign + trees occluder (QA-8 tile 166)"
+    },
+    {
+      "fid": "bld_01669",
+      "edgeIndex": 2,
+      "stationId": "09016300011604121216334715H",
+      "reason": "tower + traffic lights, no storefront (QA-8 tile 167)"
+    },
+    {
+      "fid": "bld_00602",
+      "edgeIndex": 3,
+      "stationId": "0901630012210706175328656HM",
+      "reason": "canopy truss occluder (QA-8 tile 204)"
+    },
+    {
+      "fid": "bld_00322",
+      "edgeIndex": 2,
+      "stationId": "0901630012210706175306852HM",
+      "reason": "kiosk shelter occluder (QA-8 tile 217)"
+    },
+    {
+      "fid": "bld_01096",
+      "edgeIndex": 1,
+      "stationId": "09016300011604051611382445H",
+      "reason": "alley + person + van edge occluder (QA-8 tile 224)"
+    },
+    {
+      "fid": "bld_01491",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121221297295H",
+      "reason": "metal cabinet/shutter occluder (QA-8 tile 228)"
+    },
+    {
+      "fid": "bld_01592",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121217321825H",
+      "reason": "close-up tree trunk only (QA-8 tile 242)"
+    },
+    {
+      "fid": "bld_00499",
+      "edgeIndex": 3,
+      "stationId": "0901630012210706181850300HM",
+      "reason": "bus pavilion + person occluder (QA-8 tile 301)"
+    },
+    {
+      "fid": "bld_00494",
+      "edgeIndex": 2,
+      "stationId": "0901630012210706181812776HM",
+      "reason": "blue corner blur (QA-8 tile 308)"
+    },
+    {
+      "fid": "bld_00675",
+      "edgeIndex": 0,
+      "stationId": "0901630012210705140011431HM",
+      "reason": "white SUV + van fill tile (QA-8 tile 345)"
+    },
+    {
+      "fid": "bld_00512",
+      "edgeIndex": 6,
+      "stationId": "0901630012210705135843046HM",
+      "reason": "sidewalk pole + trees occluder (QA-8 tile 373)"
+    },
+    {
+      "fid": "bld_00092",
+      "edgeIndex": 6,
+      "stationId": "0901630012210706175149501HM",
+      "reason": "cars on road only (QA-8 tile 439)"
+    },
+    {
+      "fid": "bld_00003",
+      "edgeIndex": 3,
+      "stationId": "0901630012210706165332063HM",
+      "reason": "white SUV fills tile (QA-8 blur cohort tile 368)"
+    },
+    {
+      "fid": "bld_00286",
+      "edgeIndex": 3,
+      "stationId": "0901630012210706175525510HM",
+      "reason": "blurred canopy/car, nsharp 11.9 (QA-8 blur cohort tile 216)"
+    },
+    {
+      "fid": "bld_01096",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121303577355H",
+      "reason": "Wave-4 W9 clean station swap: low-info brick wall; use clean same-epoch replacement 09016300011604121304008125H"
+    },
+    {
+      "fid": "bld_01626",
+      "edgeIndex": 0,
+      "stationId": "09016300011604121220080135H",
+      "reason": "Wave-4 W9 clean station swap: colorful market umbrellas/awnings scene; use clean same-epoch replacement 09016300011604121220060375H"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 3,
+      "stationId": "09016300011603291259046425H",
+      "reason": "Wave-4 W9 clean station swap: blurry storefront; use clean same-epoch replacement 09016300011603291120297275H"
+    },
+    {
+      "fid": "bld_01861",
+      "edgeIndex": 0,
+      "stationId": "09016300011603291236334015H",
+      "reason": "Wave-4 W9 clean station swap: white car centred / soft shop; use clean same-epoch replacement 09016300011603291236320905H"
+    },
+    {
+      "fid": "bld_01249",
+      "edgeIndex": 2,
+      "stationId": "09016300011604121256319305H",
+      "reason": "bld_01249:2 green pop-up tent ~8-12% bottom-left; same-epoch station view banned, replace with clean station 09016300011604121256335415H"
+    },
+    {
+      "fid": "bld_01607",
+      "edgeIndex": 0,
+      "stationId": "09016300011604121220210605H",
+      "reason": "bld_01607:0 dark alley/shop clutter + utility pole + van (clean swap available); same-epoch station view banned, replace with clean station 09016300011604121220224925H"
+    },
+    {
+      "fid": "bld_01323",
+      "edgeIndex": 3,
+      "stationId": "09016300011604121256304785H",
+      "reason": "Wave-6 W9 station swap tile 20: tile 20 bld_01323:3 weak/occluded station view banned; replaced by clean same-epoch station 09016300011604121256291735H"
+    },
+    {
+      "fid": "bld_01323",
+      "edgeIndex": 4,
+      "stationId": "09016300011603291300245735H",
+      "reason": "Wave-6 W9 station swap tile 23: tile 23 bld_01323:4 weak/occluded station view banned; replaced by clean same-epoch station 09016300011603291300232625H"
+    },
+    {
+      "fid": "bld_01516",
+      "edgeIndex": 2,
+      "stationId": "09016300011604051607575135H",
+      "reason": "Wave-6 W9 station swap tile 74: tile 74 bld_01516:2 weak/occluded station view banned; replaced by clean same-epoch station 09016300011604051607561405H"
+    },
+    {
+      "fid": "bld_01485",
+      "edgeIndex": 0,
+      "stationId": "09016300011604051607547805H",
+      "reason": "Wave-6 W9 station swap tile 75: tile 75 bld_01485:0 weak/occluded station view banned; replaced by clean same-epoch station 09016300011604051607531585H"
+    },
+    {
+      "fid": "bld_01570",
+      "edgeIndex": 3,
+      "stationId": "09016300011604051607531585H",
+      "reason": "Wave-6 W9 station swap tile 78: tile 78 bld_01570:3 weak/occluded station view banned; replaced by clean same-epoch station 09016300011604051607517235H"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 2,
+      "stationId": "09016300011603291259018965H",
+      "reason": "Wave-6 W9 station swap tile 82: tile 82 bld_01901:2 weak/occluded station view banned; replaced by clean same-epoch station 09016300011603291120354365H"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 12,
+      "stationId": "09016300011603291259018965H",
+      "reason": "Wave-6 W9 station swap tile 88: tile 88 bld_01901:12 weak/occluded station view banned; replaced by clean same-epoch station 09016300011603291120340015H"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 10,
+      "stationId": "09016300011603291259032385H",
+      "reason": "Wave-6 W9 station swap tile 91: tile 91 bld_01901:10 weak/occluded station view banned; replaced by clean same-epoch station 09016300011603291120326285H"
+    },
+    {
+      "fid": "bld_01096",
+      "edgeIndex": 3,
+      "stationId": "09016300011603291118331425H",
+      "reason": "Wave-6 W9 station swap tile 109: tile 109 bld_01096:3 weak/occluded station view banned; replaced by clean same-epoch station 09016300011603291300342915H"
+    },
+    {
+      "fid": "bld_01605",
+      "edgeIndex": 0,
+      "stationId": "09016300011604121220315145H",
+      "reason": "Wave-6 W1 hero swap: current 20315145H has ~60% baked sycamore tree; replace with crisp Xtep 09016300011604121220329965H"
+    },
+    {
+      "fid": "bld_01647",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121220285695H",
+      "reason": "Wave-6 W1 hero swap: current 20285695H has ~20% tree trunk/branches/vehicle; replace with crisp 蒸香鸭+金谷 09016300011604121220300205H"
+    },
+    {
+      "fid": "bld_01557",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121221122275H",
+      "reason": "Wave-6 W1 hero swap: current 21122275H has ~12% vehicles; replace with crisper 晨光文具 09016300011604121221135585H"
+    }
+  ],
+  "recommended_gates": {
+    "schema_version": "1.0.0",
+    "stage": "post-harmonize",
+    "formulas": {
+      "evaluation_stage": "post-harmonize: decode the packed atlas tile (or harmonize_facade(uint8) output) and recompute all pixel metrics; `score` remains the pipeline candidate score stored in the manifest.",
+      "gray": "gray = 0.299*r + 0.587*g + 0.114*b (float 0..255)",
+      "saturation": "sat = (max(r,g,b) - min(r,g,b)) / (max(r,g,b) + 1e-3)",
+      "sky": "mean((gray > 170) & (sat < 0.24) & (b >= r * 0.97))",
+      "foliage": "mean((g > r * 1.03) & (g > b * 1.05) & (gray < 155) & (gray > 20))",
+      "dark": "mean(gray < 55.0)",
+      "nsharp": "std(4*L[i,j] - L[i-1,j] - L[i+1,j] - L[i,j-1] - L[i,j+1]) over interior pixels L=gray",
+      "black_border_frac": "max(mean(gray.mean(axis=0) < 18.0), mean(gray.mean(axis=1) < 18.0))",
+      "min_px": "min(pxWidth, pxHeight)",
+      "aspect_error": "max(px_per_m_x, px_per_m_y) / min(px_per_m_x, px_per_m_y) - 1 where px_per_m_x = pxWidth / widthM, px_per_m_y = pxHeight / heightM",
+      "vertical_over_horizontal_ratio": "mean(|diff(gray, axis=0)|) / mean(|diff(gray, axis=1)|) (gy / gx)",
+      "acutance": "nsharp / max(std(gray), 1e-6)",
+      "sat_hi_frac": "mean(sat > 0.32)",
+      "tarp_canopy_flag": "bool((vertical_over_horizontal_ratio > 2.90) & (sat_hi_frac > 0.45) & (acutance < 0.55))",
+      "bottom_vehicle_asphalt_score": "interior = gray[1:-1,1:-1]; gx_i = 0.5*(gray[1:-1,2:]-gray[1:-1,:-2]); gy_i = 0.5*(gray[2:,1:-1]-gray[:-2,1:-1]); grad = hypot(gx_i, gy_i); start = (h-2)//2; ls = mean((sat[1:-1,1:-1][start:] < 0.18) & (grad[start:] < 6.0)); wg = mean((interior[start:] > 170.0) & (sat[1:-1,1:-1][start:] < 0.22)); score = ls + 0.5 * wg"
+    },
+    "global_thresholds": {
+      "min_nsharp": 18.5,
+      "max_sky_frac": 0.3,
+      "max_foliage_frac": 0.34,
+      "max_dark_frac": 0.33,
+      "max_black_border_frac": 0.04,
+      "min_px": 112,
+      "max_aspect_error": 0.1,
+      "min_score": 0.66,
+      "max_bottom_vehicle_asphalt_score": 0.65,
+      "forbid_tarp_canopy_flag": true
+    },
+    "non_street_front_strict_bar": {
+      "min_score": 0.76,
+      "min_nsharp": 24.0,
+      "max_sky_frac": 0.2,
+      "max_foliage_frac": 0.24,
+      "max_dark_frac": 0.28,
+      "min_width_m": 7.5,
+      "min_height_m": 6.0
+    },
+    "tarp_canopy_heuristic": {
+      "min_vertical_over_horizontal_ratio": 2.9,
+      "min_sat_hi_frac": 0.45,
+      "max_acutance": 0.55
+    },
+    "vehicle_asphalt_heuristic": {
+      "bottom_half_start": "(h - 2) // 2 on the interior (h-2, w-2) grid",
+      "low_sat_threshold": 0.18,
+      "smooth_grad_threshold": 6.0,
+      "white_glare_gray_threshold": 170.0,
+      "white_glare_sat_threshold": 0.22,
+      "white_glare_weight": 0.5,
+      "max_bottom_vehicle_asphalt_score": 0.65
+    },
+    "score_source": "existing manifest/pipeline candidate score (compute_facade_score); pixel gates must be recomputed on harmonize_facade() output",
+    "aspect_gate_formula": "reject if min(pxWidth,pxHeight) < 112 OR aspect_error > 0.10",
+    "validation": {
+      "tiles_evaluated": 447,
+      "threshold_enforcement_all_pass": true,
+      "known_flagged_exposed": [],
+      "accepted_after_gates_and_denylist": 201,
+      "positive_rows_passed": 16,
+      "positive_rows_total": 27
+    },
+    "denylist_policy": {
+      "banned_walls_key": "(fid, edgeIndex): wall is inherently non-facade / tent / shed / hoarding / extreme sliver -> always procedural",
+      "banned_wall_stations_key": "(fid, edgeIndex, stationId): bad station view (occluder/soft/vehicles) -> skip this candidate station, try next clean corridor candidate or procedural",
+      "denylist_notes": [
+        "bld_01578 e0 (tile 434) and bld_01571 e1 (tile 375) are the two QA-5 market-tent walls; both banned in banned_walls.",
+        "bld_01591 e3 (tile 359) is the QA-5 N-4 / QA-8 P1-1 soft hero tile on station 09016300011604121220597385H (score 0.691) -> banned_wall_stations.",
+        "bld_01587 e0 (tile 326): QA-5 pure-black left-band claim is not reproducible in the current atlas6 crop [1836,1272,1964,1420] (black-border 0.000, min column mean gray 59.9, nsharp 45.4); it shares station 09016300011604121221040245H with tent bld_01578 e0, so the station-pair is denylisted; the actual pure-black-border tile found is tile 54 bld_00166 e0 (row_gray_mean<18 frac 0.081, 68x384) -> banned_walls.",
+        "Extreme-sliver 64px-clamped walls (tiles 55-62, 444-446) and tile 54 are banned in banned_walls so procedural architecture renders instead of aspect-distorted photo strips."
+      ]
+    }
+  },
+  "false_positive_notes": {
+    "positive_rows_rejected_by_explicit_rules": [
+      {
+        "tile_index": 256,
+        "fid": "bld_00286",
+        "edgeIndex": 8,
+        "isStreetFront": true,
+        "score": 0.834,
+        "reasons": [
+          "foliage>0.34"
+        ]
+      },
+      {
+        "tile_index": 402,
+        "fid": "bld_01587",
+        "edgeIndex": 1,
+        "isStreetFront": false,
+        "score": 0.878,
+        "reasons": [
+          "ns_dark>0.28"
+        ]
+      },
+      {
+        "tile_index": 418,
+        "fid": "bld_01690",
+        "edgeIndex": 0,
+        "isStreetFront": false,
+        "score": 0.973,
+        "reasons": [
+          "ns_width<7.5",
+          "ns_height<6.0"
+        ]
+      },
+      {
+        "tile_index": 419,
+        "fid": "bld_01517",
+        "edgeIndex": 5,
+        "isStreetFront": false,
+        "score": 0.743,
+        "reasons": [
+          "ns_score<0.76",
+          "ns_nsharp<24.0",
+          "ns_width<7.5",
+          "ns_height<6.0"
+        ]
+      },
+      {
+        "tile_index": 434,
+        "fid": "bld_01578",
+        "edgeIndex": 0,
+        "isStreetFront": true,
+        "score": 0.694,
+        "reasons": [
+          "min_px<112",
+          "tarp_canopy"
+        ]
+      },
+      {
+        "tile_index": 435,
+        "fid": "bld_01660",
+        "edgeIndex": 5,
+        "isStreetFront": true,
+        "score": 0.68,
+        "reasons": [
+          "min_px<112"
+        ]
+      },
+      {
+        "tile_index": 436,
+        "fid": "bld_01663",
+        "edgeIndex": 0,
+        "isStreetFront": false,
+        "score": 0.934,
+        "reasons": [
+          "min_px<112"
+        ]
+      },
+      {
+        "tile_index": 437,
+        "fid": "bld_01715",
+        "edgeIndex": 2,
+        "isStreetFront": true,
+        "score": 0.938,
+        "reasons": [
+          "min_px<112"
+        ]
+      },
+      {
+        "tile_index": 438,
+        "fid": "bld_00509",
+        "edgeIndex": 4,
+        "isStreetFront": false,
+        "score": 0.685,
+        "reasons": [
+          "min_px<112",
+          "ns_score<0.76",
+          "ns_foliage>0.24",
+          "ns_dark>0.28"
+        ]
+      },
+      {
+        "tile_index": 439,
+        "fid": "bld_00092",
+        "edgeIndex": 6,
+        "isStreetFront": false,
+        "score": 0.582,
+        "reasons": [
+          "foliage>0.34",
+          "min_px<112",
+          "score<0.66",
+          "ns_score<0.76",
+          "ns_nsharp<24.0",
+          "ns_foliage>0.24",
+          "ns_height<6.0"
+        ]
+      },
+      {
+        "tile_index": 440,
+        "fid": "bld_00557",
+        "edgeIndex": 1,
+        "isStreetFront": false,
+        "score": 0.609,
+        "reasons": [
+          "min_px<112",
+          "score<0.66",
+          "ns_score<0.76",
+          "ns_foliage>0.24"
+        ]
+      }
+    ],
+    "note": "QA-8's positive list includes entries that conflict with the mandatory Wave-3 gate rules (min_px>=112, foliage<=0.34, non-street strict bar) and known QA-5/QA-8 defects (tiles 434 tent, 439 cars); this is reported rather than silently relaxed."
+  },
+  "wave3_reconciliation": {
+    "reconciled_by": "W7-SV-ZeroLegacyFallback Wave-3 bake",
+    "reconciled_at": "2026-12-24",
+    "removed_banned_wall_stations": [
+      {
+        "fid": "bld_01587",
+        "edgeIndex": 0,
+        "stationId": "09016300011604121221040245H",
+        "reason": "W1 Wave-3 hero audit proved this storefront is clean (sharp_post_44=24.83, score=0.902, nsharp~45.4, black-border 0.000) and it passes all strict Wave-3 post-harmonize gates; allowed if it passes the strict gates."
+      }
+    ],
+    "note": "bld_01591 e3 (soft 09016300011604121220597385H) remains banned; W1 pinned station 09016300011604121221026315H is used instead. bld_01578 e0 / bld_01571 e1 remain banned walls.",
+    "ordinal4_note": "Added bld_01611 e2 to banned_walls (QA-5 P2-b blurry red/pink wall ad, Shot 09 left-edge pink blob).",
+    "wave4_merge": {
+      "merged_at": "2026-12-24",
+      "added_banned_walls": 52,
+      "added_banned_wall_stations": 4,
+      "sources": [
+        "/tmp/yutai-sv-cache/wave4_hero_audit.json deep_audit_verdicts",
+        "/tmp/yutai-sv-cache/wave4_tile_audit.json station_replacement_audit.proposed_banned_walls"
+      ],
+      "notes": "Preserved all prior banned walls; added Wave-4 W1/W9 wall+station bans. bld_01617:5 and bld_00515:5 banned as walls (no station swap)."
+    },
+    "wave5_merge": {
+      "merged_at": "2026-12-24",
+      "source": "/tmp/yutai-sv-cache/wave5_weak_purge.json",
+      "added_banned_walls": 125,
+      "added_banned_wall_stations": 2,
+      "added_pinned_wall_stations": 2,
+      "breakdown": {
+        "packed_purge": 92,
+        "unpacked_accepted_backfill_guard": 31,
+        "wave4_decoded_qa_rejected": 2
+      },
+      "notes": "Wave-5 W9 weak-purge merge: 125 new banned walls (92 packed weak/occluder/non-facade + 31 unpacked backfill-guard + 2 Wave-4 decoded-QA rejects), 2 banned station views with pinned same-epoch clean swaps (bld_01249:2, bld_01607:0). bld_01645:3 is banned while bld_01645:0 stays protected."
+    },
+    "wave6_merge": {
+      "merged_at": "2026-12-24",
+      "sources": [
+        "/tmp/yutai-sv-cache/wave6_p1m_purge.json",
+        "/tmp/yutai-sv-cache/wave6_hero_audit.json"
+      ],
+      "added_banned_walls_w9": 56,
+      "added_banned_walls_manager": 25,
+      "added_banned_wall_stations": 12,
+      "active_pinned_wall_stations": 13,
+      "notes": "Wave-6 P1-M reconciled purge: W9 57 proposed banned walls minus rescued bld_01605:0 (=56) + 25 Manager visual-audit wall bans => 81 new banned walls; 12 station-view bans (9 W9 + 3 W1 hero swaps); 26 active pinned wall-stations (16 protected hero walls + 10 clean station swaps). bld_01605:0 rescued via W1 crisp 20329965H Xtep swap. bld_01645:3 remains banned while bld_01645:0 protected."
+    }
+  },
+  "pinned_wall_stations": [
+    {
+      "fid": "bld_01591",
+      "edgeIndex": 3,
+      "stationId": "09016300011604121221026315H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6/8 protected crisp hero: Shot 17 hero 一店 storefront — Wave-8 raycast window override trims baked pale sycamore trunk + concrete pole + 电 box sliver, keeps 13562745845 / 批发 / right lantern intact",
+      "wave8_window_override": {
+        "s_min_frac": 0.117,
+        "s_max_frac": 1.06,
+        "y_min_m": 0.0,
+        "y_max_m": 5.9,
+        "crop_aspect_ratio": 0.943,
+        "jamb_margin_px": 4.07,
+        "station_changed": false
+      }
+    },
+    {
+      "fid": "bld_01557",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121221135585H",
+      "role": "protected_hero",
+      "reason": "Wave-6 W1 clean same-epoch swap: crisper 晨光文具 sign, 1.5% vehicle, score 0.947"
+    },
+    {
+      "fid": "bld_01557",
+      "edgeIndex": 5,
+      "stationId": "09016300011604121221148495H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: 上海凤凰 全棚电动 sign, score 0.940"
+    },
+    {
+      "fid": "bld_01397",
+      "edgeIndex": 5,
+      "stationId": "09016300011603291300245735H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: 六六大顺酒楼/frontage"
+    },
+    {
+      "fid": "bld_01397",
+      "edgeIndex": 3,
+      "stationId": "09016300011603291118531265H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: crisp storefront row"
+    },
+    {
+      "fid": "bld_01610",
+      "edgeIndex": 0,
+      "stationId": "09016300011604121220271765H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: storefront row, 43.98 px/m"
+    },
+    {
+      "fid": "bld_01605",
+      "edgeIndex": 0,
+      "stationId": "09016300011604121220329965H",
+      "role": "protected_hero",
+      "reason": "Wave-6 W1 clean same-epoch hero swap: crisp Xtep poster wall, 0% tree, score 0.943, 39.39 px/m"
+    },
+    {
+      "fid": "bld_01586",
+      "edgeIndex": 4,
+      "stationId": "09016300011603291119084905H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: crisp storefront"
+    },
+    {
+      "fid": "bld_01645",
+      "edgeIndex": 0,
+      "stationId": "09016300011604121220315145H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6/10 protected crisp hero: tile 24 storefront — Wave-10 top-only raycast window (0.0, 1.0, 0.0, 9.45) trims 2.65 m canopy-heavy upper band, lowers decoded foliage_v2 to ~0.135, keeps all 10 signage boxes 100% unclipped",
+      "wave10_window_override": {
+        "s_min_frac": 0.0,
+        "s_max_frac": 1.0,
+        "y_min_m": 0.0,
+        "y_max_m": 9.45,
+        "crop_isotropy_ratio": 1.2804,
+        "station_changed": false
+      }
+    },
+    {
+      "fid": "bld_01647",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121220300205H",
+      "role": "protected_hero",
+      "reason": "Wave-6 W1 clean same-epoch hero swap: crisp 蒸香鸭+金谷 fascia, 0% tree, score 0.851"
+    },
+    {
+      "fid": "bld_01550",
+      "edgeIndex": 1,
+      "stationId": "09016300011603291119029395H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: clean storefront"
+    },
+    {
+      "fid": "bld_01521",
+      "edgeIndex": 3,
+      "stationId": "09016300011603291118573075H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: clean storefront"
+    },
+    {
+      "fid": "bld_01586",
+      "edgeIndex": 0,
+      "stationId": "09016300011603291118586495H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: clean storefront"
+    },
+    {
+      "fid": "bld_01586",
+      "edgeIndex": 2,
+      "stationId": "09016300011603291119059945H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: clean storefront"
+    },
+    {
+      "fid": "bld_01587",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121221026315H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6/7/10 protected crisp hero: 洛阳轴承 storefront — Wave-10 raycast window (-0.100, 1.093, -1.64, 6.26) gives leading 6 of 62785548 +4.05 px blue margin, keeps full 洛阳轴承/承 and excludes neighbour yellow-shop/scooter (s<-0.10)",
+      "wave10_window_override": {
+        "s_min_frac": -0.1,
+        "s_max_frac": 1.093,
+        "y_min_m": -1.64,
+        "y_max_m": 6.26,
+        "crop_aspect_ratio": 0.9212,
+        "station_changed": false
+      }
+    },
+    {
+      "fid": "bld_01585",
+      "edgeIndex": 2,
+      "stationId": "09016300011604121221082125H",
+      "role": "protected_hero",
+      "reason": "Wave-5/6 protected crisp hero: 鸿丰羊汤馆/老北京炸酱面 44.0 px/m, score 0.957"
+    },
+    {
+      "fid": "bld_01249",
+      "edgeIndex": 2,
+      "stationId": "09016300011604121256335415H",
+      "role": "clean_station_swap",
+      "reason": "Wave-5 clean same-epoch station swap: grey-brick/concrete facade (tent removed)"
+    },
+    {
+      "fid": "bld_01323",
+      "edgeIndex": 3,
+      "stationId": "09016300011604121256291735H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 20: clean grey modern shopfront row"
+    },
+    {
+      "fid": "bld_01323",
+      "edgeIndex": 4,
+      "stationId": "09016300011603291300232625H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 23: pink residential/shop facade (car removed)"
+    },
+    {
+      "fid": "bld_01516",
+      "edgeIndex": 2,
+      "stationId": "09016300011604051607561405H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 74: tree/wires removed"
+    },
+    {
+      "fid": "bld_01485",
+      "edgeIndex": 0,
+      "stationId": "09016300011604051607531585H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 75: clean same-epoch view"
+    },
+    {
+      "fid": "bld_01570",
+      "edgeIndex": 3,
+      "stationId": "09016300011604051607517235H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 76: clean same-epoch view"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 2,
+      "stationId": "09016300011603291120354365H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 79: clean same-epoch view"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 12,
+      "stationId": "09016300011603291120340015H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 80: clean same-epoch view"
+    },
+    {
+      "fid": "bld_01901",
+      "edgeIndex": 10,
+      "stationId": "09016300011603291120326285H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 84: clean same-epoch view"
+    },
+    {
+      "fid": "bld_01096",
+      "edgeIndex": 3,
+      "stationId": "09016300011603291300342915H",
+      "role": "clean_station_swap",
+      "reason": "Wave-6 W9 clean station swap tile 43: clean same-epoch view"
+    }
+  ],
+  "wave7_reconciliation": {
+    "note": "Wave-7 surgical final certification polish for bld_01587:1: station pin unchanged; per-wall orthographic raycast window override added in build_facade_atlases.py::WALL_RAYCAST_WINDOW_OVERRIDES above the 3 coupled-double-flip yaw lines.",
+    "target": {
+      "fid": "bld_01587",
+      "edgeIndex": 1,
+      "stationId": "09016300011604121221026315H",
+      "window": [
+        -0.1,
+        1.0737,
+        -1.64,
+        6.1
+      ],
+      "station_changed": false
+    },
+    "counts_unchanged": {
+      "banned_walls": 282,
+      "banned_wall_stations": 39,
+      "pinned_wall_stations": 26
+    },
+    "updated_at": "2026-12-24T03:23:02.775539+00:00"
+  },
+  "wave8_reconciliation": {
+    "note": "Wave-8 Shot 17 surgical trim for bld_01591:3: station pin unchanged; per-wall orthographic raycast window override added alongside Wave-7 bld_01587:1; yaw lines untouched.",
+    "target": {
+      "fid": "bld_01591",
+      "edgeIndex": 3,
+      "stationId": "09016300011604121221026315H",
+      "window": [
+        0.117,
+        1.06,
+        0.0,
+        5.9
+      ],
+      "station_changed": false
+    },
+    "bld_01587_1_unchanged": {
+      "window": [
+        -0.1,
+        1.0737,
+        -1.64,
+        6.1
+      ],
+      "reason": "Wave-8 micro-nudge grid found no strictly cleaner 2-3px leading-6 margin respecting non-street ns_dark<=0.28 and neighbour-free s_min>=-0.10"
+    },
+    "counts_unchanged": {
+      "banned_walls": 282,
+      "banned_wall_stations": 39,
+      "pinned_wall_stations": 26
+    },
+    "updated_at": "2026-12-24T05:20:11.511107+00:00"
+  },
+  "wave10_reconciliation": {
+    "note": "Wave-10 Batch 10B surgical window polish: third override added for bld_01645:0 (top-only y_max 9.45), bld_01587:1 window upgraded to (-0.100,1.093,-1.64,6.26); bld_01591:3 unchanged. Yaw lines untouched. Explicit decoded qaStats telemetry (foliage_v2 + occlusionPct per entry; top-level manifest.qaStats wave10_qaStats_v2) added by W7.",
+    "overrides": {
+      "bld_01587:1": [
+        -0.1,
+        1.093,
+        -1.64,
+        6.26
+      ],
+      "bld_01591:3": [
+        0.117,
+        1.06,
+        0.0,
+        5.9
+      ],
+      "bld_01645:0": [
+        0.0,
+        1.0,
+        0.0,
+        9.45
+      ]
+    },
+    "counts_unchanged": {
+      "banned_walls": 282,
+      "banned_wall_stations": 39,
+      "pinned_wall_stations": 26
+    },
+    "updated_at": "2026-12-24T08:39:44.177057+00:00"
+  }
+}

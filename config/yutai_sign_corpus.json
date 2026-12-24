@@ -1,0 +1,1461 @@
+{
+  "meta": {
+    "schema": "yutai-sign-corpus/v1",
+    "version": 1,
+    "region": "山东省济宁市鱼台县（谷亭街道 / 滨湖街道）",
+    "description": "鲁西南县城商业街真实感中文店招词库：8 大高频业态 + 下沉连锁品牌，按 3:7 连锁品牌色块门头 : 本地烟火小店组织，包含店面状态权重与自动汇总字符表。",
+    "roads": [
+      "鱼新一路",
+      "湖陵路",
+      "观鱼大街",
+      "孝贤路"
+    ],
+    "chainLocalRatio": "3:7",
+    "generated": "2026-12-23"
+  },
+  "statusWeights": {
+    "open": 0.78,
+    "half_closed": 0.14,
+    "vacant": 0.08
+  },
+  "statusSigns": {
+    "vacant": [
+      {
+        "id": "vacant-01",
+        "name": "旺铺招租",
+        "template": "red_yellow_outline"
+      },
+      {
+        "id": "vacant-02",
+        "name": "吉铺转让",
+        "subtitle": "接手即可营业",
+        "phone": "138-5370-0002",
+        "template": "blue_white_phone"
+      },
+      {
+        "id": "vacant-03",
+        "name": "空铺出租",
+        "template": "green_white"
+      },
+      {
+        "id": "vacant-04",
+        "name": "门面招租",
+        "template": "red_yellow_outline"
+      },
+      {
+        "id": "vacant-05",
+        "name": "商铺招租",
+        "subtitle": "面积适中 · 交通便利",
+        "phone": "138-5370-0005",
+        "template": "blue_white_phone"
+      },
+      {
+        "id": "vacant-06",
+        "name": "旺铺转让",
+        "template": "red_yellow_outline"
+      },
+      {
+        "id": "vacant-07",
+        "name": "二楼招租",
+        "template": "green_white"
+      },
+      {
+        "id": "vacant-08",
+        "name": "仓库出租",
+        "subtitle": "交通便利 · 装卸方便",
+        "phone": "138-5370-0008",
+        "template": "blue_white_phone"
+      }
+    ],
+    "halfClosedOverlay": [
+      "暂停营业",
+      "今日休息",
+      "正在备货"
+    ]
+  },
+  "brandPalettes": {
+    "mixue": {
+      "label": "蜜雪冰城",
+      "bg": "#c8142b",
+      "bg2": "#9f0f20",
+      "fg": "#ffffff",
+      "accent": "#ffd93b",
+      "mode": "chain_red_white"
+    },
+    "ashui": {
+      "label": "阿水大杯茶",
+      "bg": "#0e9e8e",
+      "bg2": "#0a7c70",
+      "fg": "#ffffff",
+      "accent": "#e6fff8",
+      "mode": "chain_teal"
+    },
+    "luckin": {
+      "label": "瑞幸咖啡",
+      "bg": "#12284c",
+      "bg2": "#0b1b36",
+      "fg": "#ffffff",
+      "accent": "#6fa8ff",
+      "mode": "chain_deep_blue"
+    },
+    "wallace": {
+      "label": "华莱士",
+      "bg": "#c8201f",
+      "bg2": "#9c1615",
+      "fg": "#ffe23a",
+      "accent": "#ffffff",
+      "mode": "chain_red_yellow"
+    },
+    "zhengxin": {
+      "label": "正新鸡排",
+      "bg": "#171717",
+      "bg2": "#050505",
+      "fg": "#ffd21f",
+      "accent": "#d92b24",
+      "mode": "chain_black_red_yellow"
+    },
+    "kfc": {
+      "label": "肯德基",
+      "bg": "#b7181d",
+      "bg2": "#8d1014",
+      "fg": "#ffffff",
+      "accent": "#f6c343",
+      "mode": "chain_kfc"
+    },
+    "cmcc": {
+      "label": "中国移动",
+      "bg": "#0b7ac4",
+      "bg2": "#075c98",
+      "fg": "#ffffff",
+      "accent": "#8fd14f",
+      "mode": "chain_cmcc"
+    },
+    "unicom": {
+      "label": "中国联通",
+      "bg": "#c9151e",
+      "bg2": "#9c0e15",
+      "fg": "#ffffff",
+      "accent": "#ffd9a0",
+      "mode": "chain_unicom"
+    },
+    "laobaixing": {
+      "label": "老百姓大药房",
+      "bg": "#0f8a4a",
+      "bg2": "#0a6637",
+      "fg": "#ffffff",
+      "accent": "#ffd52e",
+      "mode": "chain_pharmacy"
+    },
+    "shuyu": {
+      "label": "漱玉平民大药房",
+      "bg": "#0f7fb8",
+      "bg2": "#0a5f8c",
+      "fg": "#ffffff",
+      "accent": "#7bd34c",
+      "mode": "chain_pharmacy"
+    },
+    "yadea": {
+      "label": "雅迪",
+      "bg": "#b91620",
+      "bg2": "#8b0f17",
+      "fg": "#ffffff",
+      "accent": "#ffb21e",
+      "mode": "chain_ev"
+    },
+    "aima": {
+      "label": "爱玛",
+      "bg": "#e0234a",
+      "bg2": "#b01637",
+      "fg": "#ffffff",
+      "accent": "#ffe14d",
+      "mode": "chain_ev"
+    },
+    "taily": {
+      "label": "台铃",
+      "bg": "#0d63b0",
+      "bg2": "#084a87",
+      "fg": "#ffffff",
+      "accent": "#ffdd33",
+      "mode": "chain_ev"
+    }
+  },
+  "categories": [
+    {
+      "id": "catering",
+      "label": "餐饮特色",
+      "kind": "local",
+      "defaultTemplate": "red_yellow_outline",
+      "signs": [
+        {
+          "id": "cat-01",
+          "name": "鱼台蒜蓉龙虾馆",
+          "template": "red_yellow_outline",
+          "tag": "鱼台特色",
+          "subtitle": "蒜蓉龙虾 · 麻辣龙虾",
+          "phone": "0537-6216188"
+        },
+        {
+          "id": "cat-02",
+          "name": "老字号糁汤馆",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "糁汤 · 油条 · 烧饼",
+          "phone": "0537-6216166"
+        },
+        {
+          "id": "cat-03",
+          "name": "鲁西南羊肉汤",
+          "template": "red_yellow_outline",
+          "tag": "单县老味",
+          "subtitle": "单县羊肉汤 · 烧饼",
+          "phone": "0537-6213566"
+        },
+        {
+          "id": "cat-04",
+          "name": "鱼台生态大米",
+          "template": "green_white",
+          "tag": "鱼台特色",
+          "subtitle": "生态大米 · 产地新米",
+          "phone": "0537-6216158"
+        },
+        {
+          "id": "cat-05",
+          "name": "牛肉拉面",
+          "template": "green_white",
+          "tag": "手工拉面",
+          "subtitle": "牛肉拉面 · 米饭",
+          "phone": "0537-6216299"
+        },
+        {
+          "id": "cat-06",
+          "name": "煎饼果子",
+          "template": "red_yellow_outline",
+          "tag": "早点",
+          "subtitle": "煎饼果子 · 油条"
+        },
+        {
+          "id": "cat-07",
+          "name": "烧烤大排档",
+          "template": "red_yellow_outline",
+          "tag": "夜市烧烤",
+          "subtitle": "烤串 · 烤鱼 · 小龙虾",
+          "phone": "0537-6216799"
+        },
+        {
+          "id": "cat-08",
+          "name": "手擀面",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "手擀面 · 打卤面",
+          "phone": "0537-6216108"
+        },
+        {
+          "id": "cat-09",
+          "name": "王记羊肉汤馆",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "羊肉汤 · 烧饼 · 小菜",
+          "phone": "0537-6213699"
+        },
+        {
+          "id": "cat-10",
+          "name": "老李烧烤小龙虾",
+          "template": "red_yellow_outline",
+          "tag": "老字号",
+          "subtitle": "烧烤 · 麻辣小龙虾",
+          "phone": "0537-6216700"
+        },
+        {
+          "id": "cat-11",
+          "name": "湖鲜鱼馆",
+          "template": "green_white",
+          "tag": "湖鲜特产",
+          "subtitle": "湖鲜鱼 · 鲜鱼汤",
+          "phone": "0537-6216300"
+        },
+        {
+          "id": "cat-12",
+          "name": "鲁西南家常菜",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "家常菜 · 面条 · 米饭",
+          "phone": "0537-6216318"
+        },
+        {
+          "id": "cat-13",
+          "name": "早点铺",
+          "template": "red_yellow_outline",
+          "tag": "鱼台特色",
+          "subtitle": "油条 · 辣汤 · 粥"
+        },
+        {
+          "id": "cat-14",
+          "name": "鲁西南甏肉干饭",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "甏肉干饭 · 五花肉 · 米饭",
+          "phone": "0537-6213666"
+        },
+        {
+          "id": "cat-15",
+          "name": "张记粥铺",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "小米粥 · 大米粥 · 油条",
+          "phone": "0537-6216106"
+        },
+        {
+          "id": "cat-16",
+          "name": "西关牛肉汤",
+          "template": "red_yellow_outline",
+          "tag": "鲁西南老味",
+          "subtitle": "牛肉汤 · 烧饼",
+          "phone": "0537-6213818"
+        },
+        {
+          "id": "cat-17",
+          "name": "鱼台大米直营",
+          "template": "green_white",
+          "tag": "鱼台特产",
+          "subtitle": "生态大米 · 产地新米",
+          "phone": "0537-6216158"
+        },
+        {
+          "id": "cat-18",
+          "name": "糖糕油条",
+          "template": "green_white",
+          "tag": "早点",
+          "subtitle": "糖糕 · 油条 · 粥"
+        },
+        {
+          "id": "cat-19",
+          "name": "鱼台龙虾馆",
+          "tag": "谷亭老店",
+          "subtitle": "蒜蓉龙虾 · 湖鲜特色",
+          "phone": "0537-6216188",
+          "template": "red_yellow_outline"
+        }
+      ]
+    },
+    {
+      "id": "chain_tea_coffee",
+      "label": "茶饮咖啡连锁",
+      "kind": "chain",
+      "defaultTemplate": "chain_brand",
+      "signs": [
+        {
+          "id": "tea-01",
+          "name": "蜜雪冰城",
+          "tag": "湖陵路店",
+          "subtitle": "冰爽柠檬水 · 珍珠奶茶",
+          "template": "chain_brand",
+          "brandStyle": "mixue"
+        },
+        {
+          "id": "tea-02",
+          "name": "阿水大杯茶",
+          "tag": "湖陵路店",
+          "subtitle": "大杯茶 · 现萃鲜果茶",
+          "template": "chain_brand",
+          "brandStyle": "ashui"
+        },
+        {
+          "id": "tea-03",
+          "name": "瑞幸咖啡",
+          "tag": "观鱼大街店",
+          "subtitle": "生椰拿铁 · 现磨咖啡",
+          "template": "chain_brand",
+          "brandStyle": "luckin"
+        },
+        {
+          "id": "tea-04",
+          "name": "蜜雪冰城",
+          "tag": "鱼新一路店",
+          "subtitle": "甜筒 · 圣代 · 奶茶",
+          "template": "chain_brand",
+          "brandStyle": "mixue"
+        },
+        {
+          "id": "tea-05",
+          "name": "阿水大杯茶",
+          "tag": "鱼新一路店",
+          "subtitle": "烧仙草 · 芋圆奶茶",
+          "template": "chain_brand",
+          "brandStyle": "ashui"
+        },
+        {
+          "id": "tea-06",
+          "name": "瑞幸咖啡",
+          "tag": "湖陵路店",
+          "subtitle": "美式 · 拿铁 · 轻食",
+          "template": "chain_brand",
+          "brandStyle": "luckin"
+        }
+      ]
+    },
+    {
+      "id": "chain_fast_food",
+      "label": "快餐炸鸡连锁",
+      "kind": "chain",
+      "defaultTemplate": "chain_brand",
+      "signs": [
+        {
+          "id": "fast-01",
+          "name": "华莱士",
+          "tag": "湖陵路店",
+          "subtitle": "全鸡汉堡 · 现炸现做",
+          "template": "chain_brand",
+          "brandStyle": "wallace"
+        },
+        {
+          "id": "fast-02",
+          "name": "正新鸡排",
+          "tag": "鱼新一路店",
+          "subtitle": "大鸡排 · 现炸现卖",
+          "template": "chain_brand",
+          "brandStyle": "zhengxin"
+        },
+        {
+          "id": "fast-03",
+          "name": "肯德基",
+          "tag": "观鱼大街店",
+          "subtitle": "炸鸡汉堡 · 现磨咖啡",
+          "template": "chain_brand",
+          "brandStyle": "kfc"
+        },
+        {
+          "id": "fast-04",
+          "name": "华莱士",
+          "tag": "鱼新一路店",
+          "subtitle": "汉堡 · 炸鸡 · 小食",
+          "template": "chain_brand",
+          "brandStyle": "wallace"
+        },
+        {
+          "id": "fast-05",
+          "name": "正新鸡排",
+          "tag": "湖陵路店",
+          "subtitle": "烤串 · 鸡排 · 饮料",
+          "template": "chain_brand",
+          "brandStyle": "zhengxin"
+        },
+        {
+          "id": "fast-06",
+          "name": "肯德基",
+          "tag": "湖陵路店",
+          "subtitle": "全家桶 · 甜品站",
+          "template": "chain_brand",
+          "brandStyle": "kfc"
+        }
+      ]
+    },
+    {
+      "id": "chain_pharmacy_telecom",
+      "label": "医药通讯连锁",
+      "kind": "chain",
+      "defaultTemplate": "chain_brand",
+      "signs": [
+        {
+          "id": "pharm-01",
+          "name": "老百姓大药房",
+          "tag": "湖陵路店",
+          "subtitle": "中西成药 · 医疗器械",
+          "template": "chain_brand",
+          "brandStyle": "laobaixing"
+        },
+        {
+          "id": "pharm-02",
+          "name": "漱玉平民大药房",
+          "tag": "鱼新一路店",
+          "subtitle": "平价药房 · 医保定点",
+          "template": "chain_brand",
+          "brandStyle": "shuyu"
+        },
+        {
+          "id": "pharm-03",
+          "name": "中国移动",
+          "tag": "营业厅",
+          "subtitle": "宽带办理 · 5G套餐",
+          "template": "chain_brand",
+          "brandStyle": "cmcc"
+        },
+        {
+          "id": "pharm-04",
+          "name": "中国联通",
+          "tag": "营业厅",
+          "subtitle": "宽带融合 · 智慧家庭",
+          "template": "chain_brand",
+          "brandStyle": "unicom"
+        },
+        {
+          "id": "pharm-05",
+          "name": "老百姓大药房",
+          "tag": "鱼新一路店",
+          "subtitle": "平价药品 · 免费测血压",
+          "template": "chain_brand",
+          "brandStyle": "laobaixing"
+        },
+        {
+          "id": "pharm-06",
+          "name": "漱玉平民大药房",
+          "tag": "湖陵路店",
+          "subtitle": "中西成药 · 保健食品",
+          "template": "chain_brand",
+          "brandStyle": "shuyu"
+        },
+        {
+          "id": "pharm-07",
+          "name": "中国移动",
+          "tag": "观鱼大街店",
+          "subtitle": "手机销售 · 宽带安装",
+          "template": "chain_brand",
+          "brandStyle": "cmcc"
+        },
+        {
+          "id": "pharm-08",
+          "name": "中国联通",
+          "tag": "湖陵路店",
+          "subtitle": "手机入网 · 宽带办理",
+          "template": "chain_brand",
+          "brandStyle": "unicom"
+        },
+        {
+          "id": "pharm-local-01",
+          "name": "谷亭大药房",
+          "tag": "医保定点",
+          "subtitle": "中西成药 · 医疗器械",
+          "phone": "0537-6215120",
+          "template": "blue_white_phone",
+          "kind": "local"
+        }
+      ]
+    },
+    {
+      "id": "hardware_building",
+      "label": "五金水暖建材",
+      "kind": "local",
+      "defaultTemplate": "blue_white_phone",
+      "signs": [
+        {
+          "id": "hw-01",
+          "name": "五金水暖建材",
+          "subtitle": "水暖管件 · 电工电料",
+          "phone": "0537-6212088",
+          "template": "blue_white_phone",
+          "tag": "批发"
+        },
+        {
+          "id": "hw-02",
+          "name": "宏达建材门市",
+          "subtitle": "水泥沙石 · 瓷砖涂料",
+          "phone": "0537-6212366",
+          "template": "blue_white_phone",
+          "tag": "水泥瓷砖"
+        },
+        {
+          "id": "hw-03",
+          "name": "兴隆五金电料",
+          "template": "red_yellow_outline",
+          "tag": "批发",
+          "subtitle": "电线 · 开关 · 灯具",
+          "phone": "0537-6212099"
+        },
+        {
+          "id": "hw-04",
+          "name": "鲁西南水暖管材",
+          "subtitle": "PPR管材 · 卫浴洁具",
+          "phone": "0537-6212789",
+          "template": "blue_white_phone",
+          "tag": "批发"
+        },
+        {
+          "id": "hw-05",
+          "name": "老张不锈钢门窗",
+          "template": "green_white",
+          "tag": "定做安装",
+          "subtitle": "不锈钢门窗 · 安装维修",
+          "phone": "0537-6212886"
+        },
+        {
+          "id": "hw-06",
+          "name": "玻璃铝材门市",
+          "subtitle": "玻璃 · 铝合金门窗",
+          "phone": "0537-6213011",
+          "template": "blue_white_phone",
+          "tag": "批发"
+        },
+        {
+          "id": "hw-07",
+          "name": "顺发装饰材料",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "建材 · 涂料 · 五金",
+          "phone": "0537-6212668"
+        },
+        {
+          "id": "hw-08",
+          "name": "鑫源五金机电",
+          "template": "blue_white_phone",
+          "tag": "批发",
+          "subtitle": "电动工具 · 五金电料",
+          "phone": "0537-6212669"
+        },
+        {
+          "id": "hw-10",
+          "name": "金鑫家具城",
+          "template": "red_yellow_outline",
+          "tag": "家具专卖",
+          "subtitle": "成品家具 · 沙发",
+          "phone": "0537-6215088"
+        },
+        {
+          "id": "hw-11",
+          "name": "永康五金店",
+          "subtitle": "锁具 · 螺丝 · 合页",
+          "template": "blue_white_phone",
+          "tag": "批发",
+          "phone": "0537-6212699"
+        },
+        {
+          "id": "hw-12",
+          "name": "华美灯饰",
+          "template": "red_yellow_outline",
+          "tag": "灯具专卖",
+          "subtitle": "灯具 · 开关 · 电料",
+          "phone": "0537-6212788"
+        },
+        {
+          "id": "hw-13",
+          "name": "宏发陶瓷卫浴",
+          "subtitle": "洁具 · 瓷砖 · 地砖",
+          "template": "blue_white_phone",
+          "tag": "洁具瓷砖"
+        },
+        {
+          "id": "hw-14",
+          "name": "鑫源建材",
+          "template": "green_white",
+          "tag": "批发",
+          "subtitle": "水泥 · 沙石 · 瓷砖",
+          "phone": "0537-6212388"
+        }
+      ]
+    },
+    {
+      "id": "ev_mobility",
+      "label": "电动车专卖与维修",
+      "kind": "local",
+      "defaultTemplate": "blue_white_phone",
+      "signs": [
+        {
+          "id": "ev-01",
+          "name": "雅迪电动车",
+          "tag": "湖陵路专卖店",
+          "subtitle": "雅迪冠能 · 长续航",
+          "template": "chain_brand",
+          "brandStyle": "yadea",
+          "kind": "chain"
+        },
+        {
+          "id": "ev-02",
+          "name": "爱玛电动车",
+          "tag": "鱼新一路店",
+          "subtitle": "爱玛 · 时尚电动车",
+          "template": "chain_brand",
+          "brandStyle": "aima",
+          "kind": "chain"
+        },
+        {
+          "id": "ev-03",
+          "name": "台铃电动车",
+          "tag": "观鱼大街店",
+          "subtitle": "台铃 · 跑得更远",
+          "template": "chain_brand",
+          "brandStyle": "taily",
+          "kind": "chain"
+        },
+        {
+          "id": "ev-04",
+          "name": "电动车维修",
+          "subtitle": "换电池 · 补胎 · 修车",
+          "phone": "0537-6213888",
+          "template": "blue_white_phone",
+          "tag": "修车换电"
+        },
+        {
+          "id": "ev-05",
+          "name": "老李电动车修理",
+          "subtitle": "修车换胎 · 电池更换",
+          "phone": "0537-6213999",
+          "template": "blue_white_phone",
+          "tag": "修车换电"
+        },
+        {
+          "id": "ev-06",
+          "name": "小刀电动车专卖",
+          "template": "red_yellow_outline",
+          "tag": "专卖店",
+          "subtitle": "小刀电动车 · 以旧换新",
+          "phone": "0537-6213228"
+        },
+        {
+          "id": "ev-07",
+          "name": "新日电动车",
+          "template": "green_white",
+          "tag": "专卖店",
+          "subtitle": "新日电动车 · 维修",
+          "phone": "0537-6213238"
+        },
+        {
+          "id": "ev-08",
+          "name": "电动车配件批发",
+          "subtitle": "充电器 · 车筐 · 雨披",
+          "phone": "0537-6213222",
+          "template": "blue_white_phone",
+          "tag": "批发"
+        },
+        {
+          "id": "ev-09",
+          "name": "凤凰电动车行",
+          "template": "red_yellow_outline",
+          "tag": "专卖店",
+          "subtitle": "凤凰电动车 · 自行车",
+          "phone": "0537-6213268"
+        },
+        {
+          "id": "ev-11",
+          "name": "飞鸽电动车行",
+          "subtitle": "飞鸽 · 自行车 · 配件",
+          "template": "blue_white_phone",
+          "tag": "专卖店",
+          "phone": "0537-6213266"
+        }
+      ]
+    },
+    {
+      "id": "fresh_retail",
+      "label": "生鲜超市与烟酒百货",
+      "kind": "local",
+      "defaultTemplate": "green_white",
+      "signs": [
+        {
+          "id": "retail-01",
+          "name": "生鲜平价超市",
+          "template": "green_white",
+          "tag": "24小时",
+          "subtitle": "蔬菜水果 · 鲜肉 · 粮油",
+          "phone": "0537-6218801"
+        },
+        {
+          "id": "retail-02",
+          "name": "惠民生鲜超市",
+          "template": "green_white",
+          "tag": "滨湖店",
+          "subtitle": "蔬菜水果 · 鲜肉 · 粮油",
+          "phone": "0537-6218802"
+        },
+        {
+          "id": "retail-03",
+          "name": "烟酒百货",
+          "subtitle": "名烟名酒 · 日用百货",
+          "phone": "0537-6214567",
+          "template": "blue_white_phone",
+          "tag": "名烟名酒"
+        },
+        {
+          "id": "retail-04",
+          "name": "老字号烟酒",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "名烟名酒 · 鲁西南特产",
+          "phone": "0537-6214568"
+        },
+        {
+          "id": "retail-05",
+          "name": "母婴生活馆",
+          "subtitle": "奶粉 · 纸尿裤 · 童装",
+          "template": "blue_white_phone",
+          "tag": "母婴用品"
+        },
+        {
+          "id": "retail-06",
+          "name": "农资化肥门市",
+          "template": "green_white",
+          "tag": "农资专卖",
+          "subtitle": "复合肥 · 化肥 · 玉米种",
+          "phone": "0537-6214466"
+        },
+        {
+          "id": "retail-07",
+          "name": "代办快递驿站",
+          "subtitle": "快递收发 · 代寄代取",
+          "template": "blue_white_phone",
+          "tag": "快递收发",
+          "phone": "0537-6214455"
+        },
+        {
+          "id": "retail-08",
+          "name": "熟食卤味",
+          "template": "red_yellow_outline",
+          "tag": "现卤现卖",
+          "subtitle": "烧鸡 · 卤肉 · 卤味",
+          "phone": "0537-6214433"
+        },
+        {
+          "id": "retail-09",
+          "name": "干洗店",
+          "subtitle": "洗衣 · 熨烫 · 皮衣护理",
+          "template": "blue_white_phone",
+          "tag": "洗衣护理",
+          "phone": "0537-6214409"
+        },
+        {
+          "id": "retail-10",
+          "name": "精剪理发",
+          "template": "red_yellow_outline",
+          "tag": "美发店",
+          "subtitle": "洗剪 · 烫染 · 护理",
+          "phone": "0537-6217788"
+        },
+        {
+          "id": "retail-11",
+          "name": "秀发精剪理发店",
+          "subtitle": "剪发 · 烫发 · 染发",
+          "template": "blue_white_phone",
+          "tag": "美发店",
+          "phone": "0537-6217789"
+        },
+        {
+          "id": "retail-12",
+          "name": "便民水果蔬菜",
+          "template": "green_white",
+          "tag": "新鲜水果",
+          "subtitle": "水果 · 蔬菜 · 粮油",
+          "phone": "0537-6218806"
+        },
+        {
+          "id": "retail-13",
+          "name": "小超市便利店",
+          "template": "green_white",
+          "tag": "24小时",
+          "subtitle": "烟酒饮料 · 日用百货",
+          "phone": "0537-6218803"
+        },
+        {
+          "id": "retail-14",
+          "name": "粮油副食店",
+          "template": "red_yellow_outline",
+          "tag": "批发",
+          "subtitle": "米面粮油 · 调味副食",
+          "phone": "0537-6218807"
+        },
+        {
+          "id": "retail-15",
+          "name": "老街烟酒超市",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "名烟名酒 · 日用百货",
+          "phone": "0537-6214569"
+        },
+        {
+          "id": "retail-17",
+          "name": "农资种子门市",
+          "template": "green_white",
+          "tag": "农资专卖",
+          "subtitle": "玉米种 · 化肥 · 农药",
+          "phone": "0537-6214488"
+        }
+      ]
+    },
+    {
+      "id": "daily_services",
+      "label": "生活便民服务",
+      "kind": "local",
+      "defaultTemplate": "blue_white_phone",
+      "signs": [
+        {
+          "id": "svc-01",
+          "name": "手机维修贴膜",
+          "subtitle": "换屏 · 换电池 · 贴膜",
+          "template": "blue_white_phone",
+          "tag": "手机维修",
+          "phone": "0537-6215511"
+        },
+        {
+          "id": "svc-02",
+          "name": "配钥匙修锁",
+          "template": "red_yellow_outline",
+          "tag": "开锁换锁",
+          "subtitle": "配钥匙 · 修锁 · 换锁",
+          "phone": "0537-6215522"
+        },
+        {
+          "id": "svc-03",
+          "name": "废品回收",
+          "template": "green_white",
+          "tag": "上门回收",
+          "subtitle": "废纸 · 废铁 · 旧家电",
+          "phone": "0537-6215533"
+        },
+        {
+          "id": "svc-04",
+          "name": "擦鞋修鞋",
+          "template": "wood_gold",
+          "tag": "老店",
+          "subtitle": "擦鞋 · 修鞋 · 补鞋"
+        },
+        {
+          "id": "svc-05",
+          "name": "裁缝改衣",
+          "template": "green_white",
+          "tag": "精工裁剪",
+          "subtitle": "改衣 · 换拉锁 · 补裤",
+          "phone": "0537-6215544"
+        },
+        {
+          "id": "svc-06",
+          "name": "图文广告",
+          "subtitle": "证件照 · 复印 · 装订",
+          "template": "blue_white_phone",
+          "tag": "图文快印",
+          "phone": "0537-6215566"
+        },
+        {
+          "id": "svc-07",
+          "name": "彩票投注站",
+          "template": "red_yellow_outline",
+          "tag": "彩票投注"
+        },
+        {
+          "id": "svc-08",
+          "name": "房产中介",
+          "subtitle": "租房 · 卖房 · 过户",
+          "phone": "0537-6215678",
+          "template": "blue_white_phone",
+          "tag": "租房卖房"
+        },
+        {
+          "id": "svc-09",
+          "name": "婚庆鲜花店",
+          "template": "red_yellow_outline",
+          "tag": "婚庆鲜花",
+          "subtitle": "婚庆 · 鲜花 · 花车",
+          "phone": "0537-6215588"
+        },
+        {
+          "id": "svc-10",
+          "name": "宠物用品",
+          "template": "green_white",
+          "tag": "宠物洗护",
+          "subtitle": "宠物食品 · 用品 · 洗护"
+        },
+        {
+          "id": "svc-11",
+          "name": "家电维修",
+          "subtitle": "空调 · 冰箱 · 洗衣机",
+          "template": "blue_white_phone",
+          "tag": "上门维修",
+          "phone": "0537-6215599"
+        },
+        {
+          "id": "svc-12",
+          "name": "水电安装维修",
+          "template": "green_white",
+          "tag": "上门安装",
+          "subtitle": "水电安装 · 线路维修",
+          "phone": "0537-6215600"
+        },
+        {
+          "id": "svc-13",
+          "name": "照相馆",
+          "template": "wood_gold",
+          "tag": "老字号",
+          "subtitle": "证件照 · 照相 · 复印",
+          "phone": "0537-6215611"
+        },
+        {
+          "id": "svc-14",
+          "name": "二手电动车交易",
+          "template": "red_yellow_outline",
+          "tag": "上门回收",
+          "subtitle": "二手电动车 · 以旧换新",
+          "phone": "0537-6215622"
+        }
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm-01",
+      "name": "人民商场",
+      "template": "red_yellow_outline"
+    },
+    {
+      "id": "lm-02",
+      "name": "时代影城",
+      "subtitle": "电影 · 观影 · 休闲",
+      "template": "chain_brand",
+      "brandStyle": "unicom"
+    },
+    {
+      "id": "lm-03",
+      "name": "鱼台汽车站",
+      "template": "green_white"
+    },
+    {
+      "id": "lm-04",
+      "name": "鱼台县博物馆",
+      "template": "wood_gold"
+    },
+    {
+      "id": "lm-05",
+      "name": "鱼台县图书馆",
+      "subtitle": "免费开放 · 全民阅读",
+      "template": "blue_white_phone"
+    },
+    {
+      "id": "lm-06",
+      "name": "新华书店",
+      "template": "red_yellow_outline"
+    },
+    {
+      "id": "lm-07",
+      "name": "鱼台农商银行",
+      "template": "green_white"
+    },
+    {
+      "id": "lm-08",
+      "name": "孝贤社区便民超市",
+      "template": "green_white"
+    }
+  ],
+  "fallbackLocalNames": [
+    "百货商店",
+    "便民超市",
+    "五金机电",
+    "大众饭店",
+    "烟酒超市"
+  ],
+  "charset": [
+    "一",
+    "上",
+    "不",
+    "与",
+    "专",
+    "业",
+    "丝",
+    "中",
+    "串",
+    "书",
+    "二",
+    "五",
+    "交",
+    "产",
+    "亭",
+    "人",
+    "今",
+    "介",
+    "仓",
+    "仙",
+    "代",
+    "以",
+    "件",
+    "价",
+    "休",
+    "众",
+    "便",
+    "保",
+    "修",
+    "做",
+    "停",
+    "健",
+    "充",
+    "免",
+    "入",
+    "全",
+    "关",
+    "兴",
+    "具",
+    "农",
+    "冠",
+    "冰",
+    "凤",
+    "凰",
+    "出",
+    "刀",
+    "利",
+    "剪",
+    "副",
+    "办",
+    "务",
+    "动",
+    "化",
+    "匙",
+    "区",
+    "医",
+    "华",
+    "单",
+    "卖",
+    "南",
+    "博",
+    "卤",
+    "卫",
+    "印",
+    "即",
+    "卸",
+    "厅",
+    "压",
+    "县",
+    "发",
+    "取",
+    "可",
+    "台",
+    "号",
+    "合",
+    "吉",
+    "名",
+    "告",
+    "味",
+    "咖",
+    "品",
+    "售",
+    "商",
+    "啡",
+    "器",
+    "回",
+    "国",
+    "图",
+    "圆",
+    "圣",
+    "在",
+    "地",
+    "场",
+    "城",
+    "基",
+    "堡",
+    "士",
+    "备",
+    "复",
+    "夜",
+    "大",
+    "套",
+    "奶",
+    "姓",
+    "婚",
+    "婴",
+    "子",
+    "字",
+    "孝",
+    "安",
+    "宏",
+    "定",
+    "宠",
+    "家",
+    "宽",
+    "寄",
+    "小",
+    "尚",
+    "尿",
+    "屏",
+    "工",
+    "市",
+    "带",
+    "常",
+    "干",
+    "平",
+    "幸",
+    "广",
+    "庆",
+    "库",
+    "店",
+    "废",
+    "庭",
+    "康",
+    "建",
+    "开",
+    "式",
+    "张",
+    "彩",
+    "影",
+    "得",
+    "德",
+    "快",
+    "态",
+    "息",
+    "惠",
+    "慧",
+    "成",
+    "户",
+    "房",
+    "手",
+    "打",
+    "批",
+    "投",
+    "护",
+    "披",
+    "拉",
+    "招",
+    "拿",
+    "换",
+    "排",
+    "接",
+    "擀",
+    "擦",
+    "收",
+    "改",
+    "放",
+    "文",
+    "料",
+    "新",
+    "方",
+    "日",
+    "旧",
+    "早",
+    "时",
+    "旺",
+    "易",
+    "智",
+    "暂",
+    "暖",
+    "更",
+    "服",
+    "机",
+    "李",
+    "材",
+    "条",
+    "杯",
+    "果",
+    "染",
+    "柠",
+    "档",
+    "桶",
+    "械",
+    "椰",
+    "楼",
+    "檬",
+    "正",
+    "母",
+    "民",
+    "水",
+    "永",
+    "汉",
+    "池",
+    "汤",
+    "汽",
+    "沙",
+    "油",
+    "泥",
+    "注",
+    "洁",
+    "洗",
+    "活",
+    "测",
+    "浴",
+    "涂",
+    "湖",
+    "源",
+    "滨",
+    "漱",
+    "灯",
+    "炸",
+    "点",
+    "烟",
+    "烤",
+    "烧",
+    "烫",
+    "煎",
+    "照",
+    "熟",
+    "熨",
+    "爱",
+    "爽",
+    "牛",
+    "物",
+    "特",
+    "玉",
+    "王",
+    "玛",
+    "现",
+    "玻",
+    "珍",
+    "珠",
+    "理",
+    "瑞",
+    "璃",
+    "瓷",
+    "甏",
+    "甜",
+    "生",
+    "用",
+    "电",
+    "疗",
+    "百",
+    "皮",
+    "直",
+    "相",
+    "石",
+    "砖",
+    "磨",
+    "社",
+    "票",
+    "秀",
+    "种",
+    "租",
+    "积",
+    "移",
+    "空",
+    "窗",
+    "站",
+    "童",
+    "筐",
+    "筒",
+    "管",
+    "箱",
+    "米",
+    "粉",
+    "粥",
+    "粮",
+    "精",
+    "糁",
+    "糕",
+    "糖",
+    "纸",
+    "线",
+    "续",
+    "维",
+    "缝",
+    "网",
+    "羊",
+    "美",
+    "老",
+    "联",
+    "肉",
+    "肥",
+    "肯",
+    "胎",
+    "能",
+    "膜",
+    "自",
+    "航",
+    "色",
+    "芋",
+    "花",
+    "茶",
+    "草",
+    "药",
+    "莱",
+    "菜",
+    "萃",
+    "营",
+    "蒜",
+    "蓉",
+    "蔬",
+    "虾",
+    "蜜",
+    "融",
+    "螺",
+    "血",
+    "行",
+    "街",
+    "衣",
+    "补",
+    "裁",
+    "装",
+    "裤",
+    "西",
+    "观",
+    "订",
+    "让",
+    "讯",
+    "记",
+    "证",
+    "读",
+    "调",
+    "谷",
+    "贤",
+    "货",
+    "贴",
+    "费",
+    "资",
+    "超",
+    "跑",
+    "路",
+    "车",
+    "转",
+    "轻",
+    "辣",
+    "达",
+    "过",
+    "远",
+    "连",
+    "迪",
+    "适",
+    "递",
+    "通",
+    "配",
+    "酒",
+    "金",
+    "鑫",
+    "钢",
+    "钥",
+    "铁",
+    "铃",
+    "铝",
+    "银",
+    "铺",
+    "销",
+    "锁",
+    "锈",
+    "长",
+    "门",
+    "闲",
+    "阅",
+    "阿",
+    "陵",
+    "陶",
+    "隆",
+    "雅",
+    "雨",
+    "雪",
+    "面",
+    "鞋",
+    "页",
+    "顺",
+    "飞",
+    "食",
+    "餐",
+    "饭",
+    "饮",
+    "饰",
+    "饼",
+    "馆",
+    "驿",
+    "鱼",
+    "鲁",
+    "鲜",
+    "鸡",
+    "鸽",
+    "麻",
+    "龙",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "G",
+    "P",
+    "R",
+    "(",
+    ")",
+    "-",
+    "/",
+    "·",
+    "（",
+    "）"
+  ]
+}

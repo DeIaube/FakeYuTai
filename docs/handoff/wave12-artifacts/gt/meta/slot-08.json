@@ -1,0 +1,286 @@
+{
+  "schema": "yutai-real-streetview-gt-slot/v1",
+  "slot": "08",
+  "generatedAt": "2026-12-24T14:36:05+00:00",
+  "count": 2,
+  "results": [
+    {
+      "targetId": "shot_12",
+      "category": "audit_shot",
+      "corridorName": null,
+      "title": "鱼台市民中心·博物馆·图书馆 · 英雄机位",
+      "expectedEpoch": "2021-07",
+      "cameraType": "aerial_ground_anchor",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/12_civic_center.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_12.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": 30.5,
+      "worldZ": -1155.04,
+      "yawDeg": 0.0,
+      "pitchDeg": 4.0,
+      "fovDeg": 72.0,
+      "sid": "0901630012210706165407684HM",
+      "captureDate": "20210706",
+      "timelineDates": [
+        "202107"
+      ],
+      "timelineEntries": [
+        {
+          "id": "0901630012210706165407684HM",
+          "timeLine": "202107",
+          "date": "20210706",
+          "dateDerivedFromSid": false,
+          "year": "2021",
+          "isCurrent": true
+        }
+      ],
+      "timelineMaxId": "0901630012210706165407684HM",
+      "timelineMaxYM": "202107",
+      "timelineMaxDate": "20210706",
+      "freshnessViolation": false,
+      "moveDir": 88.15,
+      "heading": 88.15,
+      "stationRoadName": "",
+      "stationDistM": 110.12,
+      "stationWorldX": -23.02,
+      "stationWorldZ": -1251.28,
+      "stationBd09mc": [
+        12986260.43,
+        4142182.91
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": 1.53,
+      "stationRollDeg": 0.08,
+      "requestedSid": "0901630012210706165407684HM",
+      "epochPolicy": "nearest_2021_within_120m",
+      "epochFallback": false,
+      "candidateCount": 19,
+      "candidates": [
+        {
+          "sid": "0901630012210706165407684HM",
+          "distM": 110.12,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706165416310HM",
+          "distM": 111.18,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706175649928HM",
+          "distM": 111.47,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        },
+        {
+          "sid": "0901630012210706175648600HM",
+          "distM": 112.95,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        },
+        {
+          "sid": "0901630012210706175651553HM",
+          "distM": 113.29,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        },
+        {
+          "sid": "0901630012210706165528067HM",
+          "distM": 113.91,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706165405793HM",
+          "distM": 119.97,
+          "captureDate": "20210706",
+          "road": ""
+        },
+        {
+          "sid": "0901630012210706175646415HM",
+          "distM": 120.17,
+          "captureDate": "20210706",
+          "road": "湖陵二路"
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210706165407684HM.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12986326.03,
+          4142064.63
+        ],
+        "centerProbe": {
+          "sid": "0901630012210706165528067HM",
+          "distM": 113.3,
+          "road": ""
+        },
+        "ringProbes": 16,
+        "qsdataSids": [
+          "0901630012210706165405793HM",
+          "0901630012210706165407684HM",
+          "0901630012210706165416310HM",
+          "0901630012210706165418013HM",
+          "0901630012210706165419717HM",
+          "0901630012210706165528067HM"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 144.09,
+        "nonBlackFrac": 1.0,
+        "nonWhiteFrac": 0.9474,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    },
+    {
+      "targetId": "shot_14",
+      "category": "audit_shot",
+      "corridorName": null,
+      "title": "高空俯瞰 · 孝贤广场—湖陵二路—西支河",
+      "expectedEpoch": "2016-03/04_sole",
+      "cameraType": "aerial_ground_anchor",
+      "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/14_aerial_core_south.png",
+      "outputPath": "/tmp/yutai-real-streetview-gt/shots/gt_shot_14.png",
+      "width": 1280,
+      "height": 720,
+      "worldX": 25.0,
+      "worldZ": 420.0,
+      "yawDeg": -175.564,
+      "pitchDeg": 4.0,
+      "fovDeg": 72.0,
+      "sid": "09016300011603291118377765H",
+      "captureDate": "20160329",
+      "timelineDates": [
+        "201603"
+      ],
+      "timelineEntries": [
+        {
+          "id": "09016300011603291118377765H",
+          "timeLine": "201603",
+          "date": "20160329",
+          "dateDerivedFromSid": false,
+          "year": "2016",
+          "isCurrent": true
+        }
+      ],
+      "timelineMaxId": "09016300011603291118377765H",
+      "timelineMaxYM": "201603",
+      "timelineMaxDate": "20160329",
+      "freshnessViolation": false,
+      "moveDir": 174.66,
+      "heading": 174.66,
+      "stationRoadName": "孝贤大道",
+      "stationDistM": 2.37,
+      "stationWorldX": 26.61,
+      "stationWorldZ": 421.74,
+      "stationBd09mc": [
+        12986321.2,
+        4140139.68
+      ],
+      "stationDeviceHeightM": 2.32,
+      "stationPitchDeg": -0.15,
+      "stationRollDeg": 0.93,
+      "requestedSid": "09016300011603291118377765H",
+      "epochPolicy": "nearest_any_epoch_2016_sole_zone",
+      "epochFallback": false,
+      "candidateCount": 84,
+      "candidates": [
+        {
+          "sid": "09016300011603291118377765H",
+          "distM": 2.37,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291118360445H",
+          "distM": 7.8,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291118405215H",
+          "distM": 12.13,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291300302205H",
+          "distM": 13.76,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291300286295H",
+          "distM": 15.1,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011603291118346095H",
+          "distM": 19.44,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        },
+        {
+          "sid": "09016300011604121256526385H",
+          "distM": 21.06,
+          "captureDate": "20160412",
+          "road": ""
+        },
+        {
+          "sid": "09016300011603291118432055H",
+          "distM": 22.43,
+          "captureDate": "20160329",
+          "road": "孝贤大道"
+        }
+      ],
+      "zoomLevel": 4,
+      "tileGrid": "8x4",
+      "panoSize": [
+        4096,
+        2048
+      ],
+      "panoSource": "repo_cache_z4",
+      "zoomFallback": false,
+      "panoPath": "/tmp/yutai-sv-cache/panos/09016300011603291118377765H.jpg",
+      "probeLog": {
+        "anchorBd09mc": [
+          12986319.27,
+          4140141.68
+        ],
+        "centerProbe": {
+          "sid": "09016300011603291118377765H",
+          "distM": 2.72,
+          "road": ""
+        },
+        "ringProbes": 0,
+        "qsdataSids": [
+          "09016300011603291118377765H"
+        ]
+      },
+      "renderStats": {
+        "meanLum": 145.21,
+        "nonBlackFrac": 0.9959,
+        "nonWhiteFrac": 0.8174,
+        "panoSize": [
+          4096,
+          2048
+        ]
+      }
+    }
+  ],
+  "failed": []
+}

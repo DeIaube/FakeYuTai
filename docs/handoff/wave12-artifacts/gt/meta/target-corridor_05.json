@@ -1,0 +1,145 @@
+{
+  "targetId": "corridor_05",
+  "category": "corridor_checkpoint",
+  "corridorName": "观鱼大街 西",
+  "title": null,
+  "expectedEpoch": "2021-07",
+  "cameraType": "corridor_checkpoint",
+  "auditShotPng": "/Users/bytedance/project/bike-around-yutai/dist/audit-shots/11_county_government.png",
+  "outputPath": "/tmp/yutai-real-streetview-gt/corridors/gt_corridor_05.png",
+  "width": 1280,
+  "height": 720,
+  "worldX": -700.0,
+  "worldZ": -676.854,
+  "yawDeg": -87.246,
+  "pitchDeg": 4.0,
+  "fovDeg": 72.0,
+  "sid": "0901630012210705175807866HM",
+  "captureDate": "20210705",
+  "timelineDates": [
+    "202107",
+    "201603"
+  ],
+  "timelineEntries": [
+    {
+      "id": "0901630012210705175807866HM",
+      "timeLine": "202107",
+      "date": "20210705",
+      "dateDerivedFromSid": false,
+      "year": "2021",
+      "isCurrent": true
+    },
+    {
+      "id": "09016300011603291303587935H",
+      "timeLine": "201603",
+      "date": "",
+      "dateDerivedFromSid": false,
+      "year": "2016",
+      "isCurrent": false
+    }
+  ],
+  "timelineMaxId": "0901630012210705175807866HM",
+  "timelineMaxYM": "202107",
+  "timelineMaxDate": "20210705",
+  "freshnessViolation": false,
+  "moveDir": 266.76,
+  "heading": 266.76,
+  "stationRoadName": "观鱼大街",
+  "stationDistM": 2.8,
+  "stationWorldX": -699.77,
+  "stationWorldZ": -674.06,
+  "stationBd09mc": [
+    12985431.68,
+    4141482.21
+  ],
+  "stationDeviceHeightM": 2.32,
+  "stationPitchDeg": 2.33,
+  "stationRollDeg": 0.62,
+  "requestedSid": "0901630012210705175807866HM",
+  "epochPolicy": "nearest_2021_within_120m",
+  "epochFallback": false,
+  "candidateCount": 64,
+  "candidates": [
+    {
+      "sid": "0901630012210705175807866HM",
+      "distM": 2.8,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    },
+    {
+      "sid": "0901630012210705180447346HM",
+      "distM": 14.25,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    },
+    {
+      "sid": "0901630012210705130450141HM",
+      "distM": 16.92,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    },
+    {
+      "sid": "0901630012210705175806209HM",
+      "distM": 19.92,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    },
+    {
+      "sid": "0901630012210705175809741HM",
+      "distM": 20.1,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    },
+    {
+      "sid": "0901630012210705180448955HM",
+      "distM": 26.4,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    },
+    {
+      "sid": "0901630012210705130448519HM",
+      "distM": 32.66,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    },
+    {
+      "sid": "0901630012210705130454025HM",
+      "distM": 38.84,
+      "captureDate": "20210705",
+      "road": "观鱼大街"
+    }
+  ],
+  "zoomLevel": 4,
+  "tileGrid": "8x4",
+  "panoSize": [
+    4096,
+    2048
+  ],
+  "panoSource": "repo_cache_z4",
+  "zoomFallback": false,
+  "panoPath": "/tmp/yutai-sv-cache/panos/0901630012210705175807866HM.jpg",
+  "probeLog": {
+    "anchorBd09mc": [
+      12985431.41,
+      4141485.58
+    ],
+    "centerProbe": {
+      "sid": "0901630012210705175807866HM",
+      "distM": 2.99,
+      "road": ""
+    },
+    "ringProbes": 0,
+    "qsdataSids": [
+      "0901630012210705175807866HM"
+    ]
+  },
+  "renderStats": {
+    "meanLum": 100.47,
+    "nonBlackFrac": 0.9781,
+    "nonWhiteFrac": 1.0,
+    "panoSize": [
+      4096,
+      2048
+    ]
+  }
+}
